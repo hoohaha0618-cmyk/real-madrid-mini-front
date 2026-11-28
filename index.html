@@ -2050,6 +2050,14 @@
 
   function placeEl(el, x, y, anchorY){
     if (!el || !el.style) { return; }
+    /* 화면 가장자리에 걸린 라벨이 잘려 보이지 않도록 안쪽으로 당긴다 */
+    if (x < 70 || x > W - 70) {
+      var half = (el.offsetWidth || 0) / 2;
+      if (half > 0) {
+        var lo = half + 3, hi = W - half - 3;
+        x = hi > lo ? Math.min(Math.max(x, lo), hi) : W / 2;
+      }
+    }
     el.style.transform = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0) translate(-50%,' + anchorY + '%)';
   }
 
