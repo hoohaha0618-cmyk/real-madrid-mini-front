@@ -308,6 +308,7 @@
   .dqans .qwho{font-size:9.5px;font-weight:900;color:#B9ABFF;margin-bottom:4px}
   .dqans p{margin:0;white-space:pre-line}
   .dacts{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 6px}
+  @media (max-width:520px){ .dacts .hbtn.big{flex:1 1 100%} }
   /* 선수 분석 */
   .pfintro{margin:2px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(53,208,240,.24);
     background:linear-gradient(180deg,rgba(53,208,240,.1),rgba(53,208,240,.02));font-size:10.5px;line-height:1.6;color:#cfe9f4}
@@ -1739,9 +1740,11 @@
       var c = CAST[ORDER[i]];
       if (c.vacant || c.id === 'owner' || !c.personId) { continue; }
       var p = P(c.pos[0], c.pos[1], 0);
-      var dx = x - p.x, dy = y - (p.y - cam.S * 1.05);
-      var d = Math.sqrt(dx * dx + dy * dy * 0.28);
-      if (d < cam.S * 0.62 && d < bestD) { bestD = d; best = c; }
+      if (y < p.y - cam.S * 2.6 || y > p.y + cam.S * 0.3) { continue; }
+      var dx = Math.abs(x - p.x);
+      if (dx > cam.S * 0.58) { continue; }
+      var d = dx + Math.abs(y - (p.y - cam.S * 1.1)) * 0.05;
+      if (d < bestD) { bestD = d; best = c; }
     }
     return best;
   }
@@ -3947,7 +3950,7 @@
       delete pointers[e.pointerId];
       if (Object.keys(pointers).length === 0) { dragging = false; }
       if (Object.keys(pointers).length < 2) { pinchStart = 0; }
-      if (e && e.clientX !== undefined && e.clientY !== undefined && pinchStart === 0 && wasDrag < 9 && !S.paused) {
+      if (e && e.clientX !== undefined && e.clientY !== undefined && pinchStart === 0 && wasDrag < 9) {
         var who = hitChar(e.clientX, e.clientY);
         if (who && who.personId) { openHR(true, 'dossier', null, who.personId); }
       }
