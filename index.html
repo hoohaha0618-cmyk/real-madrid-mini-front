@@ -265,8 +265,8 @@
     background:linear-gradient(180deg,#7FF3D2,#25D0A5);box-shadow:0 4px 12px rgba(37,208,165,.35)}
   .pnm{font-size:12px;font-weight:900;letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .prole{font-size:9.5px;color:#9fb3ce;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ptag{display:inline-block;font-size:9px;font-weight:800;color:#FFE7A2;background:rgba(254,190,16,.12);
-    border:1px solid rgba(254,190,16,.24);padding:2px 6px;border-radius:999px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ptag{display:inline-block;align-self:flex-start;max-width:100%;font-size:9px;font-weight:800;color:#FFE7A2;background:rgba(254,190,16,.12);
+    border:1px solid rgba(254,190,16,.24);padding:2px 6px;border-radius:999px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .racts{display:flex;flex-direction:column;gap:4px;margin-top:auto}
   .hbtn{appearance:none;font-family:inherit;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);
     color:#dce8f8;font-size:10px;font-weight:800;padding:6px 7px;border-radius:9px;cursor:pointer;text-align:center;white-space:nowrap}
@@ -294,7 +294,7 @@
   .dsec:before{content:"";width:3px;height:11px;border-radius:2px;background:rgba(254,190,16,.7)}
   .dcar{font-size:11.5px;line-height:1.6;color:#cfdcef}
   .dstats{display:grid;gap:7px}
-  .srow{display:grid;grid-template-columns:82px 1fr 32px;gap:8px;align-items:center;font-size:10.5px;color:#c3d2e6;font-weight:700}
+  .srow{display:grid;grid-template-columns:94px 1fr 30px;gap:8px;align-items:center;font-size:10.5px;color:#c3d2e6;font-weight:700}
   .srow.small{grid-template-columns:64px 1fr 26px;font-size:9.5px;gap:6px}
   .srow b{text-align:right;font-weight:900;color:#e8f1fb;font-variant-numeric:tabular-nums}
   .sbar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
@@ -335,7 +335,7 @@
     .pfintro{grid-column:1/-1}
   }
   @media (min-width:820px){
-    .hrtools{max-width:none}
+    .hrtools{max-width:720px}
     .hrgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
     .pav{aspect-ratio:1/1.08}
     .sheet{top:50%;left:50%;right:auto;bottom:auto;width:min(980px,94vw);height:min(88vh,800px);
@@ -1082,7 +1082,7 @@
 
   function browsSvg(L) {
     var hair = L.hair || '#20242c';
-    var col = shade(hair, 0.95);
+    var col = shade(hair, 0.62);
     var w = L.brow === 'thick' ? 5.4 : (L.brow === 'thin' ? 2.4 : 3.8);
     var d1, d2;
     if (L.brow === 'arch') {
@@ -1497,7 +1497,12 @@
     for (var t = 0; t < tabs.length; t++) {
       var tb = tabs[t];
       var id = tb.getAttribute ? tb.getAttribute('data-tab') : '';
-      var on = (id === (hrTab === 'dossier' ? (dqPid && PERSON[dqPid] && PERSON[dqPid].cur ? 'roster' : 'market') : hrTab));
+      var curTab = hrTab;
+      if (hrTab === 'dossier') {
+        var dp = dqPid ? PERSON[dqPid] : null;
+        curTab = (dp && roster[dp.role] === dp.id) ? 'roster' : 'market';
+      }
+      var on = (id === curTab);
       if (tb.classList) { on ? tb.classList.add('on') : tb.classList.remove('on'); }
     }
     if (!body) { return; }
@@ -1512,8 +1517,7 @@
     for (var i = 0; i < ROLES.length; i++) {
       var rid = ROLES[i].id;
       var p = staffPerson(rid);
-      h += p ? cardHtml(p, 'roster') : vacantCardHtml(rid);
-    }
+      h += p ? cardHtml(p, 'roster') : vacantCardHtml(rid);    }
     h += '</div>';
     return h;
   }
@@ -1572,7 +1576,7 @@
     var r = ROLE[p.role];
     var inRole = roster[p.role] === p.id;
     var h = '<div class="dossier">';
-    h += '<button class="dback" data-act="tab" data-tab="' + (p.cur ? 'roster' : 'market') + '">← 명단으로</button>';
+    h += '<button class="dback" data-act="tab" data-tab="' + (inRole ? 'roster' : 'market') + '">← 명단으로</button>';
     h += '<div class="dtop"><div class="dbig">' + portraitSVG(p) + '</div><div class="dinfo">';
     h += '<div class="dname">' + p.name + '</div>';
     h += '<div class="dmeta">' + p.age + '세 · ' + p.nat + ' · ' + r.icon + ' ' + r.title + '</div>';
@@ -1593,6 +1597,7 @@
     h += '</div><div class="dqans" id="dqAns">질문을 누르면 후보가 바로 답합니다.</div>';
     h += '<div class="dacts">';
     if (inRole) {
+      h += '<button class="hbtn gold big" data-act="swap" data-role="' + p.role + '">🔄 이 직무 후보 보기</button>';
       h += '<button class="hbtn red big" data-act="fire" data-role="' + p.role + '">🚫 해고 (공석으로)</button>';
     } else {
       h += '<button class="hbtn mint big" data-act="hire" data-pid="' + p.id + '">✅ 채용 / 이 직무로 교체</button>';
