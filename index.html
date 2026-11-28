@@ -165,11 +165,32 @@
   }
   .btn.ghost{color:#cfdcf0}
   .btn[disabled]{opacity:.55;cursor:default;transform:none}
-  #decision{display:none;gap:7px;margin-top:7px}
-  #decision.on{display:flex}
-  #decision .btn{flex:1 1 auto;justify-content:center;padding:11px 10px;font-size:12.5px;border-radius:13px}
-  .btn.approve{border-color:rgba(37,208,165,.6);background:linear-gradient(180deg,#43f0c1,#12b98d);color:#022b21;box-shadow:0 8px 22px rgba(37,208,165,.28)}
+  #decision{display:none;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+  #decision.on{display:grid}
+  #decision .btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 11px;border-radius:13px;line-height:1.26;white-space:normal;text-align:left}
+  #decision .btn b{font-size:12.5px;font-weight:900;letter-spacing:-.01em}
+  #decision .btn span{font-size:9.5px;font-weight:700;opacity:.82}
+  #decision .btn.a{border-color:rgba(254,190,16,.7);background:linear-gradient(180deg,#FFE7A2,#FEBE10);color:#211a05;box-shadow:0 8px 22px rgba(254,190,16,.26)}
+  #decision .btn.b{border-color:rgba(37,208,165,.62);background:linear-gradient(180deg,#43f0c1,#12b98d);color:#022b21;box-shadow:0 8px 22px rgba(37,208,165,.24)}
+  #decision .redo{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;padding:8px;font-size:11px;border-color:rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));color:#cfdcf0}
+  #decided{display:none;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding:9px 11px;border-radius:13px;border:1px solid rgba(37,208,165,.42);background:linear-gradient(180deg,rgba(37,208,165,.18),rgba(37,208,165,.05))}
+  #decided.on{display:flex}
+  #decided .dtx{min-width:0}
+  #decided .dtext{font-size:12.5px;font-weight:900;color:#9BFFDE;letter-spacing:-.01em}
+  #decided .dsub{font-size:9.5px;color:#a6cbbf;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #decided .btn{flex:0 0 auto;padding:7px 10px;font-size:11px;border-radius:11px}
   .btn.redo{border-color:rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));color:#e6eefa}
+  @media (min-width:760px){
+    #decision{grid-template-columns:1fr 1fr auto}
+    #decision .redo{grid-column:auto;align-self:stretch}
+  }
+
+  /* ---------- HUD 인사·분석 도구 ---------- */
+  .hrtools{display:flex;gap:6px;margin-top:7px;max-width:580px}
+  .hrtools .btn{flex:1 1 0;justify-content:center;padding:8px 8px;font-size:11.5px;border-radius:12px}
+  .hrtools .btn.hr{border-color:rgba(254,190,16,.38);background:linear-gradient(180deg,rgba(254,190,16,.16),rgba(254,190,16,.04));color:#FFE7A2;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+  .hrtools .btn.pf{border-color:rgba(53,208,240,.36);background:linear-gradient(180deg,rgba(53,208,240,.16),rgba(53,208,240,.04));color:#BDF2FF;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+  .hrtools .btn.hr:active,.hrtools .btn.pf:active{transform:scale(.985)}
 
   /* ---------- 회의록 서랍 ---------- */
   #scrim{position:fixed;top:0;right:0;bottom:0;left:0;z-index:55;background:rgba(2,5,10,.6);opacity:0;pointer-events:none;transition:opacity .3s}
@@ -202,6 +223,129 @@
   .note.ok:before{background:var(--mint)}
   .note.ok .nm{color:#8cf4d6}
   .empty{font-size:11.5px;color:var(--muted);padding:16px 0}
+
+  /* ---------- 인사 · 선수분석 시트 ---------- */
+  .sheetScrim{position:fixed;top:0;right:0;bottom:0;left:0;z-index:69;background:rgba(2,5,10,.66);opacity:0;pointer-events:none;transition:opacity .3s}
+  .sheetScrim.on{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;top:0;right:0;bottom:0;left:0;z-index:70;display:flex;flex-direction:column;min-height:0;
+    background:linear-gradient(180deg,rgba(10,18,31,.995),rgba(4,8,15,1));
+    border-top:1px solid rgba(254,190,16,.24);
+    box-shadow:0 -30px 80px rgba(0,0,0,.7);
+    transform:translateY(101%);visibility:hidden;
+    transition:transform .34s cubic-bezier(.22,.9,.24,1),visibility .34s;
+    padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+  }
+  .sheet.open{transform:none;visibility:visible}
+  .sheet.blue{border-top-color:rgba(53,208,240,.3)}
+  .hrh{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 14px 6px}
+  .hrk{font-size:14.5px;font-weight:900;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+  .hrs{font-size:10.5px;color:var(--muted);margin-top:3px;font-weight:700}
+  .hrx{flex:0 0 auto;appearance:none;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#dbe6f7;
+    width:32px;height:32px;border-radius:10px;font-size:14px;cursor:pointer;line-height:1}
+  .hrtabs{flex:0 0 auto;display:flex;gap:6px;padding:8px 14px 0;overflow-x:auto;scrollbar-width:none}
+  .hrtabs::-webkit-scrollbar{display:none}
+  .hrtab{flex:0 0 auto;appearance:none;font-family:inherit;border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.05);color:#b9c9e0;font-size:11px;font-weight:800;padding:8px 11px;border-radius:11px;cursor:pointer;white-space:nowrap}
+  .hrtab.on{color:#1c1606;border-color:rgba(254,190,16,.75);background:linear-gradient(180deg,#FFE08A,#FEBE10)}
+  .hrtab b{font-weight:900;opacity:.75}
+  .hrbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:11px 14px 22px}
+  .hrfoot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:8px 14px 10px;border-top:1px solid rgba(255,255,255,.08);font-size:10px;color:#7d90ac}
+  .hintline{font-size:10.5px;line-height:1.55;color:#93a8c4;margin:2px 0 10px}
+  .hintline b{color:#dbe7f7}
+  .hlink{appearance:none;border:0;background:none;color:var(--gold2);font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer;text-decoration:underline;padding:0}
+  .hrgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .pcard{position:relative;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:15px;
+    border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015))}
+  .pcard.vac{opacity:.78;border-style:dashed}
+  .pav{position:relative;width:100%;aspect-ratio:1/1.1;border-radius:12px;overflow:hidden;background:#08111d}
+  .pav svg{display:block;width:100%;height:100%}
+  .prate{position:absolute;right:7px;top:7px;padding:3px 6px;border-radius:9px;font-size:10.5px;font-weight:900;color:#04140f;
+    background:linear-gradient(180deg,#7FF3D2,#25D0A5);box-shadow:0 4px 12px rgba(37,208,165,.35)}
+  .pnm{font-size:12px;font-weight:900;letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prole{font-size:9.5px;color:#9fb3ce;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ptag{display:inline-block;font-size:9px;font-weight:800;color:#FFE7A2;background:rgba(254,190,16,.12);
+    border:1px solid rgba(254,190,16,.24);padding:2px 6px;border-radius:999px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .racts{display:flex;flex-direction:column;gap:4px;margin-top:auto}
+  .hbtn{appearance:none;font-family:inherit;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);
+    color:#dce8f8;font-size:10px;font-weight:800;padding:6px 7px;border-radius:9px;cursor:pointer;text-align:center;white-space:nowrap}
+  .hbtn:active{transform:scale(.98)}
+  .hbtn.gold{border-color:rgba(254,190,16,.5);color:#211a05;background:linear-gradient(180deg,#FFE7A2,#FEBE10)}
+  .hbtn.mint{border-color:rgba(37,208,165,.45);color:#022b21;background:linear-gradient(180deg,#43f0c1,#12b98d)}
+  .hbtn.red{border-color:rgba(255,107,115,.42);color:#FFD9DB;background:rgba(255,107,115,.13)}
+  .hbtn.big{flex:1 1 0;padding:11px 10px;font-size:11.5px;border-radius:12px}
+  .dossier{max-width:780px;margin:0 auto}
+  .dback{appearance:none;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#cfdcf0;
+    font-family:inherit;font-size:10.5px;font-weight:800;padding:6px 10px;border-radius:9px;cursor:pointer;margin-bottom:10px}
+  .dtop{display:flex;gap:12px;align-items:flex-start}
+  .dbig{flex:0 0 118px;width:118px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  .dbig svg{display:block;width:100%;height:auto}
+  .dinfo{min-width:0;flex:1 1 auto}
+  .dname{font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+  .dmeta{font-size:10.5px;color:#9fb3ce;font-weight:700;margin-top:3px}
+  .dtag{display:inline-block;margin-top:6px;font-size:10px;font-weight:800;color:#FFE7A2;background:rgba(254,190,16,.13);border:1px solid rgba(254,190,16,.28);padding:3px 8px;border-radius:999px}
+  .drate{display:flex;align-items:baseline;gap:5px;margin-top:8px}
+  .drate b{font-size:22px;font-weight:900;color:#7FF3D2;line-height:1;font-variant-numeric:tabular-nums}
+  .drate span{font-size:9.5px;color:#8fa5c4;font-weight:700}
+  .drate em{font-style:normal;font-size:9px;font-weight:900;color:#04140f;background:#7FF3D2;padding:2px 6px;border-radius:999px}
+  .dphil{margin-top:8px;font-size:11px;line-height:1.5;color:#e9e2c8;font-weight:700}
+  .dsec{margin:14px 0 6px;font-size:10px;font-weight:900;letter-spacing:.06em;color:#8fa5c4;display:flex;align-items:center;gap:6px}
+  .dsec:before{content:"";width:3px;height:11px;border-radius:2px;background:rgba(254,190,16,.7)}
+  .dcar{font-size:11.5px;line-height:1.6;color:#cfdcef}
+  .dstats{display:grid;gap:7px}
+  .srow{display:grid;grid-template-columns:82px 1fr 32px;gap:8px;align-items:center;font-size:10.5px;color:#c3d2e6;font-weight:700}
+  .srow.small{grid-template-columns:64px 1fr 26px;font-size:9.5px;gap:6px}
+  .srow b{text-align:right;font-weight:900;color:#e8f1fb;font-variant-numeric:tabular-nums}
+  .sbar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+  .sbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#25D0A5,#FEBE10)}
+  .dqbtns{display:flex;flex-wrap:wrap;gap:6px}
+  .qbtn{appearance:none;font-family:inherit;border:1px solid rgba(139,123,255,.42);background:rgba(139,123,255,.1);
+    color:#ddd6ff;font-size:10.5px;font-weight:800;padding:8px 10px;border-radius:11px;cursor:pointer;text-align:left}
+  .qbtn.on{color:#0d0820;border-color:#C3B6FF;background:linear-gradient(180deg,#D8CFFF,#8B7BFF)}
+  .dqans{margin-top:8px;padding:11px 12px;border-radius:12px;border:1px solid rgba(139,123,255,.3);
+    background:rgba(139,123,255,.08);font-size:11.5px;line-height:1.6;color:#dbe6f8;min-height:56px}
+  .dqans .qwho{font-size:9.5px;font-weight:900;color:#B9ABFF;margin-bottom:4px}
+  .dqans p{margin:0;white-space:pre-line}
+  .dacts{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 6px}
+  /* 선수 분석 */
+  .pfintro{margin:2px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(53,208,240,.24);
+    background:linear-gradient(180deg,rgba(53,208,240,.1),rgba(53,208,240,.02));font-size:10.5px;line-height:1.6;color:#cfe9f4}
+  .pfintro b{color:#9BEAFF}
+  .pfgrid{display:grid;gap:10px;grid-template-columns:1fr}
+  .pfcard{border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
+  .pfhead{display:flex;align-items:center;gap:10px}
+  .pfring{width:52px;height:52px;flex:0 0 auto}
+  .pfname{font-size:13px;font-weight:900;letter-spacing:-.01em}
+  .pfpos{font-size:9.5px;color:#9fb3ce;font-weight:700;margin-top:2px}
+  .pfstats{display:grid;gap:5px;margin-top:10px}
+  .pfcomment{font-size:11.5px;line-height:1.6;color:#cfdcef;margin-top:9px}
+  .pfkey{margin-top:8px;font-size:11px;line-height:1.5;color:#FFE7A2;background:rgba(254,190,16,.09);
+    border-left:2px solid rgba(254,190,16,.6);padding:6px 9px;border-radius:0 9px 9px 0;font-weight:700}
+  .pffoot{margin:12px 0 4px;font-size:9.5px;color:#7d90ac;text-align:center}
+  #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translate(-50%,14px);z-index:120;
+    padding:9px 14px;border-radius:12px;font-size:11.5px;font-weight:800;color:#04140f;
+    background:linear-gradient(180deg,#FFE7A2,#FEBE10);box-shadow:0 12px 32px rgba(0,0,0,.55);
+    opacity:0;pointer-events:none;transition:opacity .24s,transform .24s;max-width:88vw;text-align:center}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (min-width:760px){
+    .dbig{flex-basis:168px;width:168px}
+    .dname{font-size:21px}
+    .pfgrid{grid-template-columns:1fr 1fr}
+    .pfintro{grid-column:1/-1}
+  }
+  @media (min-width:820px){
+    .hrtools{max-width:none}
+    .hrgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+    .pav{aspect-ratio:1/1.08}
+    .sheet{top:50%;left:50%;right:auto;bottom:auto;width:min(980px,94vw);height:min(88vh,800px);
+      border-radius:22px;border:1px solid rgba(254,190,16,.26);box-shadow:0 40px 120px rgba(0,0,0,.78);
+      transform:translate(-50%,-46%) scale(.985);opacity:0;visibility:hidden;transition:transform .28s,opacity .28s,visibility .28s}
+    .sheet.open{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible}
+    .hrbody{padding:14px 18px 24px}
+    .hrh{padding:16px 18px 6px}
+    .hrtabs{padding:8px 18px 0}
+  }
 
   @media (max-width:380px){
     .btxt .t1{font-size:11.5px}
@@ -284,9 +428,22 @@
         </div>
       </div>
 
+      <div class="hrtools">
+        <button class="btn hr" id="hrBtn">👔 인사·면접</button>
+        <button class="btn pf" id="pfBtn">📊 선수 분석</button>
+      </div>
+
       <div id="decision">
-        <button class="btn approve" id="approveBtn">✅ 승인 (아스널전 준비)</button>
+        <button class="btn a" id="choiceA"><b>✅ A안 결정</b><span>전반 총력 압박 · 선제골 승부</span></button>
+        <button class="btn b" id="choiceB"><b>🛡️ B안 결정</b><span>후반 실리 역습 · 무실점 버티기</span></button>
         <button class="btn redo" id="redoBtn">🔄 다시 회의하기</button>
+      </div>
+      <div id="decided">
+        <div class="dtx">
+          <div class="dtext" id="decidedText">✅ A안 확정</div>
+          <div class="dsub" id="decidedSub"></div>
+        </div>
+        <button class="btn redo" id="redoBtn2">🔄 다시 회의하기</button>
       </div>
     </div>
   </footer>
@@ -306,6 +463,44 @@
   </div>
   <div id="notesList"></div>
 </aside>
+
+<div class="sheetScrim" id="hrScrim"></div>
+<section class="sheet" id="hr" aria-label="인사 · 면접">
+  <div class="hrh">
+    <div>
+      <div class="hrk">👔 인사 · 면접 · 스카우트</div>
+      <div class="hrs" id="hrSub">현직 8명 · 공석 0명</div>
+    </div>
+    <button class="hrx" id="hrClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="hrtabs">
+    <button class="hrtab on" data-tab="roster">현직 프런트 <b>8</b></button>
+    <button class="hrtab" data-tab="market">스카우트 시장 <b>10</b></button>
+  </div>
+  <div class="hrbody" id="hrBody"></div>
+  <div class="hrfoot">
+    <span>채용 · 교체 · 해고는 이 기기에 자동 저장됩니다</span>
+    <button class="hbtn" data-act="reset" id="hrReset">↺ 인사 초기화</button>
+  </div>
+</section>
+
+<div class="sheetScrim" id="pfScrim"></div>
+<section class="sheet blue" id="pf" aria-label="선수 경기력 분석">
+  <div class="hrh">
+    <div>
+      <div class="hrk">📊 선수 경기력 리포트</div>
+      <div class="hrs" id="pfSub">데이터 분석팀 · 아스널전 핵심 포인트</div>
+    </div>
+    <button class="hrx" id="pfClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="hrbody" id="pfBody"></div>
+  <div class="hrfoot">
+    <span>데이터 분석팀 산출 · 2026.11.28</span>
+    <span>UCL 5전 전승</span>
+  </div>
+</section>
+
+<div id="toast"></div>
 
 <script>
 (function(){
@@ -470,14 +665,14 @@
   var PHASES = [
     { n: 1, short: '소집 & 현황', sub: '회의 소집 · 부서 현황', badge: '1단계 · 소집 & 현황',
       board: ['제1차 프런트 전략회의', 'UCL 5전 전승 · 승점 15점 단독 1위', '12/10 아스널 원정 · 오늘 밤 알라베스전'] },
-    { n: 2, short: '데이터 & 전술', sub: 'xG · 실점 추이 · 전술 카드', badge: '2단계 · 데이터 & 전술',
-      board: ['PSV전 5-1 · 후반 4골 폭발', '최근 5경기 실점 8 · 전반 실점 주의', '무리뉴: 16강 직행까지 승점 3~4점'] },
+    { n: 2, short: '데이터 & 전술', sub: 'xG · 선수 경기력 · 전술 카드', badge: '2단계 · 데이터 & 전술',
+      board: ['PSV전 5-1 · 후반 4골 폭발', '음바페 챔스 5경기 연속골 · 벨링엄 2경기 연속골', '무리뉴: 16강 직행까지 승점 3~4점'] },
     { n: 3, short: '현지 여론 & 이적', sub: '마르카 · 아스 · 보강 우선순위', badge: '3단계 · 현지 여론 & 이적',
       board: ['마르카: 완벽한 5연승, 그러나 수비는 경고음', '겨울 보강 1순위 — 수비형 미드필더', '루머 3건 검증 결과 모두 무근거'] },
     { n: 4, short: '레드팀 반론 & 토론', sub: '리스크 검증 · 티키타카', badge: '4단계 · 레드팀 반론 & 토론',
       board: ['레드팀: 아스널 원정 초반 실점 위험', '대응 — 초반 15분 안전 운영', '교체 3장은 60~70분 투입'] },
-    { n: 5, short: '총괄 보고 & 결재', sub: '핵심 3줄 보고 · 구단주 결재', badge: '5단계 · 총괄 보고 & 결재',
-      board: ['최종 안: 초반 안전 · 후반 승부수 · 겨울 보강 1명', '구단주 결재 대기', '승인 시 아스널전 준비 착수'] }
+    { n: 5, short: '총괄 보고 & 결재', sub: '두 가지 안 · 구단주 최종 결정', badge: '5단계 · 총괄 보고 & 결재',
+      board: ['A안 전반 총력 압박 vs B안 후반 실리 역습', '구단주 최종 결정 대기', '결정 시 전 부서 즉시 가동'] }
   ];
 
   var BEATS = [
@@ -496,6 +691,10 @@
     { p: 2, who: 'data', text: '데이터팀입니다. PSV전 5-1, 다섯 골 중 네 골이 후반에 나왔습니다. 전반 xG 0.6, 후반 2.4입니다.' },
     { p: 2, who: 'data', text: '최근 5경기 실점은 1, 3, 1, 2, 1. 이기고 있어도 매 경기 실점이 따라옵니다.' },
     { p: 2, who: 'data', text: '아스널은 전방 압박 강도가 리그 상위입니다. 후방 빌드업 첫 패스가 통계적으로 가장 위험한 지점입니다.' },
+    { p: 2, who: 'data', text: '구단주님이 따로 시키신 선수 경기력 분석입니다. 음바페는 챔스 5경기 연속골, PSV전 멀티골. 결정력·박스 침투 모두 팀 최상입니다.' },
+    { p: 2, who: 'data', text: '벨링엄은 PSV전 환상적인 발리골 포함 2경기 연속골. 중원 지배력과 리더십까지, 지금 우리 팀의 척추입니다.' },
+    { p: 2, who: 'data', text: '아르다 귈러와 베르나르두 실바는 하프타임 투입 후 후반 흐름을 바꾼 카드입니다. 투입 직후 패스와 창의성 지표가 급상승합니다.' },
+    { p: 2, who: 'data', text: '발베르데와 비니시우스는 활동량·측면 돌파가 리그 최상위. 반대로 추아메니와 센터백 라인의 전반 실점 관리가 남은 숙제입니다.' },
     { p: 2, who: 'tact', text: '전술입니다. 무리뉴 감독 기자회견 그대로 옮깁니다. "플레이오프 없이 16강 직행하려면 승점 3~4점이 더 필요하다."' },
     { p: 2, who: 'tact', text: '우리 패턴은 정해져 있습니다. 전반에 끌려가고, 하프타임 영상 피드백, 후반에 뒤집는 것.' },
     { p: 2, who: 'tact', text: '귈러·베르나르두 실바·벨링엄 조합이 들어오면 후반 전개 속도가 확 올라갑니다. 아스널전도 이 카드가 승부처입니다.' },
@@ -521,11 +720,1062 @@
     { p: 4, who: 'owner', text: '좋습니다. 디렉터, 최종 보고 올려 주십시오.' },
 
     /* ── 5단계 · 총괄 보고 & 결재 ── */
-    { p: 5, who: 'dir', text: '최종 보고입니다, 구단주님. 첫째, 아스널전 초반 15분은 안전 운영으로 실점을 막습니다.' },
-    { p: 5, who: 'dir', text: '둘째, 후반 30분에 귈러·베르나르두 실바·벨링엄 카드로 승부를 뒤집습니다.' },
-    { p: 5, who: 'dir', text: '셋째, 겨울 이적은 수비형 미드필더 1명으로 좁혔습니다. 루머 3건은 검증 결과 무근거입니다.' },
-    { p: 5, who: 'dir', text: '이상입니다. 결재 부탁드립니다, 구단주님.', decision: true }
+    { p: 5, who: 'dir', text: '최종 보고입니다, 구단주님. 겨울 보강은 수비형 미드필더 1명으로 좁혔고, 루머 3건은 검증 결과 무근거입니다.' },
+    { p: 5, who: 'dir', text: '오늘 결정할 것은 하나입니다. 아스널 원정, 두 가지 안을 올립니다.' },
+    { p: 5, who: 'dir', text: 'A안, 전반 총력 압박. 음바페·벨링엄·귈러를 처음부터 동시 가동해 선제골, 원정 승점 3점으로 16강을 조기 확정합니다.' },
+    { p: 5, who: 'dir', text: 'B안, 무리뉴식 실리 역습. 전반은 수비 안정으로 무실점을 버티고, 후반 귈러·비니시우스 투입으로 한 방을 노립니다.' },
+    { p: 5, who: 'dir', text: '어느 쪽으로 가시겠습니까, 구단주님. 결정해 주십시오.', decision: true }
   ];
+
+  /* =========================================================
+     3.5 인사 · 면접 · 스카우트 + 선수 분석 데이터
+     ========================================================= */
+  var ROLES = [
+    { id: 'dir',   title: '총괄 디렉터',      icon: '💼', accent: '#5AA7FF', desc: '회의 진행 · 총괄 보고' },
+    { id: 'tact',  title: '전술가',          icon: '🧠', accent: '#8B7BFF', desc: '전술 설계 · 상대 분석' },
+    { id: 'data',  title: '데이터 애널리스트', icon: '📊', accent: '#35D0F0', desc: 'xG · 선수 경기력 분석' },
+    { id: 'scout', title: '스카우터',        icon: '🕵️', accent: '#25D0A5', desc: '현장 스카우팅 · 전력 정보' },
+    { id: 'med',   title: '의무팀장',        icon: '🏥', accent: '#FF8FB0', desc: '메디컬 · 체력 관리' },
+    { id: 'press', title: '현지 기자',       icon: '📰', accent: '#FFB03A', desc: '마드리드 프레스 · 여론' },
+    { id: 'trans', title: '이적시장 팀장',    icon: '💸', accent: '#8FE06A', desc: '영입 · 협상 · 루머 검증' },
+    { id: 'red',   title: '반론가 (레드팀)',  icon: '🔴', accent: '#FF6B73', desc: '리스크 검증 · 반론' }
+  ];
+  var ROLE = {};
+  for (var ri = 0; ri < ROLES.length; ri++) { ROLE[ROLES[ri].id] = ROLES[ri]; }
+
+  var STAT_KEYS = ['전술안', '데이터 분석', '협상/소통', '위기관리', '멘탈'];
+  var INTERVIEW = [
+    '아스널 원정 필승 전략은?',
+    '무리뉴 감독과 충돌하면?',
+    '당신만의 강점은?'
+  ];
+
+  /* ---------------------------------------------------------
+     인물 카드 (현직 8명 + 외부 후보 10명)
+     --------------------------------------------------------- */
+  var PEOPLE = [
+    /* ── 현직 프런트 ── */
+    { id: 's_dir_raul', role: 'dir', cur: true, name: '라울 세르반테스', short: '세르반테스',
+      age: 49, nat: '스페인', tag: '노련한 조율자', phil: '회의는 짧게, 결론은 굵게.',
+      career: '레알 마드리드 유스 출신. 20년간 구단 행정을 거치며 세 차례 감독 교체기를 무사히 넘겼다.',
+      stats: [82, 78, 90, 88, 86],
+      look: { skin: '#EFC49E', hair: '#3a2f28', hairStyle: 'receding', brow: 'thick', eyes: 'warm', mouth: 'smile', facial: 'goatee', glasses: false, acc: 'none', suit: '#152a4a', suit2: '#20406e', iris: '#4a3423' },
+      qa: [
+        '원정은 소음과 함께 시작됩니다. 초반 15분을 조용히 넘기고, 후반에 우리 리듬으로 바꿉니다. 그 사이 벤치가 할 일을 미리 정해 두죠.',
+        '충돌은 회의실 밖으로 나가면 안 됩니다. 감독의 재량은 존중하되, 결정의 근거는 구단이 쥡니다. 그 사이를 제가 막습니다.',
+        '아홉 명을 한 목소리로 만드는 일입니다. 20년간 해 온 일이고, 오늘 회의도 그걸로 끝냈습니다.'
+      ] },
+    { id: 's_tact_mateo', role: 'tact', cur: true, name: '마테오 리날디', short: '리날디',
+      age: 43, nat: '이탈리아', tag: '차분한 전술 장인', phil: '패턴은 반복에서 완성된다.',
+      career: '세리에A 분석관 출신. 포지셔널 플레이와 하프타임 영상 피드백으로 유명하다.',
+      stats: [88, 80, 72, 80, 78],
+      look: { skin: '#F2C7A3', hair: '#1b1524', hairStyle: 'short', brow: 'arch', eyes: 'sharp', mouth: 'flat', facial: 'none', glasses: true, acc: 'none', suit: '#241b52', suit2: '#3a2a7a', iris: '#2a2118' },
+      qa: [
+        '전반 15분은 라인을 5미터 내리고 길게 넘깁니다. 아스널 압박 1선을 지나면 후방에 공간이 남습니다. 후반엔 귈러 카드로 그 공간을 찌릅니다.',
+        '감독과 전술가는 싸우는 게 일입니다. 다만 싸움은 데이터로 합니다. 근거를 붙여 올리면 감독도 무시하지 못합니다.',
+        '패턴을 반복해 몸에 새기는 것. 선수들이 생각 없이 움직일 수 있게 만드는 게 제 전술입니다.'
+      ] },
+    { id: 's_data_dohyun', role: 'data', cur: true, name: '김도현', short: '도현',
+      age: 36, nat: '한국', tag: '숫자에 진심인 분석가', phil: '느낌은 데이터로 검증한다.',
+      career: 'K리그 데이터팀에서 시작해 유럽 5대 리그 xG 모델을 직접 만들었다.',
+      stats: [70, 94, 66, 72, 80],
+      look: { skin: '#F7CFAC', hair: '#1d2026', hairStyle: 'short', brow: 'flat', eyes: 'narrow', mouth: 'flat', facial: 'none', glasses: true, acc: 'none', suit: '#12303f', suit2: '#1b4a5e', iris: '#221a12' },
+      qa: [
+        '아스널은 전방 압박 강도가 리그 상위입니다. 후방 빌드업 첫 패스의 위험 지역을 피하고, 두 번째 패스로 측면 전환을 노립니다.',
+        '감독이 데이터를 무시하면, 그 경기 장면을 클립으로 다시 보여 줍니다. 말이 아니라 장면으로 설득합니다.',
+        'xG와 실제 득점의 차이를 먼저 봅니다. 운이 좋은 팀과 잘하는 팀을 구분하는 게 제 일입니다.'
+      ] },
+    { id: 's_scout_pedro', role: 'scout', cur: true, name: '페드로 사라비아', short: '사라비아',
+      age: 55, nat: '스페인', tag: '현장의 늙은 사냥꾼', phil: '선수는 경기장에서 말한다.',
+      career: '30년간 유럽 전역을 돌며 200명 넘는 선수 리포트를 썼다. 실패한 영입이 거의 없다.',
+      stats: [74, 70, 82, 78, 84],
+      look: { skin: '#C98C60', hair: '#8a8f96', hairStyle: 'bald', brow: 'thick', eyes: 'tired', mouth: 'smirk', facial: 'mustache', glasses: false, acc: 'none', suit: '#0d3a44', suit2: '#125b5c', iris: '#3a2415' },
+      qa: [
+        '아스널 오른쪽 풀백은 후반에 올라갑니다. 그 뒤 공간이 필승 지점입니다. 현장에서 세 시즌 봤습니다.',
+        '감독이 원하는 유형을 못 구해 주면 제 잘못입니다. 충돌보다 결과로 답합니다.',
+        '카메라에 안 잡히는 움직임을 봅니다. 볼이 없을 때 어디에 서 있는지, 그게 선수의 진짜 실력입니다.'
+      ] },
+    { id: 's_med_haneul', role: 'med', cur: true, name: '이하늘', short: '하늘',
+      age: 41, nat: '한국', tag: '꼼꼼한 재활 전문의', phil: '부상은 미리 막는다.',
+      career: '스포츠의학 전공. 세 시즌 연속 근육 부상 발생률 리그 최저를 기록했다.',
+      stats: [60, 74, 76, 92, 88],
+      look: { skin: '#F2D7BD', hair: '#24201d', hairStyle: 'bob', brow: 'arch', eyes: 'warm', mouth: 'smile', facial: 'none', glasses: false, acc: 'earring', suit: '#2b3348', suit2: '#3c4763', iris: '#2a1d12', coat: true },
+      qa: [
+        '아스널 원정은 활동량 싸움입니다. 70분 이후 교체 카드 3장을 전제로, 주전 5명의 부하를 오늘부터 나눠 관리하겠습니다.',
+        '선수를 함부로 쓰라는 요구에는 의무 기록으로 답합니다. 감독도 부상으로 선수를 잃는 건 원하지 않습니다.',
+        '부상을 치료하는 게 아니라 미리 막는 것. 우리 팀은 이미 그렇게 바뀌었습니다.'
+      ] },
+    { id: 's_press_alvaro', role: 'press', cur: true, name: '알바로 카스티요', short: '카스티요',
+      age: 47, nat: '스페인', tag: '마드리드 토박이 기자', phil: '여론도 전력이다.',
+      career: '마드리드 지역지에서 20년. 구단과 언론 사이의 완충 지대를 스스로 만들어 왔다.',
+      stats: [62, 66, 94, 70, 82],
+      look: { skin: '#E7B48C', hair: '#4a3324', hairStyle: 'wavy', brow: 'flat', eyes: 'sharp', mouth: 'smirk', facial: 'none', glasses: false, acc: 'none', suit: '#3a2a14', suit2: '#55401f', iris: '#3b2a18' },
+      qa: [
+        '언론전도 경기의 일부입니다. 원정 전날 인터뷰에서 압박을 아스널 쪽으로 돌려놓겠습니다.',
+        '무리뉴 감독과의 마찰은 오히려 기사가 됩니다. 다만 팀에 해가 되면 제가 먼저 선을 긋습니다.',
+        '마드리드에서 20년 살았습니다. 이 도시가 어떤 말에 흔들리는지 압니다.'
+      ] },
+    { id: 's_trans_erhan', role: 'trans', cur: true, name: '에르한 데미르', short: '데미르',
+      age: 44, nat: '튀르키예', tag: '흥정의 달인', phil: '가격은 협상으로 만든다.',
+      career: '중동과 남미 시장을 오가며 30건 넘는 이적을 성사시켰다. 오버페이가 없다.',
+      stats: [66, 72, 95, 74, 80],
+      look: { skin: '#D8A177', hair: '#171a16', hairStyle: 'short', brow: 'thick', eyes: 'sharp', mouth: 'flat', facial: 'beard', glasses: true, acc: 'none', suit: '#1d3226', suit2: '#2b4c38', iris: '#2b1c10' },
+      qa: [
+        '필승 전략은 이미 팀에 있고, 제 일은 그 사이 겨울 보강을 미리 끝내 두는 것입니다.',
+        '감독 요구와 예산이 부딪히면 대안 3개를 준비해 갑니다. 선택지는 항상 3개입니다.',
+        '상대가 먼저 가격을 말하게 만드는 것. 흥정은 말이 아니라 순서입니다.'
+      ] },
+    { id: 's_red_vicente', role: 'red', cur: true, name: '비센테 파스', short: '파스',
+      age: 38, nat: '스페인', tag: '신랄한 검증관', phil: '이긴 경기에서도 구멍을 본다.',
+      career: '회계사 출신 리스크 분석가. 구단의 잘못된 결정 7건을 회의 단계에서 막아냈다.',
+      stats: [80, 82, 70, 88, 90],
+      look: { skin: '#F5C9A6', hair: '#C0352C', hairStyle: 'spiky', brow: 'arch', eyes: 'sharp', mouth: 'frown', facial: 'none', glasses: false, acc: 'none', suit: '#4a1520', suit2: '#6d1f2a', iris: '#3a2018' },
+      qa: [
+        '필승 전략보다 먼저, 지는 시나리오를 지웁니다. 전반 실점만 막으면 우리가 이깁니다.',
+        '감독이 틀렸다고 생각하면 말합니다. 대신 근거 없이는 말하지 않습니다.',
+        '모두가 동의할 때 반대쪽을 봅니다. 오늘 회의에서도 그랬고요.'
+      ] },
+
+    /* ── 외부 영입 후보 ── */
+    { id: 'c_dir_marco', role: 'dir', name: '마르코 베르티', short: '베르티',
+      age: 47, nat: '이탈리아', tag: '냉철한 데이터 광인', phil: '감동은 결과가 만든다. 결과는 숫자가 만든다.',
+      career: '세리에A 구단 분석총괄. 감독 3명을 데이터로 교체 권고해 전부 적중시켰다.',
+      stats: [86, 97, 68, 84, 76],
+      look: { skin: '#E7B48C', hair: '#2b1f18', hairStyle: 'short', brow: 'thin', eyes: 'narrow', mouth: 'flat', facial: 'none', glasses: true, acc: 'none', suit: '#101a30', suit2: '#1c2f52', iris: '#2f2a24' },
+      qa: [
+        '아스널 압박의 트리거는 우리 오른쪽 빌드업입니다. 그 라인을 지우고, 후반 30분 교체로 기대 득점을 0.6 올립니다.',
+        '감독과의 충돌은 확률 문제입니다. 감독의 재량은 남기고, 결정의 근거는 제가 숫자로 고정합니다.',
+        '감정 없이 결정하는 것. 회의록도 세 줄로 끝냅니다.'
+      ],
+      lines: [
+        '제1차 프런트 전략회의 시작합니다. 출석 9명, 결석 0. 안건은 하나로 압축했습니다.',
+        '목표는 두 개입니다. 오늘 밤 알라베스 승리, 그리고 12월 10일 아스널 원정에서 16강 직행 확정.',
+        '현황 접수. 다음은 숫자입니다. 데이터팀.',
+        '정리하면 전반은 실점 확률을 낮추고, 후반에 기대 득점을 올립니다. 레드팀, 반론 있으면 지금.',
+        '여론과 시장 접수. 이제 확률을 깎아 볼 시간입니다. 레드팀.',
+        '결론 세 줄입니다. 초반 15분 안전 운영, 후반 30분 승부수, 교체 3장은 60~70분.',
+        '최종 보고입니다, 구단주님. 겨울 보강은 수비형 미드필더 1명, 루머 3건의 근거는 0입니다.',
+        '결정은 하나입니다. 아스널 원정, 두 가지 안으로 압축했습니다.',
+        'A안, 전반 총력 압박. 음바페·벨링엄·귈러 동시 가동. 선제골 확률이 가장 높은 조합이고, 승점 3점이면 16강 조기 확정입니다.',
+        'B안, 실리 역습. 전반 무실점으로 버티고 후반 귈러·비니시우스로 한 방. 리스크는 낮지만 승부가 후반으로 밀립니다.',
+        '어느 쪽입니까, 구단주님. 숫자로는 A안, 안정은 B안입니다.'
+      ] },
+    { id: 'c_dir_sergio', role: 'dir', name: '세르히오 아길라르', short: '아길라르',
+      age: 44, nat: '스페인', tag: '선수 출신 인간미 단장', phil: '사람을 알아야 팀을 안다.',
+      career: '라리가 300경기 출전 후 단장으로 전향. 라커룸 장악력 하나로 평가가 갈린다.',
+      stats: [80, 66, 93, 82, 91],
+      look: { skin: '#C98C60', hair: '#1f1a17', hairStyle: 'short', brow: 'thick', eyes: 'warm', mouth: 'grin', facial: 'stubble', glasses: false, acc: 'none', suit: '#1b2a44', suit2: '#27405f', iris: '#241a10' },
+      qa: [
+        '선수들이 아스널 원정을 두려워하지 않게 만드는 게 먼저입니다. 경기 계획은 그다음입니다.',
+        '저는 선수 출신입니다. 감독의 말이 왜 그렇게 나오는지 압니다. 대화로 풉니다.',
+        '라커룸을 아는 것. 전술보다 사람이 먼저라는 걸 압니다.'
+      ],
+      lines: [
+        '자, 다들 모였네요. 아홉 명 전원, 얼굴 보니 좋습니다. 회의 시작하죠.',
+        '오늘 할 일은 두 가지예요. 알라베스전 이기고, 12월 10일 아스널 원정에서 16강 직행을 잡는 것.',
+        '현황 잘 들었습니다. 데이터팀, 이어서 말해 주세요.',
+        '정리하면 전반은 참고 후반에 뒤집는 그림이네요. 레드팀, 우리 계획 어디가 아픈지 말해 주세요.',
+        '여론도 시장도 접수했습니다. 자, 레드팀. 솔직하게 말해 주세요.',
+        '세 줄로 정리합니다. 초반 15분 안전 운영, 후반 30분 승부수, 교체는 60~70분.',
+        '구단주님, 최종 보고입니다. 겨울 보강은 수비형 미드필더 한 명, 루머 3건은 직접 확인해 보니 전부 아니었습니다.',
+        '오늘 결정은 하나입니다. 아스널 원정, 두 가지 안을 준비했습니다.',
+        'A안은 전반 총력 압박입니다. 음바페·벨링엄·귈러를 처음부터 함께 써서 선제골, 원정 승점 3점으로 16강을 조기 확정하는 안입니다.',
+        'B안은 실리 역습입니다. 전반은 수비 안정으로 무실점을 버티고, 후반에 귈러·비니시우스를 넣어 한 방을 노립니다.',
+        '구단주님, 어느 쪽으로 가시겠습니까. 선수들은 두 안 모두 준비돼 있습니다.'
+      ] },
+    { id: 'c_tact_andreas', role: 'tact', name: '안드레아스 슈톨', short: '슈톨',
+      age: 41, nat: '독일', tag: '게겐프레싱 광신도', phil: '공은 6초 안에 되찾는다.',
+      career: '독일 2부에서 압박 축구로 두 번 승격. 강도 지표는 리그 1위였다.',
+      stats: [91, 84, 64, 72, 83],
+      look: { skin: '#F2D7BD', hair: '#c9ccd2', hairStyle: 'short', brow: 'flat', eyes: 'sharp', mouth: 'flat', facial: 'none', glasses: false, acc: 'headset', suit: '#20232b', suit2: '#31363f', iris: '#4c7a9a' },
+      qa: [
+        '아스널 빌드업 첫 패스에 압박을 겁니다. 6초 안에 되찾고, 8초 안에 슈팅. 원정에서도 똑같이 합니다.',
+        '충돌이 아니라 경쟁입니다. 제 압박 데이터가 감독의 계획보다 나으면 쓰일 겁니다.',
+        '90분 내내 같은 강도로 뛰게 만드는 것. 그게 게겐프레싱의 전부입니다.'
+      ],
+      lines: [
+        '전술입니다. 16강 직행에 승점 3~4점이 더 필요합니다. 그런데 우리는 수비로는 못 갑니다.',
+        '기본값은 전방 압박입니다. 잃으면 6초 안에 되찾고, 되찾으면 8초 안에 슈팅. 이게 우리 축구입니다.',
+        '귈러·베르나르두 실바·벨링엄이 들어오면 압박 트리거가 살아납니다. 아스널전도 이 카드로 밀어붙입니다.',
+        '반론 인정합니다. 다만 라인을 내리는 대신 압박 시작 지점만 내리죠. 첫 15분은 하프라인부터, 그다음은 전방부터.'
+      ] },
+    { id: 'c_tact_luis', role: 'tact', name: '루이스 코엘류', short: '코엘류',
+      age: 58, nat: '포르투갈', tag: '현실주의 승부사', phil: '아름다운 경기는 기억되지 않는다. 결과가 기억된다.',
+      career: '포르투갈·잉글랜드에서 큰 경기만 골라 이긴 베테랑. 트로피 9개.',
+      stats: [89, 70, 88, 95, 94],
+      look: { skin: '#B97A52', hair: '#8a8f96', hairStyle: 'short', brow: 'thick', eyes: 'sharp', mouth: 'smirk', facial: 'none', glasses: false, acc: 'none', suit: '#2a2f38', suit2: '#3b414c', iris: '#2c1d12' },
+      qa: [
+        '전반은 버티고, 후반에 한 방. 원정에서 예쁜 축구는 필요 없습니다. 결과만 챙깁니다.',
+        '감독과 싸우지 않습니다. 제가 이기면 감독이 이기는 거고, 제가 지면 제가 책임집니다.',
+        '큰 경기에서 덜 흔들리는 것. 20년 동안 그걸로 먹고살았습니다.'
+      ],
+      lines: [
+        '전술 얘기 전에 하나만. 원정에서 예쁜 축구로 이기는 팀은 없습니다. 이기는 축구가 예쁜 겁니다.',
+        '우리 패턴은 명확합니다. 전반에 버티고, 하프타임에 칼을 갈고, 후반에 한 방.',
+        '귈러·베르나르두 실바·벨링엄은 후반 카드로 아껴 둡니다. 상대가 지친 60분 뒤, 그때가 우리 시간입니다.',
+        '좋습니다. 전반 라인 5미터 내리고 첫 15분은 길게 넘깁니다. 비난은 제가 받겠습니다. 결과만 남기면 됩니다.'
+      ] },
+    { id: 'c_data_im', role: 'data', name: '임서연', short: '서연',
+      age: 34, nat: '한국', tag: 'xG 사냥꾼', phil: '모든 슈팅에는 확률이 있다.',
+      career: '축구 통계 스타트업 창업자. 슈팅 퀄리티 모델을 유럽 4개 리그에 공급했다.',
+      stats: [72, 98, 70, 76, 82],
+      look: { skin: '#F7CFAC', hair: '#17110d', hairStyle: 'bob', brow: 'thin', eyes: 'narrow', mouth: 'smile', facial: 'none', glasses: true, acc: 'none', suit: '#10283c', suit2: '#1d3f57', iris: '#1d1610' },
+      qa: [
+        '아스널 수비 라인 평균 높이는 리그 상위입니다. 등 뒤 공간에 대한 음바페 침투 확률이 가장 높습니다. 초반부터 노려야 합니다.',
+        '감독이 데이터를 안 믿어도 괜찮습니다. 경기 후에 맞았는지 틀렸는지만 남기면 됩니다.',
+        '표본을 의심하는 것. 5경기 연속골도 운일 수 있어서 슈팅 위치까지 봅니다.'
+      ],
+      lines: [
+        '데이터팀입니다. PSV전 5-1, 다섯 골 중 네 골이 후반. 전반 xG 0.6, 후반 2.4. 후반 폭발은 우연이 아닙니다.',
+        '최근 5경기 실점 1, 3, 1, 2, 1. 이기면서도 매 경기 실점. 이건 구조 문제입니다.',
+        '아스널 전방 압박은 리그 상위권. 후방 빌드업 첫 패스에서 볼을 잃는 확률이 가장 높습니다.',
+        '구단주님이 시킨 선수 경기력 분석입니다. 음바페는 챔스 5경기 연속골, PSV전 멀티골. 결정력·박스 침투 모두 최상입니다.',
+        '벨링엄은 PSV전 발리골 포함 2경기 연속골. 중원 지배력과 리더십 지표까지 팀 최고입니다.',
+        '아르다 귈러와 베르나르두 실바는 하프타임 투입 후 후반 흐름을 바꾼 카드. 투입 후 패스 성공률과 창의성 지표가 급상승했습니다.',
+        '발베르데와 비니시우스는 활동량·측면 돌파가 리그 최상위. 반대로 추아메니·센터백 라인의 전반 실점 관리가 남은 과제입니다.'
+      ] },
+    { id: 'c_scout_javier', role: 'scout', name: '하비에르 몰리나', short: '몰리나',
+      age: 52, nat: '스페인', tag: '인맥왕 스카우터', phil: '좋은 선수는 인맥에서 먼저 나온다.',
+      career: '에이전트로 15년, 스카우터로 7년. 유럽 전역 400명의 연락처를 들고 다닌다.',
+      stats: [78, 66, 96, 70, 88],
+      look: { skin: '#D8A177', hair: '#6b4a2f', hairStyle: 'short', brow: 'arch', eyes: 'warm', mouth: 'grin', facial: 'mustache', glasses: false, acc: 'earring', suit: '#12302e', suit2: '#1d4a44', iris: '#3a2614' },
+      qa: [
+        '아스널 오른쪽 풀백의 후반 오버래핑, 그 뒤 공간입니다. 선수 에이전트에게 직접 들은 습관입니다.',
+        '감독이 원하는 선수는 제 인맥으로 데려옵니다. 충돌할 이유가 없습니다.',
+        '유럽 전역 에이전트 네트워크. 전화 한 통이면 시장 가격이 보입니다.'
+      ],
+      lines: [
+        '스카우팅입니다. 챔스 리그 페이즈 5전 전승, 승점 15점 단독 1위. 지금 우리가 유럽에서 제일 뜨거운 팀입니다.',
+        '인테르 2-1, 로마 4-3, 라이프치히 4-1, AEK 3-2, PSV 5-1. 다섯 경기 다 가져왔습니다.',
+        '다음 챔스는 12월 10일 목요일 새벽 5시 아스널 원정. 그 전에 오늘 밤 11월 29일 새벽 5시 알라베스전입니다.',
+        '아스널 오른쪽 풀백, 후반 20분 지나면 올라갑니다. 제 인맥에 그 선수 에이전트가 있는데, 그 습관은 안 변합니다. 그때 귈러를 넣으세요.'
+      ] },
+    { id: 'c_med_elena', role: 'med', name: '엘레나 파브레', short: '파브레',
+      age: 45, nat: '프랑스', tag: '스타 재활의 손', phil: '몸은 정직하다. 거짓말은 기록이 한다.',
+      career: '리그1 구단 주치의. ACL 부상 복귀 선수 12명을 전원 정상 복귀시켰다.',
+      stats: [58, 86, 78, 96, 90],
+      look: { skin: '#F2D7BD', hair: '#c9ccd2', hairStyle: 'bob', brow: 'thin', eyes: 'tired', mouth: 'flat', facial: 'none', glasses: true, acc: 'none', suit: '#2a2f44', suit2: '#3a4058', iris: '#3b6f8a', coat: true },
+      qa: [
+        '아스널전은 70분 이후가 승부입니다. 그때까지 주전을 살려 두는 로테이션이 필승 전략입니다.',
+        '감독이 무리한 요구를 하면 부상 위험 수치를 들이밉니다. 숫자는 감독도 못 이깁니다.',
+        '재활 속도보다 재발 방지. 스타 선수 여럿을 그렇게 살렸습니다.'
+      ],
+      lines: [
+        '의무팀입니다. 5연전에서 주전 체력이 90분을 못 버티는 구간이 이미 나왔습니다.',
+        '회복과 로테이션을 지금 정하지 않으면, 아스널 원정 후반에 다리가 무겁습니다. 그건 제가 아니라 기록이 말합니다.',
+        '압박 활동량이 올라가면 부하도 올라갑니다. 벨링엄은 70분 교체를 전제로 준비하겠습니다.'
+      ] },
+    { id: 'c_press_carlos', role: 'press', name: '카를로스 루나', short: '루나',
+      age: 39, nat: '스페인', tag: '까칠한 팩트 폭격기', phil: '팬은 달콤한 말이 아니라 사실을 원한다.',
+      career: '마드리드 칼럼니스트. 구단 임원 두 명을 기사로 물러나게 한 이력이 있다.',
+      stats: [60, 80, 92, 66, 84],
+      look: { skin: '#C98C60', hair: '#20242c', hairStyle: 'wavy', brow: 'thick', eyes: 'sharp', mouth: 'frown', facial: 'stubble', glasses: false, acc: 'none', suit: '#33251a', suit2: '#4a3726', iris: '#2a1a10' },
+      qa: [
+        '경기 전 여론을 우리 쪽으로 돌려놓겠습니다. 아스널이 압박받게 만드는 게 제 필승 전략입니다.',
+        '무리뉴 감독과의 충돌은 이미 여러 번 했습니다. 기사는 감정 없이 쓰지만 질문은 정확히 합니다.',
+        '팩트로만 씁니다. 그래서 아무도 반박하지 못합니다.'
+      ],
+      lines: [
+        '마드리드 현지입니다. 마르카는 완벽한 5연승, 그러나 수비는 경고음. 아스는 아스널 원정이 진짜 시험대.',
+        '무리뉴 감독 왈, AI 예측은 헛소리다! 오늘도 기자들 웃고 돌아갔습니다. 저는 웃지 않았습니다.',
+        '팬 여론은 겨울에 한 명만 제대로, 쪽입니다. 숫자로 보면 그 한 명이 누구냐가 더 중요합니다.'
+      ] },
+    { id: 'c_trans_niklas', role: 'trans', name: '니클라스 호프만', short: '호프만',
+      age: 46, nat: '독일', tag: '냉혈한 협상 귀재', phil: '감정은 협상 테이블에 두고 온다.',
+      career: '분데스리가 구단 이적총괄. 5년간 순이적수지 흑자를 유지했다.',
+      stats: [70, 84, 97, 80, 78],
+      look: { skin: '#F2C7A3', hair: '#8a8f96', hairStyle: 'short', brow: 'flat', eyes: 'narrow', mouth: 'flat', facial: 'none', glasses: true, acc: 'none', suit: '#1c2430', suit2: '#2a3644', iris: '#5a6b74' },
+      qa: [
+        '필승 전략은 현장의 일입니다. 제 일은 아스널전 이후 겨울 시장을 미리 닫아 두는 것입니다.',
+        '감독과 충돌할 일이 없습니다. 요구를 예산 안에서 해결할 대안을 항상 두 개 더 준비합니다.',
+        '협상에서 감정을 빼는 것. 그래서 늘 마지막에 이깁니다.'
+      ],
+      lines: [
+        '이적시장팀입니다. 겨울 우선순위는 수비형 미드필더 1명, 차선은 오른쪽 풀백. 예산 안에서 끝냅니다.',
+        '루머 3건, 접촉 자체가 없었습니다. SNS발입니다. 협상 테이블에 감정은 두고 옵니다.'
+      ] },
+    { id: 'c_red_mireia', role: 'red', name: '미레이아 오르테가', short: '오르테가',
+      age: 36, nat: '스페인', tag: '독설의 데이터 검증관', phil: '동의는 필요 없다. 반증만 있으면 된다.',
+      career: '스포츠 법률·감사 출신. 구단 의사결정 40건을 사후 검증해 절반이 틀렸음을 증명했다.',
+      stats: [84, 90, 66, 86, 92],
+      look: { skin: '#E7B48C', hair: '#3a2a1c', hairStyle: 'bun', brow: 'arch', eyes: 'sharp', mouth: 'smirk', facial: 'none', glasses: false, acc: 'earring', suit: '#40202a', suit2: '#5c2e3a', iris: '#3a2214' },
+      qa: [
+        '필승 전략보다 실점 시나리오를 먼저 지웁니다. 전반 15분 무실점이면 우리가 이깁니다.',
+        '감독이 틀리면 말합니다. 근거는 항상 제가 먼저 준비합니다.',
+        '반증을 찾는 것. 모두가 좋다고 할 때 그 반대를 확인합니다.'
+      ],
+      lines: [
+        '잠깐. 5전 전승은 사실입니다. 그런데 PSV전도 전반 0-1로 끌려갔습니다. 그 숫자는 빼고 보시죠.',
+        '로마 4-3, AEK 3-2. 이긴 경기에서도 실점이 나옵니다. 반증은 충분합니다.',
+        '아스널 원정에서 전반에 먼저 실점하면, 후반 뒤집기만 믿다가 끝납니다. 초반 수비 집중력이 유일한 답입니다.',
+        '좋습니다. 그럼 교체 3장의 타이밍을 오늘 확정하죠. 여기서 안 정하면 또 후반에 쫓깁니다.'
+      ] }
+  ];
+
+  var PERSON = {};
+  for (var pi = 0; pi < PEOPLE.length; pi++) { PERSON[PEOPLE[pi].id] = PEOPLE[pi]; }
+
+  function ratingOf(p) {
+    var s = 0;
+    for (var i = 0; i < p.stats.length; i++) { s += p.stats[i]; }
+    return Math.round(s / p.stats.length);
+  }
+
+  /* ---------------------------------------------------------
+     사람 얼굴 — 인라인 SVG 초상화 생성기
+     --------------------------------------------------------- */
+  var portraitUid = 0;
+
+  function skinTone(hex, k) {
+    return k === 1 ? hex : shade(hex, k);
+  }
+
+  function hairSvg(L, uid) {
+    var hair = L.hair || '#20242c';
+    var st = L.hairStyle || 'short';
+    var dark = shade(hair, 0.72);
+    var hi = shade(hair, 1.45);
+    var out = [];
+    if (st === 'bald') {
+      out.push('<path d="M60 92 C57 76 61 62 68 54 C64 68 63 80 64 94 Z" fill="' + dark + '"/>');
+      out.push('<path d="M140 92 C143 76 139 62 132 54 C136 68 137 80 136 94 Z" fill="' + dark + '"/>');
+      return out.join('');
+    }
+    if (st === 'receding') {
+      out.push('<path d="M59 88 C59 62 75 44 100 44 C125 44 141 62 141 88 C136 72 126 64 112 64 C106 72 96 74 86 70 C74 66 64 74 59 88 Z" fill="' + hair + '"/>');
+      out.push('<path d="M59 88 C58 76 60 68 64 62 C62 72 62 80 62 90 Z" fill="' + dark + '"/>');
+      out.push('<path d="M141 88 C142 76 140 68 136 62 C138 72 138 80 138 90 Z" fill="' + dark + '"/>');
+      out.push('<path d="M78 54 C90 46 110 46 122 54 C110 50 90 50 78 54 Z" fill="' + hi + '" opacity=".5"/>');
+      return out.join('');
+    }
+    if (st === 'bob' || st === 'long') {
+      var bottom = st === 'long' ? 196 : 158;
+      out.push('<path d="M54 ' + bottom + ' C44 118 50 40 100 36 C150 40 156 118 146 ' + bottom + ' L128 ' + bottom + ' C138 116 132 72 100 66 C68 72 62 116 72 ' + bottom + ' Z" fill="' + hair + '"/>');
+      out.push('<path d="M62 92 C66 66 80 52 100 50 C120 52 134 66 138 92 C130 74 118 64 100 62 C82 64 70 74 62 92 Z" fill="' + hi + '" opacity=".22"/>');
+      return out.join('');
+    }
+    if (st === 'bun') {
+      out.push('<circle cx="100" cy="28" r="13" fill="' + hair + '"/>');
+      out.push('<circle cx="96" cy="24" r="5" fill="' + hi + '" opacity=".35"/>');
+      out.push('<path d="M59 88 C56 58 74 36 100 36 C126 36 144 58 141 88 C136 72 126 62 112 58 C100 68 84 70 72 64 C65 70 61 78 59 88 Z" fill="' + hair + '"/>');
+      return out.join('');
+    }
+    if (st === 'spiky') {
+      out.push('<path d="M59 88 C57 60 75 38 100 38 C125 38 143 60 141 88 C134 74 122 64 108 60 C96 70 82 70 70 64 C63 70 60 78 59 88 Z" fill="' + hair + '"/>');
+      var sp = [[66, 62, 60, 84], [78, 50, 74, 80], [90, 44, 88, 78], [102, 44, 102, 78], [114, 50, 116, 80], [126, 62, 130, 84]];
+      for (var i = 0; i < sp.length; i++) {
+        out.push('<path d="M' + sp[i][0] + ' ' + sp[i][1] + ' L' + (sp[i][0] + 12) + ' ' + (sp[i][1] + 8) + ' L' + sp[i][2] + ' ' + sp[i][3] + ' Z" fill="' + hair + '"/>');
+      }
+      return out.join('');
+    }
+    if (st === 'wavy') {
+      out.push('<path d="M58 90 C54 62 72 36 100 36 C128 36 146 62 142 90 C138 76 130 64 120 60 C114 72 106 74 100 68 C94 74 86 72 80 60 C70 64 62 76 58 90 Z" fill="' + hair + '"/>');
+      out.push('<circle cx="74" cy="58" r="7" fill="' + hair + '"/><circle cx="90" cy="50" r="8" fill="' + hair + '"/>');
+      out.push('<circle cx="108" cy="50" r="8" fill="' + hair + '"/><circle cx="124" cy="58" r="7" fill="' + hair + '"/>');
+      out.push('<path d="M78 50 C90 42 110 42 122 50 C110 46 90 46 78 50 Z" fill="' + hi + '" opacity=".45"/>');
+      return out.join('');
+    }
+    out.push('<path d="M59 88 C56 58 74 36 100 36 C126 36 144 58 141 88 C136 72 126 62 112 58 C100 68 84 70 72 64 C65 70 61 78 59 88 Z" fill="' + hair + '"/>');
+    out.push('<path d="M70 60 C82 50 118 50 130 60 C116 54 84 54 70 60 Z" fill="' + hi + '" opacity=".45"/>');
+    return out.join('');
+  }
+
+  function browsSvg(L) {
+    var hair = L.hair || '#20242c';
+    var col = shade(hair, 0.95);
+    var w = L.brow === 'thick' ? 5.4 : (L.brow === 'thin' ? 2.4 : 3.8);
+    var d1, d2;
+    if (L.brow === 'arch') {
+      d1 = 'M69 86 Q81 78 92 83'; d2 = 'M108 83 Q119 78 131 86';
+    } else if (L.brow === 'thin') {
+      d1 = 'M70 85 Q81 82 92 84'; d2 = 'M108 84 Q119 82 130 85';
+    } else {
+      d1 = 'M69 85 Q81 83 93 86'; d2 = 'M107 86 Q119 83 131 85';
+    }
+    return '<path d="' + d1 + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" fill="none"/>' +
+           '<path d="' + d2 + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" fill="none"/>';
+  }
+
+  function eyeSvg(cx, L, uid, side) {
+    var iris = L.iris || '#3a2a1c';
+    var style = L.eyes || 'warm';
+    var ry = style === 'narrow' ? 4.4 : (style === 'round' ? 7.6 : (style === 'tired' ? 5.2 : 6.4));
+    var rx = style === 'narrow' ? 9.6 : (style === 'round' ? 9.4 : 8.8);
+    var out = [];
+    out.push('<ellipse cx="' + cx + '" cy="100" rx="' + rx + '" ry="' + ry + '" fill="#fdfdff" opacity=".93"/>');
+    out.push('<circle cx="' + cx + '" cy="100.5" r="4.5" fill="' + iris + '"/>');
+    out.push('<circle cx="' + cx + '" cy="100.5" r="2.1" fill="#0d0a09"/>');
+    out.push('<circle cx="' + (cx - 1.6) + '" cy="98.6" r="1.3" fill="#fff" opacity=".9"/>');
+    var lid;
+    if (style === 'sharp' || style === 'narrow') {
+      lid = 'M' + (cx - rx) + ' 102 Q' + cx + ' 91 ' + (cx + rx) + ' 98';
+    } else if (style === 'tired') {
+      lid = 'M' + (cx - rx) + ' 97 Q' + cx + ' 94 ' + (cx + rx) + ' 99';
+    } else {
+      lid = 'M' + (cx - rx) + ' 101 Q' + cx + ' 93 ' + (cx + rx) + ' 101';
+    }
+    out.push('<path d="' + lid + '" stroke="#33211a" stroke-width="1.7" fill="none" stroke-linecap="round"/>');
+    if (style === 'tired') {
+      out.push('<path d="M' + (cx - 8) + ' 108 Q' + cx + ' 112 ' + (cx + 8) + ' 108" stroke="#8a6a58" stroke-width="1.1" fill="none" opacity=".55"/>');
+    }
+    if (style === 'warm') {
+      out.push('<path d="M' + (cx - 9) + ' 107 Q' + cx + ' 110 ' + (cx + 9) + ' 107" stroke="#a07a62" stroke-width="1" fill="none" opacity=".4"/>');
+    }
+    return out.join('');
+  }
+
+  function facialSvg(L) {
+    var hair = L.hair || '#20242c';
+    var f = L.facial || 'none';
+    if (f === 'none') { return ''; }
+    var out = [];
+    if (f === 'stubble' || f === 'beard') {
+      out.push('<path d="M62 108 C64 138 80 158 100 162 C120 158 136 138 138 108 C134 142 118 154 100 154 C82 154 66 142 62 108 Z" fill="' + hair + '" opacity="' + (f === 'beard' ? '.95' : '.26') + '"/>');
+    }
+    if (f === 'beard') {
+      out.push('<path d="M74 128 C78 150 88 160 100 162 C112 160 122 150 126 128 C120 148 112 154 100 154 C88 154 80 148 74 128 Z" fill="' + hair + '"/>');
+    }
+    if (f === 'mustache' || f === 'goatee' || f === 'beard') {
+      out.push('<path d="M84 124 Q100 116 116 124 Q100 131 84 124 Z" fill="' + hair + '"/>');
+    }
+    if (f === 'goatee') {
+      out.push('<path d="M91 140 Q100 152 109 140 Q100 146 91 140 Z" fill="' + hair + '"/>');
+    }
+    return out.join('');
+  }
+
+  function glassesSvg(L) {
+    var g = L.glasses;
+    if (!g) { return ''; }
+    var kind = (g === true) ? 'round' : g;
+    var col = '#b9cde2';
+    if (kind === 'square') {
+      return '<rect x="70" y="88" width="27" height="21" rx="4" fill="none" stroke="' + col + '" stroke-width="2.2"/>' +
+             '<rect x="103" y="88" width="27" height="21" rx="4" fill="none" stroke="' + col + '" stroke-width="2.2"/>' +
+             '<path d="M97 98 L103 98" stroke="' + col + '" stroke-width="2.2"/>' +
+             '<path d="M70 96 L60 100 M130 96 L140 100" stroke="' + col + '" stroke-width="1.8"/>';
+    }
+    if (kind === 'half') {
+      return '<path d="M69 96 Q83 88 97 96" fill="none" stroke="' + col + '" stroke-width="2.4"/>' +
+             '<path d="M103 96 Q117 88 131 96" fill="none" stroke="' + col + '" stroke-width="2.4"/>' +
+             '<path d="M97 96 L103 96" stroke="' + col + '" stroke-width="2"/>';
+    }
+    return '<circle cx="83" cy="99" r="14.5" fill="rgba(160,205,255,.10)" stroke="' + col + '" stroke-width="2.1"/>' +
+           '<circle cx="117" cy="99" r="14.5" fill="rgba(160,205,255,.10)" stroke="' + col + '" stroke-width="2.1"/>' +
+           '<path d="M97.5 99 L102.5 99" stroke="' + col + '" stroke-width="2.1"/>' +
+           '<path d="M68.5 97 L58 101 M131.5 97 L142 101" stroke="' + col + '" stroke-width="1.8"/>';
+  }
+
+  function mouthSvg(L) {
+    var m = L.mouth || 'flat';
+    if (m === 'smile') {
+      return '<path d="M89 131 Q100 140 111 131" stroke="#8c4a44" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    }
+    if (m === 'grin') {
+      return '<path d="M86 130 Q100 144 114 130 Q100 136 86 130 Z" fill="#6d2626"/>' +
+             '<path d="M88 131 Q100 134 112 131" stroke="#fff" stroke-width="1.6" opacity=".85" fill="none"/>';
+    }
+    if (m === 'smirk') {
+      return '<path d="M88 133 Q101 139 114 127" stroke="#8c4a44" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    }
+    if (m === 'frown') {
+      return '<path d="M89 136 Q100 128 111 136" stroke="#8c4a44" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    }
+    return '<path d="M89 133 L111 133" stroke="#8c4a44" stroke-width="2.3" stroke-linecap="round"/>';
+  }
+
+  function portraitSVG(p, size) {
+    var L = p.look || {};
+    var role = ROLE[p.role] || ROLES[0];
+    var acc = role.accent;
+    var uid = 'p' + (++portraitUid);
+    var skin = L.skin || '#F2C7A3';
+    var hair = L.hair || '#20242c';
+    var suit = L.suit || '#152a4a';
+    var suit2 = L.suit2 || shade(suit, 1.28);
+    var age = p.age || 40;
+    var s = [];
+    s.push('<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + p.name + '">');
+    s.push('<defs>');
+    s.push('<linearGradient id="bg' + uid + '" x1="0" y1="0" x2=".35" y2="1">' +
+      '<stop offset="0" stop-color="' + acc + '" stop-opacity=".55"/>' +
+      '<stop offset=".55" stop-color="' + acc + '" stop-opacity=".13"/>' +
+      '<stop offset="1" stop-color="#050b14"/></linearGradient>');
+    s.push('<radialGradient id="sk' + uid + '" cx=".36" cy=".26" r=".92">' +
+      '<stop offset="0" stop-color="' + shade(skin, 1.12) + '"/>' +
+      '<stop offset=".55" stop-color="' + skin + '"/>' +
+      '<stop offset="1" stop-color="' + shade(skin, 0.78) + '"/></radialGradient>');
+    s.push('<linearGradient id="su' + uid + '" x1="0" y1="0" x2=".2" y2="1">' +
+      '<stop offset="0" stop-color="' + shade(suit, 1.5) + '"/>' +
+      '<stop offset=".4" stop-color="' + suit + '"/>' +
+      '<stop offset="1" stop-color="' + shade(suit, 0.6) + '"/></linearGradient>');
+    s.push('<radialGradient id="vg' + uid + '" cx=".5" cy=".45" r=".78">' +
+      '<stop offset=".55" stop-color="#000" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>');
+    s.push('</defs>');
+
+    s.push('<rect width="200" height="250" fill="url(#bg' + uid + ')"/>');
+    s.push('<circle cx="100" cy="104" r="74" fill="' + acc + '" opacity=".10"/>');
+    s.push('<circle cx="100" cy="104" r="74" fill="none" stroke="' + acc + '" stroke-opacity=".22" stroke-width="1.1"/>');
+
+    /* 어깨 · 정장 */
+    s.push('<path d="M18 250 C22 206 50 182 78 174 L122 174 C150 182 178 206 182 250 Z" fill="url(#su' + uid + ')"/>');
+    s.push('<path d="M78 174 L100 206 L122 174 L116 170 L100 194 L84 170 Z" fill="#eef4fb"/>');
+    s.push('<path d="M96 198 L104 198 L108 238 L100 247 L92 238 Z" fill="' + shade(acc, 0.9) + '"/>');
+    s.push('<path d="M78 174 L100 206 L84 250 L60 250 Z" fill="' + suit2 + '"/>');
+    s.push('<path d="M122 174 L100 206 L116 250 L140 250 Z" fill="' + shade(suit2, 0.88) + '"/>');
+    s.push('<path d="M78 174 L84 170 L74 166 L66 172 Z" fill="' + shade(suit2, 1.15) + '"/>');
+    s.push('<path d="M122 174 L116 170 L126 166 L134 172 Z" fill="' + shade(suit2, 1.15) + '"/>');
+
+    /* 목 */
+    s.push('<path d="M86 148 L114 148 L114 176 Q100 188 86 176 Z" fill="' + shade(skin, 0.86) + '"/>');
+    s.push('<path d="M86 152 Q100 164 114 152 L114 158 Q100 172 86 158 Z" fill="#000" opacity=".10"/>');
+
+    /* 귀 */
+    s.push('<ellipse cx="58" cy="106" rx="7" ry="11" fill="' + shade(skin, 0.92) + '"/>');
+    s.push('<ellipse cx="142" cy="106" rx="7" ry="11" fill="' + shade(skin, 0.92) + '"/>');
+
+    /* 얼굴 */
+    s.push('<path d="M100 38 C124 38 140 56 141 86 C142 118 126 150 100 157 C74 150 58 118 59 86 C60 56 76 38 100 38 Z" fill="url(#sk' + uid + ')"/>');
+    s.push('<ellipse cx="76" cy="112" rx="10" ry="7" fill="#000" opacity=".05"/>');
+    s.push('<ellipse cx="124" cy="112" rx="10" ry="7" fill="#000" opacity=".05"/>');
+    s.push('<path d="M100 40 C110 40 118 46 124 56 C116 50 108 48 100 48 Z" fill="#fff" opacity=".12"/>');
+
+    /* 머리카락 */
+    s.push(hairSvg(L, uid));
+
+    /* 얼굴 털 */
+    s.push(facialSvg(L));
+
+    /* 눈썹 · 눈 */
+    s.push(browsSvg(L));
+    s.push(eyeSvg(84, L, uid, -1));
+    s.push(eyeSvg(116, L, uid, 1));
+
+    /* 코 */
+    s.push('<path d="M100 101 L97 117 Q100 121 105 117" stroke="' + shade(skin, 0.72) + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>');
+    s.push('<ellipse cx="95.5" cy="118.5" rx="1.6" ry="1.1" fill="' + shade(skin, 0.68) + '"/>');
+    s.push('<ellipse cx="104.5" cy="118.5" rx="1.6" ry="1.1" fill="' + shade(skin, 0.68) + '"/>');
+
+    /* 입 */
+    s.push(mouthSvg(L));
+
+    /* 주름 */
+    if (age >= 44) {
+      s.push('<path d="M80 68 Q100 63 120 68" stroke="' + shade(skin, 0.7) + '" stroke-width="1" fill="none" opacity=".35"/>');
+      s.push('<path d="M82 74 Q100 70 118 74" stroke="' + shade(skin, 0.7) + '" stroke-width="1" fill="none" opacity=".22"/>');
+    }
+    if (age >= 48) {
+      s.push('<path d="M85 120 Q80 130 87 138" stroke="' + shade(skin, 0.7) + '" stroke-width="1.2" fill="none" opacity=".38"/>');
+      s.push('<path d="M115 120 Q120 130 113 138" stroke="' + shade(skin, 0.7) + '" stroke-width="1.2" fill="none" opacity=".38"/>');
+      s.push('<path d="M70 100 Q67 104 68 109 M130 100 Q133 104 132 109" stroke="' + shade(skin, 0.7) + '" stroke-width="1" fill="none" opacity=".4"/>');
+    }
+
+    /* 안경 */
+    s.push(glassesSvg(L));
+
+    /* 액세서리 */
+    if (L.acc === 'headset') {
+      s.push('<path d="M58 100 C58 62 78 40 100 40 C122 40 142 62 142 100" stroke="#1c2a3c" stroke-width="5" fill="none"/>');
+      s.push('<rect x="52" y="94" width="10" height="18" rx="4" fill="' + acc + '"/>');
+      s.push('<path d="M60 110 Q70 128 84 124" stroke="' + acc + '" stroke-width="2.2" fill="none"/>');
+    } else if (L.acc === 'earring') {
+      s.push('<circle cx="142" cy="120" r="2.6" fill="' + acc + '"/>');
+      s.push('<circle cx="142" cy="120" r="1" fill="#fff" opacity=".8"/>');
+    }
+
+    s.push('<rect width="200" height="250" fill="url(#vg' + uid + ')"/>');
+    s.push('<rect x="0" y="236" width="200" height="14" fill="' + acc + '" opacity=".55"/>');
+    s.push('</svg>');
+    return s.join('');
+  }
+
+  /* ---------------------------------------------------------
+     인사 명단 상태 (localStorage 저장)
+     --------------------------------------------------------- */
+  var DEFAULT_ROSTER = {
+    dir: 's_dir_raul', tact: 's_tact_mateo', data: 's_data_dohyun', scout: 's_scout_pedro',
+    med: 's_med_haneul', press: 's_press_alvaro', trans: 's_trans_erhan', red: 's_red_vicente'
+  };
+  var roster = {};
+  (function(){ for (var i = 0; i < ROLES.length; i++) { roster[ROLES[i].id] = DEFAULT_ROSTER[ROLES[i].id]; } })();
+
+  var HR_KEY = 'rm_hr_roster_v2';
+
+  function loadRoster() {
+    try {
+      if (typeof localStorage === 'undefined' || !localStorage) { return; }
+      var raw = localStorage.getItem(HR_KEY);
+      if (!raw) { return; }
+      var o = JSON.parse(raw);
+      for (var i = 0; i < ROLES.length; i++) {
+        var rid = ROLES[i].id;
+        if (!o || !o.hasOwnProperty(rid)) { continue; }
+        if (o[rid] === null) { roster[rid] = null; }
+        else if (PERSON[o[rid]] && PERSON[o[rid]].role === rid) { roster[rid] = o[rid]; }
+      }
+    } catch (e) {}
+  }
+  function saveRoster() {
+    try {
+      if (typeof localStorage === 'undefined' || !localStorage) { return; }
+      localStorage.setItem(HR_KEY, JSON.stringify(roster));
+    } catch (e) {}
+  }
+
+  function staffPerson(roleId) {
+    var pid = roster[roleId];
+    return pid ? PERSON[pid] : null;
+  }
+  function marketList(roleId) {
+    var out = [];
+    for (var i = 0; i < PEOPLE.length; i++) {
+      var p = PEOPLE[i];
+      if (p.cur) { continue; }
+      if (roleId && p.role !== roleId) { continue; }
+      out.push(p);
+    }
+    return out;
+  }
+
+  /* 2.5D 회의실 캐릭터에 인물 외형 반영 */
+  function applyStaff(roleId) {
+    var c = CAST[roleId], r = ROLE[roleId];
+    if (!c || !r) { return; }
+    var p = staffPerson(roleId);
+    c.vacant = !p;
+    c.hairStyle = c.hairStyle || 'short';
+    c.facial = c.facial || 'none';
+    if (p) {
+      var L = p.look || {};
+      c.name = p.name; c.short = p.short; c.personId = p.id;
+      c.skin = L.skin || c.skin;
+      c.hair = L.hair || c.hair;
+      c.hairStyle = L.hairStyle || 'short';
+      c.spiky = (c.hairStyle === 'spiky');
+      c.glasses = !!L.glasses;
+      c.coat = !!L.coat;
+      c.facial = L.facial || 'none';
+      c.suit = L.suit || c.suit;
+      c.suit2 = L.suit2 || c.suit2;
+      c.accent = r.accent;
+      if (c.desk) { c.desk.color = L.suit || c.desk.color; c.desk.accent = r.accent; }
+    } else {
+      c.name = r.title + ' (공석)'; c.short = '공석'; c.personId = null;
+      c.skin = '#C9B7A4'; c.hair = '#7b7f86'; c.hairStyle = 'short'; c.spiky = false;
+      c.glasses = false; c.coat = false; c.facial = 'none';
+      c.suit = '#232a33'; c.suit2 = '#2f3843'; c.accent = '#7c8899';
+      if (c.desk) { c.desk.color = '#222932'; c.desk.accent = '#7c8899'; }
+    }
+    if (nameEls && nameEls[roleId]) { nameEls[roleId].textContent = c.short; }
+    if (S && S.speaker === roleId) { setSpeaker(p ? c.name : r.title + ' (공석)'); }
+  }
+  function applyAllStaff() {
+    for (var i = 0; i < ROLES.length; i++) { applyStaff(ROLES[i].id); }
+  }
+
+  /* 역할별 발언 순서 (후보별 맞춤 대사 매칭용) */
+  var ROLE_BEATS = {};
+  function buildRoleBeats() {
+    for (var k in ROLE_BEATS) { if (ROLE_BEATS.hasOwnProperty(k)) { delete ROLE_BEATS[k]; } }
+    for (var i = 0; i < BEATS.length; i++) {
+      var w = BEATS[i].who;
+      if (!ROLE_BEATS[w]) { ROLE_BEATS[w] = []; }
+      ROLE_BEATS[w].push(i);
+    }
+  }
+  function speechOf(who, idx, base) {
+    var pid = roster[who];
+    var p = pid ? PERSON[pid] : null;
+    if (!p || !p.lines) { return base; }
+    var arr = ROLE_BEATS[who] || [];
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] === idx) { return p.lines[i] || base; }
+    }
+    return base;
+  }
+
+  /* ---------------------------------------------------------
+     선수 경기력 데이터 (2026-11-28 기준)
+     --------------------------------------------------------- */
+  var PLAYERS = [
+    { id: 'mbappe', name: '킬리안 음바페', pos: 'FW · 왼쪽', no: '9', form: 9.8, accent: '#FEBE10',
+      stats: [['결정력', 97], ['박스 침투', 95], ['속도', 98], ['연계', 84]],
+      note: '챔스 5경기 연속골, PSV전 멀티골. 최근 폼 팀 내 최상 — 결정력과 박스 침투 모두 리그 최상위.',
+      key: '아스널 수비 라인 뒤 공간. 초반부터 등 뒤를 노린다.' },
+    { id: 'bellingham', name: '주드 벨링엄', pos: 'MF · 중앙', no: '5', form: 9.2, accent: '#8B7BFF',
+      stats: [['중원 지배', 96], ['리더십', 95], ['박스 침투', 88], ['활동량', 90]],
+      note: 'PSV전 환상적인 발리골 포함 2경기 연속골. 중원 지배력과 리더십이 팀의 척추.',
+      key: '아스널 압박을 뚫는 전진 드리블. 파울 유도 자리에서 세트피스까지.' },
+    { id: 'vini', name: '비니시우스 주니오르', pos: 'FW · 왼쪽', no: '7', form: 8.7, accent: '#25D0A5',
+      stats: [['측면 돌파', 96], ['드리블', 95], ['결정력', 84], ['수비 가담', 72]],
+      note: '왼쪽 측면 돌파로 상대 수비 라인을 흔든다. 후반 투입 시 상대 풀백 피로를 직접 공략.',
+      key: 'B안 선택 시 후반 투입 카드. 아스널 오른쪽 풀백 뒤 공간.' },
+    { id: 'valverde', name: '페데리코 발베르데', pos: 'MF · 오른쪽', no: '15', form: 8.5, accent: '#35D0F0',
+      stats: [['활동량', 97], ['중거리 슛', 88], ['수비 가담', 89], ['연계', 84]],
+      note: '왕성한 활동량으로 중원과 측면을 동시에 커버. 90분 내내 강도가 떨어지지 않는다.',
+      key: '아스널 압박을 뚫는 탈압박 패스. 후반에도 강도 유지.' },
+    { id: 'guler', name: '아르다 귈러', pos: 'MF · 공격형', no: '24', form: 8.3, accent: '#FFB03A',
+      stats: [['창의성', 94], ['패스', 92], ['왼발 슛', 90], ['수비 가담', 58]],
+      note: '하프타임 투입 후 후반 경기 흐름을 바꾸는 카드. 패스·창의성 지표가 투입 직후 급상승.',
+      key: '후반 60분 투입. 아스널 라인이 내려설 때 공간을 찌르는 패스.' },
+    { id: 'bernardo', name: '베르나르두 실바', pos: 'MF · 측면', no: '20', form: 8.0, accent: '#FF8FB0',
+      stats: [['볼 컨트롤', 95], ['패스', 92], ['창의성', 90], ['활동량', 80]],
+      note: '하프타임 투입 후 후반전 흐름 전환의 핵심. 좁은 공간에서 공을 지키며 템포를 바꾼다.',
+      key: '경기 템포 조절. A안·B안 모두에서 후반 연결고리.' },
+    { id: 'defense', name: '수비 라인 · 추아메니', pos: 'DF · 수비형 MF', no: '18', form: 6.9, accent: '#FF6B73',
+      stats: [['대인 수비', 82], ['전반 집중력', 64], ['공중볼', 84], ['빌드업', 76]],
+      note: '추아메니와 센터백 라인의 전반 실점 관리가 남은 과제. 최근 5경기 실점 8.',
+      key: '전반 15분 안전 운영 필수. B안 선택 시 무실점 버티기가 승부처.' }
+  ];
+
+  /* ---------------------------------------------------------
+     공용 UI 유틸
+     --------------------------------------------------------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    if (!t) { return; }
+    t.textContent = msg;
+    if (t.classList) { t.classList.add('on'); }
+    try {
+      if (toastTimer) { clearTimeout(toastTimer); }
+      toastTimer = setTimeout(function(){ if (t.classList) { t.classList.remove('on'); } }, 2800);
+    } catch (e) {}
+  }
+
+  function formRing(v, accent) {
+    var r = 21, c = 2 * Math.PI * r, pct = clamp(v / 10, 0, 1);
+    var dash = (c * pct).toFixed(1) + ' ' + (c * (1 - pct)).toFixed(1);
+    return '<svg class="pfring" viewBox="0 0 56 56" aria-hidden="true">' +
+      '<circle cx="28" cy="28" r="' + r + '" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="4"/>' +
+      '<circle cx="28" cy="28" r="' + r + '" fill="none" stroke="' + accent + '" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + dash + '" transform="rotate(-90 28 28)"/>' +
+      '<text x="28" y="33" text-anchor="middle" font-size="15" font-weight="900" fill="#ffffff">' + v.toFixed(1) + '</text></svg>';
+  }
+
+  function vacancySVG() {
+    return '<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">' +
+      '<rect width="200" height="250" fill="#0a121d"/>' +
+      '<circle cx="100" cy="104" r="74" fill="none" stroke="#3a4859" stroke-width="1.2" stroke-dasharray="5 6"/>' +
+      '<circle cx="100" cy="96" r="38" fill="#1b2432"/>' +
+      '<path d="M30 250 C34 200 62 176 100 176 C138 176 166 200 170 250 Z" fill="#151d28"/>' +
+      '<text x="100" y="150" text-anchor="middle" font-size="19" font-weight="800" fill="#6d7c8f">공석</text></svg>';
+  }
+
+  /* ---------------------------------------------------------
+     인사 · 면접 패널
+     --------------------------------------------------------- */
+  var hrTab = 'roster', hrRole = null, dqPid = null, hrIsOpen = false;
+
+  function openHR(on, tab, role, pid) {
+    hrIsOpen = !!on;
+    var el = $('hr'), sc = $('hrScrim');
+    if (!el || !el.classList) { return; }
+    if (on) {
+      if (tab) { hrTab = tab; }
+      if (role !== undefined) { hrRole = role; }
+      if (pid) { dqPid = pid; hrTab = 'dossier'; }
+      el.classList.add('open');
+      if (sc && sc.classList) { sc.classList.add('on'); }
+      renderHR();
+      var b = $('hrBody');
+      if (b && b.scrollTop !== undefined) { b.scrollTop = 0; }
+    } else {
+      el.classList.remove('open');
+      if (sc && sc.classList) { sc.classList.remove('on'); }
+    }
+  }
+
+  function renderHR() {
+    var sub = $('hrSub'), body = $('hrBody');
+    var filled = 0, vacant = 0;
+    for (var i = 0; i < ROLES.length; i++) { roster[ROLES[i].id] ? filled++ : vacant++; }
+    if (sub) {
+      sub.textContent = '현직 ' + filled + '명 · 공석 ' + vacant + '명 · 시장 후보 ' + marketList(null).length + '명';
+    }
+    var tabs = document.querySelectorAll ? document.querySelectorAll('.hrtab') : [];
+    for (var t = 0; t < tabs.length; t++) {
+      var tb = tabs[t];
+      var id = tb.getAttribute ? tb.getAttribute('data-tab') : '';
+      var on = (id === (hrTab === 'dossier' ? (dqPid && PERSON[dqPid] && PERSON[dqPid].cur ? 'roster' : 'market') : hrTab));
+      if (tb.classList) { on ? tb.classList.add('on') : tb.classList.remove('on'); }
+    }
+    if (!body) { return; }
+    if (hrTab === 'dossier') { body.innerHTML = dossierHtml(); return; }
+    if (hrTab === 'market') { body.innerHTML = marketHtml(); return; }
+    body.innerHTML = rosterHtml();
+  }
+
+  function rosterHtml() {
+    var h = '<div class="hintline">카드를 눌러 <b>인사파일 · 면접</b>을 보고, 마음에 안 들면 <b>후보와 교체</b>하거나 <b>공석</b>으로 만들 수 있습니다.</div>';
+    h += '<div class="hrgrid">';
+    for (var i = 0; i < ROLES.length; i++) {
+      var rid = ROLES[i].id;
+      var p = staffPerson(rid);
+      h += p ? cardHtml(p, 'roster') : vacantCardHtml(rid);
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function cardHtml(p, mode) {
+    var r = ROLE[p.role];
+    var html = '<div class="pcard">';
+    html += '<div class="pav">' + portraitSVG(p) + '</div>';
+    html += '<div class="prate">' + ratingOf(p) + '</div>';
+    html += '<div class="pnm">' + p.name + '</div>';
+    html += '<div class="prole">' + r.icon + ' ' + r.title + '</div>';
+    html += '<div class="ptag">' + p.tag + '</div>';
+    html += '<div class="racts">';
+    html += '<button class="hbtn" data-act="dossier" data-pid="' + p.id + '">📄 인사파일 · 면접</button>';
+    if (mode === 'roster') {
+      html += '<button class="hbtn gold" data-act="swap" data-role="' + p.role + '">🔄 후보와 교체</button>';
+      html += '<button class="hbtn red" data-act="fire" data-role="' + p.role + '">🚫 해고 (공석)</button>';
+    } else {
+      html += '<button class="hbtn mint" data-act="hire" data-pid="' + p.id + '">✅ 채용 / 이 직무로 교체</button>';
+    }
+    html += '</div></div>';
+    return html;
+  }
+
+  function vacantCardHtml(rid) {
+    var r = ROLE[rid];
+    return '<div class="pcard vac">' +
+      '<div class="pav">' + vacancySVG() + '</div>' +
+      '<div class="pnm">공석</div>' +
+      '<div class="prole">' + r.icon + ' ' + r.title + '</div>' +
+      '<div class="ptag">발언 생략 중</div>' +
+      '<div class="racts"><button class="hbtn mint" data-act="swap" data-role="' + rid + '">🔎 후보 보기 · 채용</button></div>' +
+      '</div>';
+  }
+
+  function marketHtml() {
+    var list = marketList(hrRole);
+    var h = '';
+    if (hrRole) {
+      var rr = ROLE[hrRole];
+      h += '<div class="hintline">' + rr.icon + ' <b>' + rr.title + '</b> 후보만 보고 있습니다. <button class="hlink" data-act="tab" data-tab="market">전체 시장 보기</button></div>';
+    } else {
+      h += '<div class="hintline">외부 전문가 <b>' + list.length + '명</b>이 대기 중입니다. 카드를 눌러 인사파일과 면접 답변을 확인하세요.</div>';
+    }
+    h += '<div class="hrgrid">';
+    for (var i = 0; i < list.length; i++) {
+      h += cardHtml(list[i], 'market');
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function dossierHtml() {
+    var p = dqPid ? PERSON[dqPid] : null;
+    if (!p) { return rosterHtml(); }
+    var r = ROLE[p.role];
+    var inRole = roster[p.role] === p.id;
+    var h = '<div class="dossier">';
+    h += '<button class="dback" data-act="tab" data-tab="' + (p.cur ? 'roster' : 'market') + '">← 명단으로</button>';
+    h += '<div class="dtop"><div class="dbig">' + portraitSVG(p) + '</div><div class="dinfo">';
+    h += '<div class="dname">' + p.name + '</div>';
+    h += '<div class="dmeta">' + p.age + '세 · ' + p.nat + ' · ' + r.icon + ' ' + r.title + '</div>';
+    h += '<div class="dtag">' + p.tag + '</div>';
+    h += '<div class="drate"><b>' + ratingOf(p) + '</b><span>종합 평가</span>' + (inRole ? '<em>현직</em>' : '') + '</div>';
+    h += '<div class="dphil">“' + p.phil + '”</div>';
+    h += '</div></div>';
+    h += '<div class="dsec">경력</div><div class="dcar">' + p.career + '</div>';
+    h += '<div class="dsec">스펙 능력치</div><div class="dstats">';
+    for (var i = 0; i < STAT_KEYS.length; i++) {
+      h += '<div class="srow"><span>' + STAT_KEYS[i] + '</span><div class="sbar"><i style="width:' + p.stats[i] + '%"></i></div><b>' + p.stats[i] + '</b></div>';
+    }
+    h += '</div>';
+    h += '<div class="dsec">🎤 실시간 면접</div><div class="dqbtns">';
+    for (var q = 0; q < INTERVIEW.length; q++) {
+      h += '<button class="qbtn" data-act="q" data-q="' + q + '">“' + INTERVIEW[q] + '”</button>';
+    }
+    h += '</div><div class="dqans" id="dqAns">질문을 누르면 후보가 바로 답합니다.</div>';
+    h += '<div class="dacts">';
+    if (inRole) {
+      h += '<button class="hbtn red big" data-act="fire" data-role="' + p.role + '">🚫 해고 (공석으로)</button>';
+    } else {
+      h += '<button class="hbtn mint big" data-act="hire" data-pid="' + p.id + '">✅ 채용 / 이 직무로 교체</button>';
+      h += '<button class="hbtn" data-act="close">🚫 해고 / 보류</button>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  function answerInterview(qi) {
+    var p = dqPid ? PERSON[dqPid] : null;
+    if (!p) { return; }
+    var box = $('dqAns');
+    if (box) {
+      box.innerHTML = '<div class="qwho">' + p.name + ' · ' + INTERVIEW[qi] + '</div><p>' + p.qa[qi] + '</p>';
+    }
+    var btns = document.querySelectorAll ? document.querySelectorAll('#hrBody .qbtn') : [];
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var on = String(b.getAttribute('data-q')) === String(qi);
+      if (b.classList) { on ? b.classList.add('on') : b.classList.remove('on'); }
+    }
+  }
+
+  function hirePerson(pid) {
+    var p = PERSON[pid];
+    if (!p) { return; }
+    var rid = p.role;
+    var prev = staffPerson(rid);
+    roster[rid] = pid;
+    applyStaff(rid);
+    saveRoster();
+    dqPid = pid;
+    renderHR();
+    toast('✅ ' + p.name + ' → ' + ROLE[rid].title + (prev ? ' 교체 완료' : ' 채용 완료') + ' · 다음 발언부터 반영');
+  }
+
+  function fireStaff(rid) {
+    if (!rid || !ROLE[rid]) { return; }
+    var prev = staffPerson(rid);
+    roster[rid] = null;
+    applyStaff(rid);
+    saveRoster();
+    renderHR();
+    toast('🚫 ' + (prev ? prev.name : ROLE[rid].title) + ' 해고 — ' + ROLE[rid].title + ' 공석 처리');
+  }
+
+  function resetRoster() {
+    for (var i = 0; i < ROLES.length; i++) { roster[ROLES[i].id] = DEFAULT_ROSTER[ROLES[i].id]; }
+    applyAllStaff();
+    saveRoster();
+    dqPid = null; hrTab = 'roster'; hrRole = null;
+    renderHR();
+    toast('↺ 인사 명단을 초기 상태로 되돌렸습니다');
+  }
+
+  function onHRClick(e) {
+    var el = e && e.target ? e.target : null;
+    var guard = 0;
+    while (el && el.getAttribute && !el.getAttribute('data-act') && guard < 8) { el = el.parentNode; guard++; }
+    if (!el || !el.getAttribute) { return; }
+    var act = el.getAttribute('data-act');
+    if (!act) { return; }
+    var pid = el.getAttribute('data-pid');
+    var rid = el.getAttribute('data-role');
+    if (act === 'dossier') { dqPid = pid; hrTab = 'dossier'; renderHR(); scrollHRTop(); }
+    else if (act === 'swap') { hrRole = rid; hrTab = 'market'; renderHR(); scrollHRTop(); }
+    else if (act === 'hire') { hirePerson(pid); }
+    else if (act === 'fire') { fireStaff(rid || (pid && PERSON[pid] ? PERSON[pid].role : null)); }
+    else if (act === 'tab') { hrTab = el.getAttribute('data-tab') || 'roster'; hrRole = null; renderHR(); scrollHRTop(); }
+    else if (act === 'q') { answerInterview(Number(el.getAttribute('data-q'))); }
+    else if (act === 'close') { openHR(false); }
+    else if (act === 'reset') { resetRoster(); }
+  }
+
+  function scrollHRTop() {
+    var b = $('hrBody');
+    if (b && b.scrollTop !== undefined) { b.scrollTop = 0; }
+  }
+
+  /* ---------------------------------------------------------
+     선수 경기력 리포트 패널
+     --------------------------------------------------------- */
+  var pfIsOpen = false;
+
+  function openPF(on) {
+    pfIsOpen = !!on;
+    var el = $('pf'), sc = $('pfScrim');
+    if (!el || !el.classList) { return; }
+    if (on) {
+      el.classList.add('open');
+      if (sc && sc.classList) { sc.classList.add('on'); }
+      renderPF();
+      var b = $('pfBody');
+      if (b && b.scrollTop !== undefined) { b.scrollTop = 0; }
+    } else {
+      el.classList.remove('open');
+      if (sc && sc.classList) { sc.classList.remove('on'); }
+    }
+  }
+
+  function renderPF() {
+    var body = $('pfBody');
+    if (!body) { return; }
+    var h = '<div class="pfintro">데이터 분석팀 · 2026.11.28 기준<br>' +
+      'UCL 리그 페이즈 <b>5전 전승 · 승점 15</b> · PSV전 5-1 · 다음 경기 <b>12/10 아스널 원정</b></div>';
+    h += '<div class="pfgrid">';
+    for (var i = 0; i < PLAYERS.length; i++) {
+      var pl = PLAYERS[i];
+      h += '<div class="pfcard">';
+      h += '<div class="pfhead">' + formRing(pl.form, pl.accent) + '<div><div class="pfname">' + pl.name + '</div>' +
+        '<div class="pfpos">' + pl.pos + ' · 등번호 ' + pl.no + '</div></div></div>';
+      h += '<div class="pfstats">';
+      for (var s = 0; s < pl.stats.length; s++) {
+        h += '<div class="srow small"><span>' + pl.stats[s][0] + '</span><div class="sbar"><i style="width:' + pl.stats[s][1] + '%;background:linear-gradient(90deg,' + pl.accent + '88,' + pl.accent + ')"></i></div><b>' + pl.stats[s][1] + '</b></div>';
+      }
+      h += '</div>';
+      h += '<div class="pfcomment">' + pl.note + '</div>';
+      h += '<div class="pfkey">⚡ 아스널전 — ' + pl.key + '</div>';
+      h += '</div>';
+    }
+    h += '</div>';
+    h += '<div class="pffoot">폼 평점은 데이터팀 내부 산정(10점 만점)입니다.</div>';
+    body.innerHTML = h;
+  }
+
+  /* ---------------------------------------------------------
+     회의실 캐릭터 클릭 → 인사파일
+     --------------------------------------------------------- */
+  function hitChar(cx, cy) {
+    if (!canvas || !canvas.getBoundingClientRect) { return null; }
+    var r = canvas.getBoundingClientRect();
+    var x = cx - r.left, y = cy - r.top;
+    var best = null, bestD = 1e9;
+    for (var i = 0; i < ORDER.length; i++) {
+      var c = CAST[ORDER[i]];
+      if (c.vacant || c.id === 'owner' || !c.personId) { continue; }
+      var p = P(c.pos[0], c.pos[1], 0);
+      var dx = x - p.x, dy = y - (p.y - cam.S * 1.05);
+      var d = Math.sqrt(dx * dx + dy * dy * 0.28);
+      if (d < cam.S * 0.62 && d < bestD) { bestD = d; best = c; }
+    }
+    return best;
+  }
+
+  function bindHRUI() {
+    function on(id, fn) {
+      var el = $(id);
+      if (el && el.addEventListener) { el.addEventListener('click', fn); }
+    }
+    on('hrBtn', function(){ openHR(true, 'roster'); });
+    on('pfBtn', function(){ openPF(true); });
+    on('hrClose', function(){ openHR(false); });
+    on('hrScrim', function(){ openHR(false); });
+    on('hrReset', function(){ resetRoster(); });
+    on('pfClose', function(){ openPF(false); });
+    on('pfScrim', function(){ openPF(false); });
+
+    var body = $('hrBody');
+    if (body && body.addEventListener) { body.addEventListener('click', onHRClick); }
+
+    var tabs = document.querySelectorAll ? document.querySelectorAll('.hrtab') : [];
+    for (var i = 0; i < tabs.length; i++) {
+      (function(tb){
+        if (!tb.addEventListener) { return; }
+        tb.addEventListener('click', function(){
+          hrTab = tb.getAttribute('data-tab') || 'roster';
+          hrRole = null;
+          renderHR();
+          scrollHRTop();
+        });
+      })(tabs[i]);
+    }
+  }
+
+  function initHR() {
+    loadRoster();
+    buildRoleBeats();
+    applyAllStaff();
+    renderHR();
+    renderPF();
+  }
+
 
   /* =========================================================
      4. 상태
@@ -533,7 +1783,7 @@
   var S = {
     phase: 1, idx: -1, beat: null, speaker: null,
     paused: false, speed: 1,
-    approved: false, stampT: 0, cheerUntil: 0,
+    approved: false, choice: null, stampT: 0, cheerUntil: 0,
     notes: [], decision: false, clock: 0, started: false, lastLine: '',
     board: PHASES[0].board, progress: 0, total: 0, spent: 0
   };
@@ -781,7 +2031,7 @@
     S.board = ph.board;
     var bt = $('badgeText'), bd = $('badge');
     if (S.approved && p === 5) {
-      bt.textContent = '5단계 · 승인 완료';
+      bt.textContent = '5단계 · ' + DECISION_LINES[S.choice || 'A'].badge;
       if (bd.classList) { bd.classList.add('done'); }
     } else {
       bt.textContent = ph.badge;
@@ -850,7 +2100,25 @@
   }
 
   function startBeat(i){
-    if (i < 0 || i >= BEATS.length) { return; }
+    /* 공석 직무의 발언은 건너뛰고 회의록에 남긴다 */
+    var guard = 0;
+    while (guard++ < BEATS.length + 4) {
+      if (i < 0 || i >= BEATS.length) { S.beat = null; return; }
+      var bx = BEATS[i];
+      var cx = CAST[bx.who];
+      if (!cx || !cx.vacant) { break; }
+      S.phase = bx.p;
+      setPhaseUI(bx.p);
+      addNote(bx.p, '공석 · ' + (ROLE[bx.who] ? ROLE[bx.who].title : bx.who), '해당 직무가 공석이라 이 발언은 건너뜁니다.', false);
+      if (bx.decision) {
+        S.idx = i;
+        updateProgressFromIndex(i);
+        showDecision();
+        return;
+      }
+      i = i + 1;
+    }
+    if (i < 0 || i >= BEATS.length) { S.beat = null; return; }
     var b = BEATS[i];
     var c = CAST[b.who];
     S.idx = i;
@@ -891,9 +2159,10 @@
   }
 
   function reveal(b, c){
-    bubbleShow(c, b.text, c.name);
-    setSubtitle(b.text);
-    addNote(b.p, c.name, b.text);
+    var txt = speechOf(c.id, S.beat ? S.beat.i : -1, b.text);
+    bubbleShow(c, txt, c.name);
+    setSubtitle(txt);
+    addNote(b.p, c.name, txt);
     S.started = true;
     if (b.p >= 5 && c.id === 'owner') {
       /* 구단주실에서 회의실로 내려오는 연출 */
@@ -918,12 +2187,30 @@
   function showDecision(){
     S.decision = true;
     var d = $('decision');
-    if (d.classList) { d.classList.add('on'); }
-    setSubtitle('결재를 기다리고 있습니다 — ✅ 승인 또는 🔄 다시 회의하기를 눌러 주세요.');
-    bubbleShow(CAST.dir, '보고는 여기까지입니다. 결재 부탁드립니다, 구단주님.', '총괄 디렉터');
+    if (d && d.classList) { d.classList.add('on'); }
+    hideDecided();
+    setSubtitle('두 가지 안 중 하나를 골라 주세요 — ✅ A안(전반 총력 압박) 또는 🛡️ B안(후반 실리 역습).');
+    var dg = CAST.dir;
+    if (dg && !dg.vacant) {
+      bubbleShow(dg, '두 가지 안으로 정리했습니다, 구단주님. A안인지 B안인지 결정해 주십시오.', dg.name);
+    } else {
+      bubbleShow(CAST.owner, '총괄 디렉터가 공석이라 제가 직접 결정하겠습니다. A안인지 B안인지 고르세요.', '구단주 이투니');
+    }
     setSpeaker('구단주 이투니');
     S.speaker = 'owner';
     setProgress(1);
+  }
+  function showDecided(opt){
+    var d = $('decided');
+    if (!d || !d.classList) { return; }
+    var tx = $('decidedText'), sb = $('decidedSub');
+    if (tx) { tx.textContent = (opt === 'B' ? '🛡️ B안 확정' : '✅ A안 확정'); }
+    if (sb) { sb.textContent = DECISION_LINES[opt].board; }
+    d.classList.add('on');
+  }
+  function hideDecided(){
+    var d = $('decided');
+    if (d && d.classList) { d.classList.remove('on'); }
   }
   function hideDecision(){
     S.decision = false;
@@ -931,9 +2218,23 @@
     if (d && d.classList) { d.classList.remove('on'); }
   }
 
+  var DECISION_LINES = {
+    A: { badge: 'A안 확정',
+         board: 'A안 · 전반 총력 압박 — 음바페·벨링엄·귈러 동시 가동',
+         line2: '전반부터 음바페·벨링엄·귈러 동시 가동 · 선제골 승부',
+         owner: 'A안으로 갑니다. 전반부터 총력 압박, 아스널 원정에서 승점 3점을 가져오죠. ¡Hala Madrid!',
+         ack: '구단주님 뜻대로 A안, 전반 총력 압박으로 전 부서 가동하겠습니다!' },
+    B: { badge: 'B안 확정',
+         board: 'B안 · 후반 실리 역습 — 전반 무실점, 후반 한 방',
+         line2: '전반 무실점 버티기 · 후반 귈러·비니시우스 한 방',
+         owner: 'B안으로 갑니다. 전반은 버티고 후반에 한 방. 무리뉴 감독과 최종 조율하세요. ¡Hala Madrid!',
+         ack: 'B안, 실리 역습으로 무리뉴 감독과 최종 조율하겠습니다!' }
+  };
+
   /* 처음부터: 전원이 각자의 방에서 회의실로 걸어 나온다 */
   function resetMeeting(){
     S.approved = false;
+    S.choice = null;
     S.stampT = 0;
     S.cheerUntil = 0;
     S.notes = [];
@@ -942,10 +2243,12 @@
     S.decision = false;
     confetti.length = 0;
     hideDecision();
+    hideDecided();
     renderNotes();
     setProgress(0);
-    var ab = $('approveBtn');
-    if (ab) { ab.disabled = false; ab.textContent = '✅ 승인 (아스널전 준비)'; }
+    var cA = $('choiceA'), cB = $('choiceB');
+    if (cA) { cA.disabled = false; }
+    if (cB) { cB.disabled = false; }
     var bd = $('badge');
     if (bd.classList) { bd.classList.remove('done'); }
     bubbleHide();
@@ -974,13 +2277,16 @@
     S.notes = S.notes.filter(function(n){ return n.phase < p; });
     renderNotes();
     hideDecision();
+    hideDecided();
     bubbleHide();
     S.approved = false;
+    S.choice = null;
     S.stampT = 0;
     S.cheerUntil = 0;
     confetti.length = 0;
-    var ab = $('approveBtn');
-    if (ab) { ab.disabled = false; ab.textContent = '✅ 승인 (아스널전 준비)'; }
+    var cA = $('choiceA'), cB = $('choiceB');
+    if (cA) { cA.disabled = false; }
+    if (cB) { cB.disabled = false; }
     S.phase = p;
     convene(p);
     S.speaker = null;
@@ -988,27 +2294,49 @@
     if (S.paused) { setPaused(false); }
   }
 
-  function approve(){
+  function decide(opt){
     if (S.approved) { return; }
+    opt = (opt === 'B') ? 'B' : 'A';
+    var L = DECISION_LINES[opt];
+    S.choice = opt;
     S.approved = true;
     S.stampT = 0.001;
     confettiBurst();
-    S.decision = false;
+    hideDecision();
     setPhaseUI(5);
-    setSpeaker('구단주 이투니');
-    S.speaker = 'owner';
-    var line = '승인합니다. 아스널전은 초반 수비 집중, 후반 승부수로 갑니다. ¡Hala Madrid!';
-    bubbleShow(CAST.owner, line, '구단주 이투니');
-    setSubtitle(line);
-    addNote(5, '구단주 이투니', '결재 승인 — 초반 15분 안전 운영 · 후반 30분 승부수 · 겨울 보강 DFM 1명', true);
+    var dg = CAST.dir;
+    if (dg && !dg.vacant) {
+      bubbleShow(dg, L.ack, dg.name);
+      S.speaker = 'dir';
+      setSpeaker(dg.name);
+    } else {
+      bubbleShow(CAST.owner, L.owner, '구단주 이투니');
+      S.speaker = 'owner';
+      setSpeaker('구단주 이투니');
+    }
+    setSubtitle('구단주 이투니 — ' + L.owner);
+    addNote(5, '구단주 이투니', L.owner, true);
+    addNote(5, dg && !dg.vacant ? dg.name : '총괄 디렉터', L.ack, true);
     S.cheerUntil = S.clock + 5.2;
     setProgress(1);
-    var ab = $('approveBtn');
-    if (ab) { ab.disabled = true; ab.textContent = '✅ 승인 완료'; }
+    var cA = $('choiceA'), cB = $('choiceB');
+    if (cA) { cA.disabled = true; }
+    if (cB) { cB.disabled = true; }
     var bd = $('badgeText');
-    if (bd) { bd.textContent = '5단계 · 승인 완료'; }
+    if (bd) { bd.textContent = '5단계 · ' + L.badge; }
     var bdg = $('badge');
     if (bdg && bdg.classList) { bdg.classList.add('done'); }
+    showDecided(opt);
+  }
+  function approve(){ decide('A'); }
+
+  function resetDecisionUI(){
+    S.choice = null;
+    var cA = $('choiceA'), cB = $('choiceB');
+    if (cA) { cA.disabled = false; }
+    if (cB) { cB.disabled = false; }
+    hideDecision();
+    hideDecided();
   }
 
   function setPaused(p){
@@ -1284,7 +2612,7 @@
     ctx.fillText('RM', cx0, cy0 + cr * 0.05);
 
     /* 제목 */
-    var head = S.approved ? '구단주 결재 완료 · 아스널전 준비' : S.board[0];
+    var head = S.approved ? (S.choice === 'B' ? '구단주 결정 · B안 실리 역습' : '구단주 결정 · A안 총력 압박') : S.board[0];
     var tx = cx0 + cr * 1.45;
     var maxTW = x + w - padX - tx;
     var ts = fitFont(head, maxTW, clamp(w * 0.041, 10.5, 22), '900');
@@ -1302,7 +2630,7 @@
 
     /* 본문 2줄 */
     ctx.textAlign = 'center';
-    var l2 = S.approved ? '승인 — 초반 15분 안전 운영 · 후반 30분 승부수' : S.board[1];
+    var l2 = S.approved ? DECISION_LINES[S.choice || 'A'].line2 : S.board[1];
     var s2 = fitFont(l2, w - padX * 2.4, clamp(w * 0.034, 8.6, 15.5), '850');
     ctx.fillStyle = S.approved ? '#8CF4D6' : '#FFD76A';
     ctx.fillText(l2, x + w / 2, y + h * 0.63);
@@ -1345,10 +2673,10 @@
     rr(ctx, -sw / 2, -sw * 0.28, sw, sw * 0.56, sw * 0.07);
     ctx.stroke();
     ctx.fillStyle = '#FF5B60';
-    ctx.font = '900 ' + (sw * 0.28) + 'px ' + FONT;
+    ctx.font = '900 ' + (sw * 0.2) + 'px ' + FONT;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('승인', 0, sw * 0.015);
+    ctx.fillText(S.choice === 'B' ? 'B안 확정' : 'A안 확정', 0, sw * 0.015);
     ctx.restore();
   }
 
@@ -2110,6 +3438,7 @@
      11. 캐릭터
      ========================================================= */
   function drawChar(c){
+    if (c.vacant) { return; }
     var u = cam.S;
     var fp = P(c.pos[0], c.pos[1], 0);
     var fx = fp.x, fy = fp.y;
@@ -2282,6 +3611,39 @@
       }
     }
 
+    /* 헤어스타일 변형 (인사 교체 시 외형 변화) */
+    var hs = c.hairStyle || 'short';
+    if (hs === 'bald') {
+      ctx.beginPath();
+      ctx.arc(0, hy + 0.015 * u, 0.40 * u, Math.PI * 1.04, Math.PI * 1.96);
+      ctx.lineTo(0.34 * u, hy + 0.055 * u);
+      ctx.quadraticCurveTo(0.2 * u, hy - 0.2 * u, 0, hy - 0.22 * u);
+      ctx.quadraticCurveTo(-0.2 * u, hy - 0.2 * u, -0.34 * u, hy + 0.055 * u);
+      ctx.closePath();
+      ctx.fillStyle = c.skin;
+      ctx.fill();
+      ctx.fillStyle = c.hair;
+      ell(ctx, -0.35 * u, hy + 0.06 * u, 0.055 * u, 0.11 * u); ctx.fill();
+      ell(ctx, 0.35 * u, hy + 0.06 * u, 0.055 * u, 0.11 * u); ctx.fill();
+    } else if (hs === 'receding') {
+      ctx.fillStyle = c.skin;
+      ell(ctx, -0.28 * u, hy - 0.24 * u, 0.09 * u, 0.06 * u); ctx.fill();
+      ell(ctx, 0.28 * u, hy - 0.24 * u, 0.09 * u, 0.06 * u); ctx.fill();
+    } else if (hs === 'bob' || hs === 'long') {
+      var drop = (hs === 'long') ? 0.46 : 0.24;
+      ctx.fillStyle = c.hair;
+      rr(ctx, -0.46 * u, hy - 0.12 * u, 0.125 * u, (0.28 + drop) * u, 0.05 * u); ctx.fill();
+      rr(ctx, 0.335 * u, hy - 0.12 * u, 0.125 * u, (0.28 + drop) * u, 0.05 * u); ctx.fill();
+    } else if (hs === 'bun') {
+      ctx.fillStyle = c.hair;
+      ell(ctx, 0, hy - 0.53 * u, 0.11 * u, 0.11 * u); ctx.fill();
+    } else if (hs === 'wavy') {
+      ctx.fillStyle = c.hair;
+      ell(ctx, -0.23 * u, hy - 0.31 * u, 0.095 * u, 0.07 * u); ctx.fill();
+      ell(ctx, 0, hy - 0.35 * u, 0.1 * u, 0.075 * u); ctx.fill();
+      ell(ctx, 0.23 * u, hy - 0.31 * u, 0.095 * u, 0.07 * u); ctx.fill();
+    }
+
     var blink = Math.sin(S.clock * 1.7 + c.phase * 2.1) > 0.985;
     ctx.fillStyle = '#1b1310';
     if (blink) {
@@ -2320,6 +3682,17 @@
     ctx.fillStyle = 'rgba(255,140,130,.2)';
     ell(ctx, -0.24 * u, hy + 0.09 * u, 0.065 * u, 0.04 * u); ctx.fill();
     ell(ctx, 0.24 * u, hy + 0.09 * u, 0.065 * u, 0.04 * u); ctx.fill();
+
+    /* 수염 */
+    if (c.facial && c.facial !== 'none') {
+      ctx.globalAlpha = (c.facial === 'stubble') ? 0.26 : 0.92;
+      ctx.fillStyle = c.hair;
+      ell(ctx, 0, hy + 0.245 * u, 0.225 * u, 0.105 * u); ctx.fill();
+      if (c.facial === 'mustache' || c.facial === 'goatee' || c.facial === 'beard') {
+        ell(ctx, 0, hy + 0.112 * u, 0.105 * u, 0.042 * u); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
 
     if (c.headset) {
       ctx.strokeStyle = '#1c2a3c';
@@ -2488,8 +3861,13 @@
     $('notesBtn').addEventListener('click', function(){ openNotes(true); });
     $('notesClose').addEventListener('click', function(){ openNotes(false); });
     $('scrim').addEventListener('click', function(){ openNotes(false); });
-    $('approveBtn').addEventListener('click', function(){ approve(); });
-    $('redoBtn').addEventListener('click', function(){ openNotes(false); resetMeeting(); });
+    var chA = $('choiceA'), chB = $('choiceB');
+    if (chA && chA.addEventListener) { chA.addEventListener('click', function(){ decide('A'); }); }
+    if (chB && chB.addEventListener) { chB.addEventListener('click', function(){ decide('B'); }); }
+    var rd1 = $('redoBtn'), rd2 = $('redoBtn2');
+    if (rd1 && rd1.addEventListener) { rd1.addEventListener('click', function(){ openNotes(false); resetMeeting(); }); }
+    if (rd2 && rd2.addEventListener) { rd2.addEventListener('click', function(){ openNotes(false); resetMeeting(); }); }
+    bindHRUI();
 
     var pbs = document.querySelectorAll ? document.querySelectorAll('.pbtn') : [];
     for (var i = 0; i < pbs.length; i++) {
@@ -2557,12 +3935,16 @@
       }
     });
     function up(e){
+      var wasDrag = moved;
       delete pointers[e.pointerId];
       if (Object.keys(pointers).length === 0) { dragging = false; }
       if (Object.keys(pointers).length < 2) { pinchStart = 0; }
+      if (e && e.clientX !== undefined && e.clientY !== undefined && pinchStart === 0 && wasDrag < 9 && !S.paused) {
+        var who = hitChar(e.clientX, e.clientY);
+        if (who && who.personId) { openHR(true, 'dossier', null, who.personId); }
+      }
     }
-    canvas.addEventListener('pointerup', up);
-    canvas.addEventListener('pointercancel', up);
+    canvas.addEventListener('pointerup', up);    canvas.addEventListener('pointercancel', up);
     canvas.addEventListener('pointerleave', up);
 
     canvas.addEventListener('wheel', function(e){
@@ -2582,6 +3964,7 @@
   function boot(){
     layout();
     buildLabels();
+    initHR();
     bindUI();
     renderNotes();
     resetMeeting();
@@ -2600,9 +3983,15 @@
   /* 테스트/디버그 훅 */
   window.__RM = {
     S: S, cam: cam, CAST: CAST, BEATS: BEATS, PHASES: PHASES, ZONES: ZONES, SEATS: SEATS, ROOM: ROOM, TABLE: TABLE,
+    ROLES: ROLES, PEOPLE: PEOPLE, PLAYERS: PLAYERS, roster: roster,
     update: update, render: render, layout: layout, boot: boot,
-    goPhase: goPhase, startBeat: startBeat, approve: approve, resetMeeting: resetMeeting,
+    goPhase: goPhase, startBeat: startBeat, approve: approve, decide: decide, resetMeeting: resetMeeting,
     setPaused: setPaused, toggleView: toggleView, openNotes: openNotes,
+    openHR: openHR, openPF: openPF, renderHR: renderHR, renderPF: renderPF,
+    hirePerson: hirePerson, fireStaff: fireStaff, resetRoster: resetRoster, applyStaff: applyStaff,
+    speechOf: speechOf, portraitSVG: portraitSVG, ratingOf: ratingOf, staffPerson: staffPerson,
+    ROLE_BEATS: ROLE_BEATS, DECISION_LINES: DECISION_LINES,
+    getRoster: function(){ var o = {}; for (var k in roster) { o[k] = roster[k]; } return o; },
     totalDuration: function(){
       var t = 0;
       for (var i = 0; i < BEATS.length; i++) { t += durOf(BEATS[i].text); }
