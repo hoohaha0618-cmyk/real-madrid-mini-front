@@ -474,8 +474,8 @@
     <button class="hrx" id="hrClose" aria-label="닫기">✕</button>
   </div>
   <div class="hrtabs">
-    <button class="hrtab on" data-tab="roster">현직 프런트 <b>8</b></button>
-    <button class="hrtab" data-tab="market">스카우트 시장 <b>10</b></button>
+    <button class="hrtab on" data-tab="roster">현직 프런트 <b id="tabRosterCnt">8</b></button>
+    <button class="hrtab" data-tab="market">스카우트 시장 <b id="tabMarketCnt">10</b></button>
   </div>
   <div class="hrbody" id="hrBody"></div>
   <div class="hrfoot">
@@ -1493,6 +1493,9 @@
     if (sub) {
       sub.textContent = '현직 ' + filled + '명 · 공석 ' + vacant + '명 · 시장 후보 ' + marketList(null).length + '명';
     }
+    var rc = $('tabRosterCnt'), mc = $('tabMarketCnt');
+    if (rc) { rc.textContent = String(filled); }
+    if (mc) { mc.textContent = String(marketList(null).length); }
     var tabs = document.querySelectorAll ? document.querySelectorAll('.hrtab') : [];
     for (var t = 0; t < tabs.length; t++) {
       var tb = tabs[t];
