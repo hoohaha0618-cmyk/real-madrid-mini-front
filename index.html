@@ -3693,6 +3693,19 @@
     drawTerrazzo(6.12, 5.30, 20.62, 6.22, 3.9);
     drawTerrazzo(6.12, 17.02, 20.62, 17.94, 5.1);
 
+    /* 창으로 들어오는 햇빛 */
+    var suns = [[7.0, 12.8], [13.7, 19.4], [21.3, 27.6]];
+    for (var s2 = 0; s2 < suns.length; s2++) {
+      var sx0 = suns[s2][0], sx1 = suns[s2][1];
+      var q1 = P(sx0, 0.75, 0.012), q2 = P(sx1, 0.75, 0.012);
+      var q3 = P(sx1 - 1.5, 5.2, 0.012), q4 = P(sx0 - 1.5, 5.2, 0.012);
+      var sg = ctx.createLinearGradient(q1.x, q1.y, q3.x, q3.y);
+      sg.addColorStop(0, 'rgba(255,250,226,.55)');
+      sg.addColorStop(0.55, 'rgba(255,249,222,.26)');
+      sg.addColorStop(1, 'rgba(255,248,220,0)');
+      poly([q1, q2, q3, q4], sg);
+    }
+
     /* 외곽 마감 */
     var vg = ctx.createLinearGradient(a.x, a.y, c.x, c.y);
     vg.addColorStop(0, 'rgba(120,96,64,0)');
