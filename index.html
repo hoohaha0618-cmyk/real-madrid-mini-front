@@ -2273,7 +2273,7 @@
     var fx = cam.ax, fy = cam.ay;
     if (cam.follow) {
       /* 앵커를 무대 중앙으로 옮기고 초점을 따라간다 */
-      fx = W / 2; fy = board.h + (H - board.h) * 0.56;
+      fx = W / 2; fy = board.h + (H - board.h) * 0.69;
     }
     cam.ox = fx - (cam.fw.x - cam.fw.y) * ISO_X * s + cam.px;
     cam.oy = fy - ((cam.fw.x + cam.fw.y) * ISO_Y - cam.fw.z) * s + cam.py;
