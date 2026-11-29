@@ -2259,7 +2259,7 @@
     cam.fw = { x: FOCUS_W.x, y: FOCUS_W.y, z: FOCUS_W.z };
 
     /* 기본 줌: 좁은 화면에서는 회의 테이블로 당겨서 본다 */
-    var z0 = (W < 620) ? 1.85 : 1;
+    var z0 = (W < 620) ? 2.05 : 1;
     cam.zoom = cam.targetZoom = z0;
     cam.follow = (z0 > 1.02);
     var vb0 = $('viewBtn');
@@ -2273,7 +2273,7 @@
     var fx = cam.ax, fy = cam.ay;
     if (cam.follow) {
       /* 앵커를 무대 중앙으로 옮기고 초점을 따라간다 */
-      fx = W / 2; fy = board.h + (H - board.h) * 0.52;
+      fx = W / 2; fy = board.h + (H - board.h) * 0.49;
     }
     cam.ox = fx - (cam.fw.x - cam.fw.y) * ISO_X * s + cam.px;
     cam.oy = fy - ((cam.fw.x + cam.fw.y) * ISO_Y - cam.fw.z) * s + cam.py;
@@ -2337,6 +2337,10 @@
       /* 화면 밖으로 나간 라벨은 잘린 채 붙잡아 두지 않고 숨긴다 */
       if (zel && zel.style) {
         var vis = p.x > 6 && p.x < W - 6 && p.y > 8 && p.y < H - 8;
+        /* 상단 전광판 카드와 겹치면 가린 채로 두지 않고 숨긴다 */
+        if (vis && p.x > board.x - 16 && p.x < board.x + board.w + 16 && p.y > board.y - 10 && p.y < board.y + board.h + 10) {
+          vis = false;
+        }
         zel.style.display = vis ? 'inline-flex' : 'none';
         if (!vis) { continue; }
       }
@@ -2844,7 +2848,7 @@
      8.5 자유 협업 모드 — 파티션 사이를 오가며 팀별 협업
      ========================================================= */
   var COLLAB = [
-    { ids: ['tact', 'data'], spots: [[12.0, 7.3], [13.0, 7.4]], tag: '전술 ↔ 데이터', text: '아스널 압박 탈출 루트', dur: 10,
+    { ids: ['tact', 'data'], spots: [[13.6, 12.75], [14.6, 12.9]], tag: '전술 ↔ 데이터', text: '아스널 압박 탈출 루트', dur: 10,
       lines: [['tact', '아스널이 첫 패스에 바로 붙으면요?'], ['data', '옵션 3개 중에 2번이 제일 안전해요.'], ['tact', '그럼 2번 고정. 예쁜 빌드업은 다음 시즌에 ㅋㅋ']] },
     { ids: ['med', 'scout'], cafe: true, spots: [[22.5, 3.9], [23.5, 3.85]], tag: '☕ 카페 · 의무 ↔ 스카우팅', text: '하위선 커피 내기', dur: 15,
       lines: [['med', '야, 하위선 오늘 커피 쏜다는데?'], ['scout', '당연하지. 백패스 하나로 10연승 날렸는데 ㅋㅋ'], ['med', '조용히 해, 저기 감독님 온다.'], ['scout', '커피 세 잔이요, 감독님 거까지 ㅋㅋ']] },
@@ -3318,6 +3322,16 @@
     items.push({ z: HR_MGR.desk.x + HR_MGR.desk.w / 2 + HR_MGR.desk.y + HR_MGR.desk.d / 2, f: function(){ drawDesk(HR_MGR.desk); } });
     items.push({ z: TABLE.x + TABLE.w / 2 + TABLE.y + TABLE.d / 2, f: drawTable });
 
+    /* 회의 테이블 좌석 의자 */
+    for (i = 0; i < ORDER.length; i++) {
+      (function(c){
+        var s = c.seat, mx = TABLE.x + TABLE.w / 2, my = TABLE.y + TABLE.d / 2;
+        var dx = s[0] - mx, dy = s[1] - my, L = Math.hypot(dx, dy) || 1;
+        var px = s[0] + dx / L * 0.52, py = s[1] + dy / L * 0.52;
+        items.push({ z: px + py + 0.0015, f: function(){ drawChair(px, py, '#DCE6F0', false, dy > 0); } });
+      })(CAST[ORDER[i]]);
+    }
+
     for (i = 0; i < ORDER.length; i++) {
       (function(c){ items.push({ z: c.pos[0] + c.pos[1] + 0.001, f: function(){ drawChar(c); } }); })(CAST[ORDER[i]]);
     }
@@ -3714,9 +3728,15 @@
     }
     ctx.restore();
 
+    /* 회의실 카펫 */
+    var ca = P(21.15, 12.95, 0.0085), cb = P(31.55, 12.95, 0.0085),
+        cc = P(31.55, 20.85, 0.0085), cd = P(21.15, 20.85, 0.0085);
+    poly([ca, cb, cc, cd], 'rgba(226,238,250,.62)');
+    poly([ca, cb, cc, cd], null, 'rgba(152,184,216,.38)', 1.2);
+
     /* 미팅룸 라운드 러그 */
     var m = P(TABLE.x + TABLE.w / 2, TABLE.y + TABLE.d / 2, 0.010);
-    var MR = 3.9 * 1.2247 * cam.S;
+    var MR = 2.95 * 1.2247 * cam.S;
     ctx.save();
     ctx.translate(m.x, m.y);
     ctx.scale(1, 0.5773);
@@ -3847,9 +3867,9 @@
     sky.addColorStop(0, '#D6EAFB');
     sky.addColorStop(0.34, '#EAF5FE');
     sky.addColorStop(0.56, '#F6FBEF');
-    sky.addColorStop(0.70, '#BEDCA0');
-    sky.addColorStop(0.86, '#8FC470');
-    sky.addColorStop(1, '#6FAF5C');
+    sky.addColorStop(0.70, '#CFE6B4');
+    sky.addColorStop(0.86, '#A8D287');
+    sky.addColorStop(1, '#8CC070');
     poly([p1, p2, p3, p4], sky);
 
     ctx.save();
