@@ -900,7 +900,7 @@
 
   var ORDER = ['owner', 'dir', 'tact', 'data', 'scout', 'med', 'press', 'trans', 'red', 'ops', 'mkt', 'biz'];
 
-  /* 인사팀실 상주 — 인사팀장 (회의 발언은 하지 않고 인사·면접 창구 역할) */
+  /* 가운데 오픈 공간 인사·면접 창구 — 인사팀장 (회의 발언은 하지 않고 인사·면접 역할) */
   var HR_MGR = {
     id: 'hr', name: '인사팀장', short: '인사', role: '인사 · 면접', accent: MINT,
     suit: '#12303f', suit2: '#1d4a5e', skin: '#F4D3B6', hair: '#241a16', hairStyle: 'bun',
@@ -2082,7 +2082,7 @@
       var d = dx + Math.abs(y - (p.y - cam.S * 1.1)) * 0.05;
       if (d < bestD) { bestD = d; best = c; }
     }
-    /* 인사팀실 상주 인사팀장 */
+    /* 인사·면접 창구 인사팀장 */
     var hp = P(HR_MGR.pos[0], HR_MGR.pos[1], 0);
     if (y >= hp.y - cam.S * 2.6 && y <= hp.y + cam.S * 0.3 && Math.abs(x - hp.x) <= cam.S * 0.62) {
       var hd = Math.abs(x - hp.x) + Math.abs(y - (hp.y - cam.S * 1.1)) * 0.05;
@@ -3178,7 +3178,7 @@
       updateNoteFx(dt);
     }
 
-    /* 결재 후 — 무리뉴 감독 터치라인 지휘 (모션 + 대사 반복) */
+    /* 결재 후 — 무리뉴 감독 중앙 스탠드 앞 작전 지휘 (모션 + 대사 반복) */
     if (S.mode === 'meeting' && S.exec && S.approved) {
       var dc = CAST.dir;
       if (dc && !dc.vacant) {
@@ -4944,7 +4944,7 @@
     }
   }
 
-  /* ---------- 카페테리아 · 웰니스룸 · 터치라인 ---------- */
+  /* ---------- 카페테리아 · 웰니스룸 ---------- */
   var WELL = {
     massage: [22.8, 15.00], recliner: [25.6, 15.00], bed: [29.0, 15.00],
     poufs: [[23.6, 16.60], [24.8, 16.65]], table: [27.4, 16.50]
