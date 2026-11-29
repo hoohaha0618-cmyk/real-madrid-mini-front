@@ -4634,14 +4634,19 @@
 
   /* 🤝 내·외부 접견실 — 면담 테이블 6석 · 대기 소파 · 콘솔 (무리뉴 감독실과 똑같은 8.6 × 3.7) */
   function drawReceiveProps(){
-    /* 서쪽 벽 표지 패널 */
-    var a = P(0.07, 8.30, 1.40), b = P(0.07, 9.90, 1.40), c = P(0.07, 9.90, 2.55), d = P(0.07, 8.30, 2.55);
+    /* 북쪽 벽 표지 패널 (서쪽 창문과 겹치지 않게 벽면에) */
+    var a = P(4.55, 7.46, 1.28), b = P(7.75, 7.46, 1.28), c = P(7.75, 7.46, 2.42), d = P(4.55, 7.46, 2.42);
     poly([a, b, c, d], 'rgba(255,255,255,.94)', 'rgba(143,217,192,.85)', 1.4);
-    var c0 = P(0.075, 9.10, 1.97);
-    ctx.fillStyle = 'rgba(37,208,165,.14)';
-    ctx.beginPath(); ctx.arc(c0.x, c0.y, cam.S * 0.3, 0, TAU); ctx.fill();
+    var e1 = P(4.75, 7.45, 1.48), e2 = P(5.95, 7.45, 1.48), e3 = P(5.95, 7.45, 2.22), e4 = P(4.75, 7.45, 2.22);
+    poly([e1, e2, e3, e4], 'rgba(37,208,165,.18)');
+    var f1 = P(6.20, 7.45, 1.90), f2 = P(7.55, 7.45, 1.90);
+    ctx.strokeStyle = 'rgba(37,208,165,.75)'; ctx.lineWidth = Math.max(1, cam.S * 0.035);
+    ctx.beginPath(); ctx.moveTo(f1.x, f1.y); ctx.lineTo(f2.x, f2.y); ctx.stroke();
+    var f3 = P(6.20, 7.45, 1.66), f4 = P(7.20, 7.45, 1.66);
+    ctx.beginPath(); ctx.moveTo(f3.x, f3.y); ctx.lineTo(f4.x, f4.y); ctx.stroke();
+    var c0 = P(5.35, 7.44, 1.85);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '900 ' + Math.max(7, cam.S * 0.24) + 'px ' + FONT;
+    ctx.font = '900 ' + Math.max(6, cam.S * 0.2) + 'px ' + FONT;
     ctx.fillText('🤝', c0.x, c0.y);
 
     /* 면담 테이블 (다리 4개 + 상판) */
@@ -4656,7 +4661,7 @@
     ctx.fillStyle = 'rgba(255,255,255,.95)';
     ell(ctx, tr.x, tr.y, cam.S * 0.26, cam.S * 0.14); ctx.fill();
     for (var cu = 0; cu < 3; cu++) {
-      var cp = P(3.95 + cu * 2.35 * 0.5, 9.72, 1.03);
+      var cp = P(4.78 + cu * 0.72, 9.72, 0.99);
       ctx.fillStyle = '#FFFFFF';
       ell(ctx, cp.x, cp.y, cam.S * 0.045, cam.S * 0.03); ctx.fill();
     }
