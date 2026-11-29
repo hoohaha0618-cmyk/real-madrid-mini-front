@@ -772,16 +772,17 @@
      가운데·북동: ⚽ 무리뉴 감독석 + 팀 스튜디오 (벽 없이 하나로 트인 오픈 오피스) */
   var ZONES = [
     { id: 'owner', name: '👑 이투니 구단주실', dot: GOLD, big: true,
-      x: 0, y: 0, w: 8.6, d: 3.5, accent: GOLD, floor: 'rgba(255,214,120,.26)', rail: '#DDB268',
+      x: 0, y: 0, w: 8.6, d: 3.7, accent: GOLD, floor: 'rgba(255,214,120,.26)', rail: '#DDB268',
       doors: [ { axis: 'v', at: 8.6, a: 1.6, b: 2.9 } ] },
     { id: 'meet', name: '🗣️ 전략회의실', dot: SKY, big: true,
       x: 0, y: 3.7, w: 8.6, d: 18.0, accent: SKY, floor: 'rgba(90,167,255,.15)', rail: '#86B7E6',
       doors: [ { axis: 'v', at: 8.6, a: 4.5, b: 6.1 }, { axis: 'v', at: 8.6, a: 18.7, b: 20.3 } ] },
     { id: 'studio', name: '⚽ 감독석 · 팀 스튜디오', dot: GOLD, big: true, open: true,
       x: 8.6, y: 0, w: 23.1, d: 5.8, accent: GOLD, floor: null, rail: '#DDB268',
-      labelAt: [19.10, 2.15] },
+      labelAt: [17.00, 0.62] },
     { id: 'lounge', name: '☕🛋️ 라운지', dot: AMBER, big: true,
       x: 21.4, y: 6.0, w: 10.3, d: 15.7, accent: AMBER, floor: 'rgba(255,196,120,.18)', rail: '#E0B063',
+      labelAt: [26.20, 12.60],
       doors: [ { axis: 'v', at: 21.4, a: 8.4, b: 9.8 }, { axis: 'v', at: 21.4, a: 15.7, b: 17.1 } ] }
   ];
 
@@ -4564,16 +4565,6 @@
     ctx.beginPath(); ctx.arc(0, 0, DTR, 0, TAU); ctx.fillStyle = drg; ctx.fill();
     ctx.restore();
     drawFloorLamp(21.95, 2.60, 2.15);
-    /* 감독 데스크 명패 */
-    var dp = P(29.60, 3.58, 1.34);
-    var dpw = Math.min(1.9, 1.9) * cam.S;
-    ctx.fillStyle = 'rgba(20,27,43,.92)';
-    rr(ctx, dp.x - dpw / 2, dp.y - cam.S * 0.10, dpw, cam.S * 0.20, cam.S * 0.05); ctx.fill();
-    ctx.strokeStyle = 'rgba(254,190,16,.85)'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.fillStyle = 'rgba(255,236,180,.95)';
-    ctx.font = '900 ' + Math.max(4.6, cam.S * 0.115) + 'px ' + FONT;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('조제 무리뉴 · 감독', dp.x, dp.y + cam.S * 0.004);
   }
 
 
@@ -4735,11 +4726,11 @@
     var m1 = P(23.95, 6.20, 1.55), m2 = P(26.95, 6.20, 1.55);
     var m3 = P(26.95, 6.20, 2.35), m4 = P(23.95, 6.20, 2.35);
     poly([m1, m2, m3, m4], 'rgba(255,253,246,.92)', 'rgba(206,172,112,.8)', 1.2);
-    ctx.fillStyle = 'rgba(120,92,56,.75)';
-    ctx.font = '900 ' + Math.max(5, cam.S * 0.17) + 'px ' + FONT;
+    ctx.fillStyle = 'rgba(120,92,56,.82)';
+    ctx.font = '900 ' + Math.max(6.4, cam.S * 0.30) + 'px ' + FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var mp = P(25.45, 6.20, 1.95);
-    ctx.fillText('☕  LOUNGE  BAR', mp.x, mp.y);
+    var mp = P(25.45, 6.20, 1.98);
+    ctx.fillText('☕ LOUNGE BAR', mp.x, mp.y);
   }
 
   function drawMedProps(){
