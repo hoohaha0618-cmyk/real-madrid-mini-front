@@ -764,8 +764,8 @@
   var TABLE = { x: 2.00, y: 8.6, w: 4.9, d: 8.2, h: 1.42 };
   var FOCUS_W = { x: 4.45, y: 12.7, z: 1.15 };
 
-  /* 팀 워크 포드 (마주 보는 2열 · 5+5 데스크) */
-  var POD = { x0: 10.45, dx: 1.95, w: 1.60, d: 1.05, yn: 1.95, ys: 3.85, ay: 1.35, by: 5.40 };
+  /* 팀 워크 포드 (마주 보는 2열 · 5+5 데스크) — 감독실 축소분만큼 동쪽으로 와이드 확장 */
+  var POD = { x0: 9.90, dx: 3.04, w: 2.20, d: 1.25, yn: 1.70, ys: 3.90, ay: 1.10, by: 5.50 };
 
   /* 왼쪽(서쪽) 라인: 구단주실 + 세로로 꽉 찬 전략회의실
      동쪽(오른쪽) 라인: ☕🛋️ 통합 라운지 (카페 바 + 웰니스 휴게)
@@ -779,16 +779,19 @@
       doors: [ { axis: 'v', at: 8.6, a: 4.5, b: 6.1 }, { axis: 'v', at: 8.6, a: 18.7, b: 20.3 } ] },
     { id: 'studio', name: '⚽ 감독석 · 팀 스튜디오', dot: GOLD, big: true, open: true,
       x: 8.6, y: 0, w: 23.1, d: 5.8, accent: GOLD, floor: null, rail: '#DDB268',
-      labelAt: [17.00, 0.62] },
+      labelAt: [17.20, 0.62] },
+    { id: 'dir', name: '⚽ 무리뉴 감독실', dot: GOLD, big: true,
+      x: 26.30, y: 0, w: 5.30, d: 6.40, accent: GOLD, floor: 'rgba(255,214,120,.24)', rail: '#DDB268',
+      doors: [ { axis: 'v', at: 26.30, a: 4.05, b: 5.95 } ] },
     { id: 'lounge', name: '☕🛋️ 라운지', dot: AMBER, big: true,
-      x: 21.4, y: 6.0, w: 10.3, d: 15.7, accent: AMBER, floor: 'rgba(255,196,120,.18)', rail: '#E0B063',
-      labelAt: [26.20, 12.60],
-      doors: [ { axis: 'v', at: 21.4, a: 8.4, b: 9.8 }, { axis: 'v', at: 21.4, a: 15.7, b: 17.1 } ] }
+      x: 23.20, y: 6.40, w: 8.50, d: 14.50, accent: AMBER, floor: 'rgba(255,196,120,.18)', rail: '#E0B063',
+      labelAt: [27.20, 12.60],
+      doors: [ { axis: 'v', at: 23.20, a: 8.60, b: 10.00 }, { axis: 'v', at: 23.20, a: 15.80, b: 17.20 } ] }
   ];
 
   /* 오픈 플랜 — 마주 보는 데스크 포드의 낮은 스파인 파티션 (벽 아님) */
   var CUBICLES = [
-    { x1: 10.40, y1: 3.42, x2: 19.90, y2: 3.42, tone: '#8FD9C0' }
+    { x1: 9.85, y1: 3.45, x2: 24.31, y2: 3.45, tone: '#8FD9C0' }
   ];
 
   var SEATS = {
@@ -799,18 +802,20 @@
 
   /* ⚽ 무리뉴 감독 전용 동선 — 감독 데스크 ↔ 전술 스크린 ↔ 전략회의실 ↔ 중앙 스탠드 앞 */
   var DIR_LANE = {
-    desk: [29.60, 4.45],
-    screen: [28.00, 1.35],
-    south: [20.70, 5.45],
-    gate: [9.55, 5.30],
-    hall: [20.70, 12.20],
-    stand: [13.60, 12.20]
+    desk: [30.20, 2.45],
+    screen: [27.40, 3.60],
+    door: [25.80, 4.85],
+    south: [20.70, 6.85],
+    gate: [9.55, 6.90],
+    hall: [20.70, 14.35],
+    stand: [13.60, 14.35]
   };
   var DIR_LANE_BANDS = [
-    { x: 9.20, y: 4.95, w: 21.00, d: 1.00 },   /* 스튜디오 남측 전용 레인 */
-    { x: 19.85, y: 4.95, w: 1.60, d: 8.40 },   /* 중앙 홀 수직 레인 */
-    { x: 9.20, y: 11.35, w: 11.00, d: 1.95 },  /* 스탠드 앞 작전 구역 */
-    { x: 20.90, y: 0.30, w: 10.60, d: 4.80 }   /* 감독 데스크 · 전술 스크린 코너 */
+    { x: 22.90, y: 0.20, w: 9.00, d: 6.10 },   /* 감독실 + 감독 앞 오픈 구역 */
+    { x: 26.20, y: 0.10, w: 5.60, d: 6.10 },   /* 유리 감독실 내부 */
+    { x: 9.20, y: 5.85, w: 16.80, d: 2.70 },   /* 스튜디오 남측 전용 레인 */
+    { x: 19.85, y: 5.90, w: 1.90, d: 9.10 },   /* 중앙 홀 수직 레인 */
+    { x: 9.20, y: 13.30, w: 11.50, d: 1.90 }   /* 스탠드 앞 작전 구역 */
   ];
 
   /* =========================================================
@@ -834,88 +839,88 @@
       id: 'dir', name: '조제 무리뉴', short: '무리뉴', role: '감독 · 프런트 총괄 헤드', accent: GOLD,
       suit: '#242B3D', suit2: '#3A4560', skin: '#E7B48C', hair: '#9aa3ac', hairStyle: 'short', facial: 'stubble',
       crown: false, glasses: false, headset: false, spiky: false, coat: false, medal: false,
-      home: [29.60, 4.45], seat: SEATS.dir, route: [],
-      pos: [29.60, 4.45], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.14,
-        desk: { x: 28.00, y: 2.30, w: 3.20, d: 1.25, h: 1.20, color: '#A8895F', accent: GOLD, kind: 'dir' }
+      home: [30.20, 2.45], seat: SEATS.dir, route: [],
+      pos: [30.20, 2.45], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.14,
+        desk: { x: 29.05, y: 0.62, w: 2.30, d: 1.15, h: 1.20, color: '#A8895F', accent: GOLD, kind: 'dir' }
     },
     tact: {
       id: 'tact', name: '최한글', short: '한글', role: '전술 분석', accent: VIOLET,
       suit: '#4B3F8C', suit2: '#6A5CC0', skin: '#F2C7A3', hair: '#1b1524', hairStyle: 'short', facial: 'none',
       crown: false, glasses: true, headset: false, spiky: false, coat: false, medal: false,
-      home: [11.25, POD.ay], seat: SEATS.tact, route: [],
-      pos: [11.25, POD.ay], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 2.51,
+      home: [11.00, POD.ay], seat: SEATS.tact, route: [],
+      pos: [11.00, POD.ay], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 2.51,
         desk: teamDesk(0, false, 'tact', VIOLET)
     },
     data: {
       id: 'data', name: '김대성', short: '대성', role: '데이터 · xG', accent: CYAN,
       suit: '#1B5E6E', suit2: '#28798C', skin: '#F7CFAC', hair: '#1d2026', hairStyle: 'short', facial: 'none',
       crown: false, glasses: true, headset: false, spiky: false, coat: false, medal: false,
-      home: [13.20, POD.ay], seat: SEATS.data, route: [],
-      pos: [13.20, POD.ay], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 2.88,
+      home: [14.04, POD.ay], seat: SEATS.data, route: [],
+      pos: [14.04, POD.ay], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 2.88,
         desk: teamDesk(1, false, 'data', CYAN)
     },
     press: {
       id: 'press', name: '윤태경', short: '태경', role: '마드리드 프레스', accent: AMBER,
       suit: '#7A5A2E', suit2: '#A37A3E', skin: '#F7CFAC', hair: '#3a2a1c', hairStyle: 'short', facial: 'none',
       crown: false, glasses: false, headset: false, spiky: false, coat: false, medal: false,
-      home: [15.15, POD.ay], seat: SEATS.press, route: [],
-      pos: [15.15, POD.ay], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 3.25,
+      home: [17.08, POD.ay], seat: SEATS.press, route: [],
+      pos: [17.08, POD.ay], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 3.25,
         desk: teamDesk(2, false, 'press', AMBER)
     },
     trans: {
-      id: 'trans', name: '김영건', short: '영건', role: '이적시장', accent: LIME,
+      id: 'trans', name: '김용건', short: '용건', role: '이적시장', accent: LIME,
       suit: '#2F6B45', suit2: '#438A5C', skin: '#F2C7A3', hair: '#171a16', hairStyle: 'short', facial: 'none',
       crown: false, glasses: true, headset: false, spiky: false, coat: false, medal: false,
-      home: [17.10, POD.ay], seat: SEATS.trans, route: [],
-      pos: [17.10, POD.ay], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 3.62,
+      home: [20.12, POD.ay], seat: SEATS.trans, route: [],
+      pos: [20.12, POD.ay], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 3.62,
         desk: teamDesk(3, false, 'trans', LIME)
     },
     ops: {
       id: 'ops', name: '임세라', short: '세라', role: '선수 계약 · 원정 운영', accent: '#7FB2FF',
       suit: '#2E5A8C', suit2: '#4577B0', skin: '#E7B48C', hair: '#2a1c14', hairStyle: 'short', facial: 'none',
       crown: false, glasses: false, headset: true, spiky: false, coat: false, medal: false,
-      home: [19.05, POD.ay], seat: SEATS.ops, route: [],
-      pos: [19.05, POD.ay], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 1.59,
+      home: [23.16, POD.ay], seat: SEATS.ops, route: [],
+      pos: [23.16, POD.ay], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 1.59,
         desk: teamDesk(4, false, 'ops', '#7FB2FF')
     },
     scout: {
       id: 'scout', name: '서준호', short: '준호', role: '현장 스카우팅', accent: MINT,
       suit: '#1F6B66', suit2: '#2E9188', skin: '#F7CFAC', hair: '#241611', hairStyle: 'short', facial: 'none',
       crown: false, glasses: false, headset: true, spiky: false, coat: false, medal: false,
-      home: [11.25, POD.by], seat: SEATS.scout, route: [],
-      pos: [11.25, POD.by], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 1.96,
+      home: [11.00, POD.by], seat: SEATS.scout, route: [],
+      pos: [11.00, POD.by], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 1.96,
         desk: teamDesk(0, true, 'scout', MINT)
     },
     med: {
       id: 'med', name: '배소연', short: '소연', role: '메디컬 · 체력 관리', accent: ROSE,
       suit: '#4A5570', suit2: '#66738F', skin: '#F2C7A3', hair: '#2a2018', hairStyle: 'bob', facial: 'none',
       crown: false, glasses: false, headset: false, spiky: false, coat: true, medal: false,
-      home: [13.20, POD.by], seat: SEATS.med, route: [],
-      pos: [13.20, POD.by], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.33,
+      home: [14.04, POD.by], seat: SEATS.med, route: [],
+      pos: [14.04, POD.by], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.33,
         desk: teamDesk(1, true, 'med', ROSE)
     },
     red: {
       id: 'red', name: '문지훈', short: '지훈', role: '리스크 검증', accent: CRIMSON,
       suit: '#8A2C33', suit2: '#B44149', skin: '#F5C9A6', hair: '#C0352C', hairStyle: 'spiky', facial: 'none',
       crown: false, glasses: false, headset: false, spiky: true, coat: false, medal: false,
-      home: [15.15, POD.by], seat: SEATS.red, route: [],
-      pos: [15.15, POD.by], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.70,
+      home: [17.08, POD.by], seat: SEATS.red, route: [],
+      pos: [17.08, POD.by], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.70,
         desk: teamDesk(2, true, 'red', CRIMSON)
     },
     mkt: {
       id: 'mkt', name: '손다미', short: '다미', role: '스폰서십 · 브랜드 · SNS', accent: '#FF9AC1',
       suit: '#8A3A5E', suit2: '#B2507D', skin: '#F2D7BD', hair: '#6b4a2f', hairStyle: 'wavy', facial: 'none',
       crown: false, glasses: false, headset: false, spiky: false, coat: false, medal: false,
-      home: [17.10, POD.by], seat: SEATS.mkt, route: [],
-      pos: [17.10, POD.by], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 3.07,
+      home: [20.12, POD.by], seat: SEATS.mkt, route: [],
+      pos: [20.12, POD.by], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 3.07,
         desk: teamDesk(3, true, 'mkt', '#FF9AC1')
     },
     biz: {
       id: 'biz', name: '한지웅', short: '지웅', role: '재정 · 티켓 · 굿즈', accent: '#B7E36B',
       suit: '#4A6B2E', suit2: '#668C42', skin: '#F2C7A3', hair: '#b9bec4', hairStyle: 'short', facial: 'none',
       crown: false, glasses: true, headset: false, spiky: false, coat: false, medal: false,
-      home: [19.05, POD.by], seat: SEATS.biz, route: [],
-      pos: [19.05, POD.by], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 3.44,
+      home: [23.16, POD.by], seat: SEATS.biz, route: [],
+      pos: [23.16, POD.by], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 3.44,
         desk: teamDesk(4, true, 'biz', '#B7E36B')
     },
   };
@@ -928,8 +933,8 @@
     suit: '#12303f', suit2: '#1d4a5e', skin: '#F4D3B6', hair: '#241a16', hairStyle: 'bun',
     crown: false, glasses: false, headset: false, spiky: false, coat: true, medal: false, facial: 'none',
     accent2: '#0f4f45',
-    home: [18.65, 8.85], pos: [18.65, 8.85], path: [], walking: false, face: -1, step: 0, speed: 3.1, phase: 2.4,
-    desk: { x: 17.40, y: 7.10, w: 2.50, d: 1.10, h: 1.12, color: '#A8895F', accent: MINT, kind: 'hr' }
+    home: [18.65, 11.05], pos: [18.65, 11.05], path: [], walking: false, face: -1, step: 0, speed: 3.1, phase: 2.4,
+    desk: { x: 17.40, y: 9.30, w: 2.50, d: 1.10, h: 1.12, color: '#A8895F', accent: MINT, kind: 'hr' }
   };
 
   /* =========================================================
@@ -1090,7 +1095,7 @@
         '무리뉴 감독과의 마찰은 오히려 기사가 됩니다. 다만 팀에 해가 되면 제가 먼저 선을 긋습니다.',
         '마드리드에서 20년 살았습니다. 이 도시가 어떤 말에 흔들리는지 압니다.'
       ] },
-    { id: 's_trans_erhan', role: 'trans', cur: true, name: '김영건', short: '영건',
+    { id: 's_trans_erhan', role: 'trans', cur: true, name: '김용건', short: '용건',
       age: 44, nat: '튀르키예', tag: '흥정의 달인', phil: '가격은 협상으로 만든다.',
       career: '중동과 남미 시장을 오가며 30건 넘는 이적을 성사시켰다. 오버페이가 없다.',
       stats: [66, 72, 95, 74, 80],
@@ -2903,33 +2908,33 @@
      8.5 자유 협업 모드 — 파티션 사이를 오가며 팀별 협업
      ========================================================= */
   var COLLAB = [
-    { ids: ['tact', 'data'], spots: [[12.10, 12.30], [13.10, 12.35]], tag: '전술 ↔ 데이터', text: '아스널 압박 탈출 루트', dur: 10,
+    { ids: ['tact', 'data'], spots: [[12.40, 14.35], [13.40, 14.40]], tag: '전술 ↔ 데이터', text: '아스널 압박 탈출 루트', dur: 10,
       lines: [['tact', '한글: 아스널이 첫 패스에 바로 붙으면요?'], ['data', '대성: 옵션 3개 중에 2번이 제일 안전해요.'], ['tact', '그럼 2번 고정. 예쁜 빌드업은 다음 시즌에 ㅋㅋ']] },
-    { ids: ['med', 'scout'], cafe: true, spots: [[28.85, 8.20], [28.85, 9.40]], tag: '☕ 라운지 · 의무 ↔ 스카우팅', text: '하위선 커피 내기', dur: 15,
+    { ids: ['med', 'scout'], cafe: true, spots: [[29.40, 8.60], [29.40, 11.10]], tag: '☕ 라운지 · 의무 ↔ 스카우팅', text: '하위선 커피 내기', dur: 15,
       lines: [['med', '야, 하위선 오늘 커피 쏜다는데?'], ['scout', '당연하지. 백패스 하나로 10연승 날렸는데 ㅋㅋ'], ['med', '조용히 해, 저기 감독님 온다.'], ['scout', '커피 세 잔이요, 감독님 거까지 ㅋㅋ']] },
-    { ids: ['ops', 'mkt'], rest: true, spots: [[23.00, 18.60], [24.10, 18.65]], tag: '🛋️ 라운지 · 운영 ↔ 마케팅', text: '안마의자 15분', dur: 15,
+    { ids: ['ops', 'mkt'], rest: true, spots: [[25.60, 18.80], [26.60, 18.85]], tag: '🛋️ 라운지 · 운영 ↔ 마케팅', text: '안마의자 15분', dur: 15,
       lines: [['ops', '안마의자 15분만 받고 올게요. 그동안 티저 좀 봐주세요.'], ['mkt', '저도 리클라이너 10분. 알라베스전 보느라 밤샜어요 ㅋㅋ'], ['ops', '감독님 오시면 깨워 주세요.']] },
-    { ids: ['scout', 'med'], rest: true, spots: [[30.10, 17.55], [30.10, 18.55]], tag: '🛋️ 라운지 · 스카우팅 ↔ 의무', text: '수면 베드 15분', dur: 14,
+    { ids: ['scout', 'med'], rest: true, spots: [[30.10, 17.75], [30.10, 18.40]], tag: '🛋️ 라운지 · 스카우팅 ↔ 의무', text: '수면 베드 15분', dur: 14,
       lines: [['scout', '알라베스전 보느라 밤샜더니 수면 베드 간절하네 ㅋㅋ'], ['med', '15분만 자고 오세요. 제가 시간 재드릴게요.'], ['scout', '의무팀이 재우면 그건 치료죠 ㅋㅋ']] },
-    { ids: ['scout', 'trans'], spots: [[13.30, 5.45], [14.30, 5.45]], tag: '스카우팅 ↔ 이적', text: '겨울 미드필더 후보 압축', dur: 9,
+    { ids: ['scout', 'trans'], spots: [[13.30, 6.70], [14.30, 6.70]], tag: '스카우팅 ↔ 이적', text: '겨울 미드필더 후보 압축', dur: 9,
       lines: [['scout', '그 미드필더, 발은 되는데 머리가 어떨까요?'], ['trans', '경고 누적 3번이요. 머리는… 글쎄요 ㅋㅋ'], ['scout', '그럼 다음 후보 보죠.']] },
-    { ids: ['press', 'data'], spots: [[19.60, 20.40], [20.60, 20.40]], tag: '기자 ↔ 데이터', text: '공개용 지표·평점 정리', dur: 9,
+    { ids: ['press', 'data'], spots: [[21.30, 17.60], [21.35, 18.70]], tag: '기자 ↔ 데이터', text: '공개용 지표·평점 정리', dur: 9,
       lines: [['press', '평점 표 그대로 쓰면 기사 되나요?'], ['data', '쓰세요. 대신 “출처: 데이터팀” 한 줄만요 ㅋㅋ']] },
-    { ids: ['data', 'press', 'red'], cafe: true, spots: [[23.30, 7.62], [24.50, 7.62], [23.30, 10.55]], tag: '☕ 라운지 · 데이터 ↔ 기자 ↔ 레드팀', text: '쿠르투아 차례 썰', dur: 16,
+    { ids: ['data', 'press', 'red'], cafe: true, spots: [[24.40, 9.50], [25.80, 8.10], [25.40, 11.30]], tag: '☕ 라운지 · 데이터 ↔ 기자 ↔ 레드팀', text: '쿠르투아 차례 썰', dur: 16,
       lines: [['press', '감독님 인터뷰 보셨어요? 내년엔 쿠르투아 차례래요 ㅋㅋ'], ['data', 'VAR이 다이빙이라고? 그 각도에서 뛰어내린 것도 재능인데.'], ['red', '웃을 때가 아니야. 벨링엄 리그 징계다.'], ['press', '그래서 오늘 커피는 하위선이 쏘는 걸로.']] },
-    { ids: ['hr', 'biz'], spots: [[18.10, 9.15], [19.10, 9.10]], tag: '인사 ↔ 비즈니스', text: '감독 인선 · 연봉 라인 정리', dur: 10,
+    { ids: ['hr', 'biz'], spots: [[18.10, 8.55], [19.10, 8.55]], tag: '인사 ↔ 비즈니스', text: '감독 인선 · 연봉 라인 정리', dur: 10,
       lines: [['hr', '가람: 감독 인선은 제가 총괄합니다. 결재선은 감독님과 나란히예요.'], ['biz', '지웅: 그 라인이면 연봉 총액은 제가 맞춰 놓겠습니다.'], ['hr', '가람: 구단주님 결재만 남았네요.']] },
-    { ids: ['trans', 'red'], spots: [[18.30, 11.90], [19.30, 12.30]], tag: '이적 ↔ 레드팀', text: '영입 리스크·연봉 검증', dur: 9,
+    { ids: ['trans', 'red'], spots: [[20.70, 11.60], [21.30, 12.40]], tag: '이적 ↔ 레드팀', text: '영입 리스크·연봉 검증', dur: 9,
       lines: [['trans', '이 선수, 이적료는 딱 맞아요.'], ['red', '연봉이 딱 안 맞는데요 ㅋㅋ']] },
-    { ids: ['ops', 'mkt'], spots: [[16.30, 5.45], [17.30, 5.45]], tag: '운영 ↔ 마케팅', text: '원정 일정 · SNS 티저', dur: 9.5,
+    { ids: ['ops', 'mkt'], spots: [[16.30, 6.70], [17.30, 6.70]], tag: '운영 ↔ 마케팅', text: '원정 일정 · SNS 티저', dur: 9.5,
       lines: [['ops', '숙소 체크인 3시, 훈련 5시. 사진은 언제 찍죠?'], ['mkt', '훈련 10분 전에요. 감독님 표정 좋을 때 ㅋㅋ'], ['ops', '그럼 오늘은 포기하죠.']] },
-    { ids: ['tact', 'press'], spots: [[10.10, 12.30], [11.10, 12.35]], tag: '전술 ↔ 기자', text: '아스널전 메시지 조율', dur: 9,
+    { ids: ['tact', 'press'], spots: [[10.10, 14.35], [11.10, 14.40]], tag: '전술 ↔ 기자', text: '아스널전 메시지 조율', dur: 9,
       lines: [['press', '인터뷰에서 뭐라고 할까요?'], ['tact', '“책임은 내게 있다”만 세 번 쓰세요.']] },
     { ids: ['biz', 'trans'], spots: [[20.45, 6.60], [20.60, 7.80]], tag: '비즈니스 ↔ 이적', text: '겨울 예산 · FFP', dur: 9.5,
       lines: [['trans', '미드필더 하나, 4천만 유로면 됩니다.'], ['biz', '연봉까지요? 그럼 5천만이에요.'], ['trans', '…3천5백으로 다시 짜죠 ㅋㅋ']] },
-    { ids: ['scout', 'med'], spots: [[16.60, 12.35], [17.60, 12.40]], tag: '스카우팅 ↔ 의무', text: '아스널 우측 풀백 부상 이력', dur: 9,
+    { ids: ['scout', 'med'], spots: [[20.30, 13.60], [21.20, 13.70]], tag: '스카우팅 ↔ 의무', text: '아스널 우측 풀백 부상 이력', dur: 9,
       lines: [['scout', '저 풀백, 후반에 꼭 올라와요.'], ['med', '그럼 후반에 다리 붙잡히는 거죠 ㅋㅋ']] },
-    { ids: ['tact', 'trans', 'biz'], cafe: true, spots: [[27.60, 11.80], [28.60, 11.70], [28.00, 10.80]], tag: '☕ 라운지 · 전술 ↔ 이적 ↔ 비즈니스', text: '커피 값으로 미드필더', dur: 15,
+    { ids: ['tact', 'trans', 'biz'], cafe: true, spots: [[28.10, 12.50], [28.70, 12.05], [28.20, 11.10]], tag: '☕ 라운지 · 전술 ↔ 이적 ↔ 비즈니스', text: '커피 값으로 미드필더', dur: 15,
       lines: [['trans', '커피 한 잔에 미드필더 하나 데려와 줄 수 있어요?'], ['tact', '그럼 난 에스프레소 두 잔에 센터백.'], ['biz', '커피값도 예산입니다. 이번 달은 제가 쏘죠.'], ['trans', '예산 안에서요 ㅋㅋ'], ['tact', '그럼 컵라면이나 먹자.']] }
   ];
 
@@ -3589,7 +3594,6 @@
     items.push({ z: 42.20, f: drawWellRecliner });
     items.push({ z: 45.45, f: drawWellBed });
     items.push({ z: 41.70, f: drawWellPoufs });
-    items.push({ z: 44.55, f: drawWellLounge });
     items.push({ z: 41.00, f: drawWellExtra });
 
     /* 카페 가구 (깊이 정렬) */
@@ -3644,10 +3648,10 @@
 
     drawSpeakerRing();
     /* 아트리움 펜던트 */
-    drawPendant(16.1, 15.9, 3.55, false);
-    drawPendant(14.2, 14.7, 3.15, false);
-    drawPendant(12.6, 9.1, 3.30, true);
-    drawPendant(18.9, 6.9, 3.45, false);
+    drawPendant(16.1, 18.1, 3.55, false);
+    drawPendant(14.2, 16.9, 3.15, false);
+    drawPendant(12.6, 11.2, 3.30, true);
+    drawPendant(18.9, 12.1, 3.45, false);
     drawBoard(1);
     drawConfetti();
     updateBubblePos();
@@ -4071,10 +4075,10 @@
     [0.55, 3.05, 0.95, '#E7DAC6'], [0.55, 4.60, 0.90, '#DCE8DC'],
     [7.95, 4.30, 0.82, '#DCE8DC'], [0.55, 12.40, 0.85, '#E7DAC6'],
     [0.62, 19.90, 0.92, '#E7DAC6'], [7.90, 20.95, 0.88, '#E7DAC6'],
-    [8.95, 21.25, 0.78, '#DCE8DC'], [9.05, 0.70, 0.85, '#DCE8DC'],
-    [22.90, 6.55, 0.85, '#DCE8DC'], [31.10, 6.55, 0.80, '#E7DAC6'],
-    [21.90, 21.20, 0.80, '#DCE8DC'], [31.20, 21.20, 0.85, '#DCE8DC'],
-    [16.90, 20.60, 0.80, '#DCE8DC'], [9.00, 6.10, 0.78, '#DCE8DC']
+    [8.95, 21.25, 0.78, '#DCE8DC'], [24.55, 0.65, 0.80, '#DCE8DC'],
+    [25.10, 7.05, 0.85, '#DCE8DC'], [31.10, 7.00, 0.80, '#E7DAC6'],
+    [21.25, 21.20, 0.80, '#DCE8DC'], [31.20, 20.45, 0.85, '#DCE8DC'],
+    [17.10, 21.20, 0.80, '#DCE8DC'], [9.00, 8.20, 0.78, '#DCE8DC']
   ];
 
   /* ---------- 벽 ---------- */
@@ -4520,20 +4524,20 @@
   /* ⚽ 무리뉴 감독실 — y=0 벽 전술 스크린 + 트로피·메달 캐비닛 */
   function drawDirProps(){
     /* 왼쪽: 트로피·메달 캐비닛 */
-    wallPanelN(22.35, 25.35, 1.05, 2.30, 'rgba(255,255,255,.55)', 'rgba(214,178,118,.7)', 1.2);
-    var p1 = P(22.35, 0.11, 1.62), p2 = P(25.35, 0.11, 1.62);
+    wallPanelN(26.50, 28.25, 1.05, 2.30, 'rgba(255,255,255,.55)', 'rgba(214,178,118,.7)', 1.2);
+    var p1 = P(26.50, 0.11, 1.62), p2 = P(28.25, 0.11, 1.62);
     ctx.strokeStyle = 'rgba(190,160,116,.85)';
     ctx.lineWidth = Math.max(1.2, cam.S * 0.032);
     ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-    for (var k = 0; k < 4; k++){
-      drawCup(P(22.75 + k * 0.72, 0.16, 1.68), 0.85);
-      var md = P(22.75 + k * 0.72, 0.16, 1.18);
+    for (var k = 0; k < 3; k++){
+      drawCup(P(26.72 + k * 0.52, 0.16, 1.68), 0.72);
+      var md = P(26.72 + k * 0.52, 0.16, 1.18);
       ctx.fillStyle = k % 2 ? 'rgba(90,140,210,.85)' : 'rgba(214,158,32,.85)';
-      ell(ctx, md.x, md.y, cam.S * 0.055, cam.S * 0.07); ctx.fill();
+      ell(ctx, md.x, md.y, cam.S * 0.045, cam.S * 0.06); ctx.fill();
     }
 
     /* 오른쪽: 대형 전술 스크린 (밝은 대시보드) */
-    var pn = wallPanelN(26.10, 30.35, 0.95, 2.72, '#20283A', 'rgba(139,123,255,.85)', 1.6);
+    var pn = wallPanelN(28.45, 31.40, 0.95, 2.72, '#20283A', 'rgba(139,123,255,.85)', 1.6);
     var q1 = pn.Q(0.03, 0.06), q2 = pn.Q(0.97, 0.06), q3 = pn.Q(0.97, 0.94), q4 = pn.Q(0.03, 0.94);
     poly([q1, q2, q3, q4], '#EFF7EF');
     ctx.strokeStyle = 'rgba(70,140,90,.55)';
@@ -4553,18 +4557,17 @@
     var hb1 = pn.Q(0.03, 0.02), hb2 = pn.Q(0.97, 0.02), hb3 = pn.Q(0.97, 0.09), hb4 = pn.Q(0.03, 0.09);
     poly([hb1, hb2, hb3, hb4], 'rgba(139,123,255,.20)');
 
-    /* 감독 전용 라운지 코너 — 전술 스크린을 마주 보는 암체어 2 + 사이드 테이블 */
-    drawSofa(22.55, 1.15, 1.20, 1.05, '#D7CBE8', 'n');
-    drawSofa(24.55, 1.15, 1.20, 1.05, '#C9DDEA', 'n');
-    var dt = P(23.65, 2.45, 0.42);
-    isoBox(23.58, 2.38, 0.14, 0.14, 0.38, 0, '#D8BE95', '#C4A87D', '#AE9167');
+    /* 감독 전용 소파 한 자리 + 사이드 테이블 (문 반대편 구석) */
+    drawSofa(30.10, 4.35, 1.25, 0.95, '#D7CBE8', 's');
+    var dt = P(28.70, 5.15, 0.42);
+    isoBox(28.63, 5.08, 0.14, 0.14, 0.38, 0, '#D8BE95', '#C4A87D', '#AE9167');
     var DTR = 0.5 * 1.2247 * cam.S;
     ctx.save(); ctx.translate(dt.x, dt.y); ctx.scale(1, 0.5773);
     var drg = ctx.createRadialGradient(0, 0, DTR * 0.2, 0, 0, DTR);
     drg.addColorStop(0, '#FFFFFF'); drg.addColorStop(1, '#EDE2CE');
     ctx.beginPath(); ctx.arc(0, 0, DTR, 0, TAU); ctx.fillStyle = drg; ctx.fill();
     ctx.restore();
-    drawFloorLamp(21.95, 2.60, 2.15);
+    drawFloorLamp(27.00, 5.30, 2.10);
   }
 
 
@@ -4723,13 +4726,13 @@
       ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 0.8; ctx.stroke();
     }
     /* 라운지 메뉴 보드 (북측 벽) */
-    var m1 = P(23.95, 6.20, 1.55), m2 = P(26.95, 6.20, 1.55);
-    var m3 = P(26.95, 6.20, 2.35), m4 = P(23.95, 6.20, 2.35);
+    var m1 = P(25.20, 6.52, 1.55), m2 = P(28.20, 6.52, 1.55);
+    var m3 = P(28.20, 6.52, 2.35), m4 = P(25.20, 6.52, 2.35);
     poly([m1, m2, m3, m4], 'rgba(255,253,246,.92)', 'rgba(206,172,112,.8)', 1.2);
     ctx.fillStyle = 'rgba(120,92,56,.82)';
     ctx.font = '900 ' + Math.max(6.4, cam.S * 0.30) + 'px ' + FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var mp = P(25.45, 6.20, 1.98);
+    var mp = P(26.70, 6.52, 1.98);
     ctx.fillText('☕ LOUNGE BAR', mp.x, mp.y);
   }
 
@@ -4873,20 +4876,20 @@
 
   /* 가운데 오픈 공간 — 인사·면접 창구 대기 코너 */
   function drawHRCorner(){
-    drawSofa(17.55, 9.75, 2.35, 0.88, '#CFE3DA', 's');
+    drawSofa(17.55, 11.95, 2.35, 0.88, '#CFE3DA', 's');
     /* 인사 창구 표지 */
-    var a = P(19.90, 8.30, 0.02);
+    var a = P(19.90, 10.50, 0.02);
     ctx.strokeStyle = 'rgba(120,150,140,.85)';
     ctx.lineWidth = Math.max(1.2, cam.S * 0.03);
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x, a.y - cam.S * 0.95); ctx.stroke();
-    var sp = P(19.55, 8.30, 0.96), sp2 = P(20.28, 8.30, 0.96), sp3 = P(20.28, 8.30, 1.26), sp4 = P(19.55, 8.30, 1.26);
+    var sp = P(19.55, 10.50, 0.96), sp2 = P(20.28, 10.50, 0.96), sp3 = P(20.28, 10.50, 1.26), sp4 = P(19.55, 10.50, 1.26);
     poly([sp, sp2, sp3, sp4], 'rgba(37,208,165,.9)', 'rgba(255,255,255,.9)', 1);
     ctx.fillStyle = '#0F3B33';
     ctx.font = '900 ' + Math.max(5, cam.S * 0.15) + 'px ' + FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('HR', (sp.x + sp3.x) / 2, (sp.y + sp3.y) / 2);
     /* 인사팀장 명패 */
-    var np = P(18.65, 8.90, 1.42);
+    var np = P(18.65, 11.10, 1.42);
     var nw = Math.min(1.30, 1.30) * cam.S;
     ctx.fillStyle = 'rgba(255,255,255,.92)';
     rr(ctx, np.x - nw / 2, np.y - cam.S * 0.10, nw, cam.S * 0.20, cam.S * 0.05); ctx.fill();
@@ -4899,7 +4902,7 @@
   /* =========================================================
      가운데 오픈 공간 — 계단식 우드 스탠드 타운홀
      ========================================================= */
-  var STAND = { x0: 9.30, x1: 16.05, y0: 6.45, y1: 11.30, step: 0.46, depth: 0.74 };
+  var STAND = { x0: 9.30, x1: 16.05, y0: 8.60, y1: 13.45, step: 0.46, depth: 0.74 };
 
   function drawStep(x, y, w, d, h){
     isoBox(x, y, w, d, h, 0, '#DCB183', '#BE8F5E', '#9E7144');
@@ -5014,7 +5017,7 @@
   /* =========================================================
      가운데 오픈 공간 — 플라워 아치 라운지
      ========================================================= */
-  var LOUNGE = { x0: 11.15, x1: 20.70, y0: 13.10, y1: 19.15, h: 0.17 };
+  var LOUNGE = { x0: 11.15, x1: 20.70, y0: 15.30, y1: 21.20, h: 0.17 };
 
   function drawFlowerArch(xa, xb, y, hPost, hArc){
     var i, t, x, z, p;
@@ -5318,30 +5321,27 @@
 
   /* ---------- ☕🛋️ 통합 라운지 (카페 바 + 웰니스 휴게) ---------- */
   var WELL = {
-    massage: [24.30, 15.20], recliner: [27.00, 15.20], bed: [30.15, 15.30],
-    poufs: [[24.00, 17.05], [25.20, 17.10]], table: [26.90, 17.00],
-    towel: [21.55, 18.30, 0.55, 1.30],
-    purifier: [31.05, 13.55, 0.60, 0.60],
-    medical: [29.55, 19.40, 1.55, 0.85]
+    massage: [25.50, 15.80], recliner: [28.20, 15.80], bed: [30.20, 15.80],
+    poufs: [[25.20, 17.60], [26.40, 17.65]], table: [28.10, 17.55],
+    towel: [23.35, 18.60, 0.55, 1.30],
+    purifier: [31.05, 14.00, 0.60, 0.60],
+    medical: [29.60, 19.30, 1.55, 0.85]
   };
 
   var CAFE = {
-    counter: { x: 29.95, y: 6.40, w: 1.40, d: 5.00, h: 1.06 },
-    tables: [ { x: 25.10, y: 9.20, r: 0.72 }, { x: 27.60, y: 9.20, r: 0.72 }, { x: 26.30, y: 11.30, r: 0.72 } ],
-    stools: [ [29.25, 7.50], [29.25, 8.90], [29.25, 10.30] ],
-    bench: { x: 23.80, y: 6.45, w: 4.40, d: 0.62 },
-    shelf: { x: 30.40, y: 7.05, y2: 10.25 }
+    counter: { x: 29.95, y: 6.90, w: 1.40, d: 5.00, h: 1.06 },
+    tables: [ { x: 25.80, y: 9.50, r: 0.72 }, { x: 27.80, y: 9.50, r: 0.72 }, { x: 26.80, y: 11.60, r: 0.72 } ],
+    stools: [ [29.25, 8.00], [29.25, 9.35], [29.25, 10.70] ],
+    bench: { x: 25.60, y: 6.95, w: 3.60, d: 0.62 },
+    shelf: { x: 30.40, y: 7.45, y2: 10.65 }
   };
 
   /* 소파 · 암체어 충돌 박스 (인사 창구 · 회의실 · 구단주실 · 감독 라운지) */
   var SOFAS = [
     [5.30, 0.62, 2.20, 0.86],
-    [17.55, 9.75, 2.35, 0.88],
+    [17.55, 11.95, 2.35, 0.88],
     [5.35, 18.60, 2.40, 0.95],
-    [22.55, 1.15, 1.20, 1.05],
-    [24.55, 1.15, 1.20, 1.05],
-    [23.15, 20.03, 1.90, 0.84],
-    [26.15, 20.03, 1.90, 0.84]
+    [30.10, 4.35, 1.25, 0.95]
   ];
 
   function drawWellMassage(){
@@ -5396,9 +5396,9 @@
 
   function drawWellRoom(){
     /* 휴게 구역 세이지 러그 (요가·스트레칭 자리) */
-    var rc = P(25.60, 19.55, 0.018);
+    var rc = P(26.20, 19.40, 0.018);
     ctx.save(); ctx.translate(rc.x, rc.y); ctx.scale(1, 0.5773);
-    var RR = 1.95 * 1.2247 * cam.S;
+    var RR = 1.70 * 1.2247 * cam.S;
     var rrg = ctx.createRadialGradient(0, 0, RR * 0.2, 0, 0, RR);
     rrg.addColorStop(0, 'rgba(228,240,230,.95)');
     rrg.addColorStop(1, 'rgba(186,214,196,.55)');
@@ -5406,7 +5406,7 @@
     ctx.strokeStyle = 'rgba(126,178,150,.4)'; ctx.lineWidth = Math.max(1, RR * 0.02);
     ctx.beginPath(); ctx.arc(0, 0, RR * 0.94, 0, TAU); ctx.stroke();
     ctx.restore();
-    var lp = P(26.6, 17.0, 2.1);
+    var lp = P(28.0, 17.6, 2.1);
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     var lg = ctx.createRadialGradient(lp.x, lp.y, 0, lp.x, lp.y, cam.S * 2.2);
     lg.addColorStop(0, 'rgba(255,232,186,.18)'); lg.addColorStop(1, 'rgba(255,232,186,0)');
@@ -5512,7 +5512,7 @@
 
 
   function drawLoungeFloor(){
-    var x0 = 21.45, y0 = 6.05, x1 = 31.65, y1 = 21.65;
+    var x0 = 23.25, y0 = 6.45, x1 = 31.65, y1 = 20.85;
     var a = P(x0, y0, 0.015), b = P(x1, y0, 0.015), c = P(x1, y1, 0.015), d = P(x0, y1, 0.015);
     var g = ctx.createLinearGradient(a.x, a.y, d.x, d.y);
     g.addColorStop(0, 'rgba(255,238,206,.90)');
@@ -5523,14 +5523,14 @@
     withTop(0.02, function(){
       ctx.strokeStyle = 'rgba(196,150,96,.13)';
       ctx.lineWidth = 1 / cam.S;
-      for (var yy = y0 + 0.62; yy < 12.20; yy += 0.62) { ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke(); }
+      for (var yy = y0 + 0.62; yy < 12.50; yy += 0.62) { ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke(); }
       ctx.strokeStyle = 'rgba(126,178,150,.16)';
-      for (var yy2 = 13.20; yy2 < y1; yy2 += 0.90) { ctx.beginPath(); ctx.moveTo(x0, yy2); ctx.lineTo(x1, yy2); ctx.stroke(); }
+      for (var yy2 = 13.50; yy2 < y1; yy2 += 0.90) { ctx.beginPath(); ctx.moveTo(x0, yy2); ctx.lineTo(x1, yy2); ctx.stroke(); }
       ctx.strokeStyle = 'rgba(196,150,96,.10)';
       for (var xx = x0 + 1.0; xx < x1; xx += 1.6) { ctx.beginPath(); ctx.moveTo(xx, y0); ctx.lineTo(xx, y1); ctx.stroke(); }
     });
     /* 카페 북측 따뜻한 빛 */
-    var ctr = P(26.6, 8.6, 0.2);
+    var ctr = P(27.3, 9.1, 0.2);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     var lg = ctx.createRadialGradient(ctr.x, ctr.y, 0, ctr.x, ctr.y, cam.S * 4.4);
@@ -5540,7 +5540,7 @@
     ctx.beginPath(); ctx.ellipse(ctr.x, ctr.y, cam.S * 4.6, cam.S * 2.6, 0, 0, TAU); ctx.fill();
     ctx.restore();
     /* 휴게 구역 쿨한 빛 */
-    var ctr2 = P(26.4, 17.4, 0.2);
+    var ctr2 = P(27.2, 17.8, 0.2);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     var lg2 = ctx.createRadialGradient(ctr2.x, ctr2.y, 0, ctr2.x, ctr2.y, cam.S * 4.2);
@@ -5553,7 +5553,7 @@
 
   /* ⚽ 감독석 · 팀 스튜디오 — 오크 바닥 + 감독 전용 동선 인레이 */
   function drawStudioFloor(){
-    var x0 = 8.66, y0 = 0.10, x1 = 31.66, y1 = 5.74;
+    var x0 = 8.66, y0 = 0.10, x1 = 26.26, y1 = 8.30;
     var a = P(x0, y0, 0.012), b = P(x1, y0, 0.012), c = P(x1, y1, 0.012), d = P(x0, y1, 0.012);
     var g = ctx.createLinearGradient(a.x, a.y, d.x, d.y);
     g.addColorStop(0, 'rgba(244,230,208,.62)');
@@ -5571,15 +5571,15 @@
       ctx.strokeStyle = 'rgba(200,158,52,.42)';
       ctx.lineWidth = Math.max(1.2, 2.1 / cam.S);
       ctx.setLineDash && ctx.setLineDash([0.5, 0.34]);
-      ctx.beginPath(); ctx.moveTo(29.60, 4.92); ctx.lineTo(20.70, 5.45); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(20.70, 5.45); ctx.lineTo(9.60, 5.32); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(26.20, 5.00); ctx.lineTo(20.70, 6.85); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(20.70, 6.85); ctx.lineTo(9.70, 6.90); ctx.stroke();
       ctx.setLineDash && ctx.setLineDash([]);
     });
     ctx.restore();
     /* 감독 데스크 라운드 러그 */
-    var rc = P(29.50, 3.05, 0.016);
+    var rc = P(29.90, 3.40, 0.016);
     ctx.save(); ctx.translate(rc.x, rc.y); ctx.scale(1, 0.5773);
-    var RR = 2.35 * 1.2247 * cam.S;
+    var RR = 1.95 * 1.2247 * cam.S;
     var rg = ctx.createRadialGradient(0, 0, RR * 0.15, 0, 0, RR);
     rg.addColorStop(0, 'rgba(255,244,222,.85)');
     rg.addColorStop(0.7, 'rgba(240,222,192,.6)');
