@@ -601,7 +601,7 @@
     { id: 'hr', name: '👔 인사팀실', dot: MINT,
       x: 0, y: 12.8, w: 6.4, d: 5.4, accent: MINT, floor: 'rgba(37,208,165,.10)', rail: '#8CF4D6',
       doors: [ { axis: 'v', at: 6.4, a: 13.55, b: 15.15 } ] },
-    { id: 'cafe', name: '☕ 카페테리아', dot: AMBER, open: true,
+    { id: 'cafe', name: '☕ 카페테리아', dot: AMBER, open: true, labelAt: [24.3, 6.3],
       x: 18.4, y: 0.7, w: 8.4, d: 6.6, accent: AMBER, floor: 'rgba(255,176,58,.13)', rail: '#FFC97A' },
     { id: 'pitch', name: '⚽ 터치라인 · 지휘 구역', dot: MINT, open: true,
       x: 7.2, y: 15.6, w: 10.6, d: 3.6, accent: MINT, floor: 'rgba(0,0,0,0)', rail: 'rgba(255,255,255,0)' }
@@ -2051,7 +2051,9 @@
     var i, z, p;
     for (i = 0; i < ZONES.length; i++){
       z = ZONES[i];
-      p = P(z.x + z.w / 2, z.y + z.d / 2, 3.02);
+      var lx = z.labelAt ? z.labelAt[0] : z.x + z.w / 2;
+      var ly = z.labelAt ? z.labelAt[1] : z.y + z.d / 2;
+      p = P(lx, ly, 3.02);
       var zel = zoneEls[z.id];
       /* 화면 밖으로 나간 라벨은 잘린 채 붙잡아 두지 않고 숨긴다 */
       if (zel && zel.style) {
@@ -3636,8 +3638,8 @@
 
   function drawMedProps(){
     /* 오픈 플랜 메디컬 체크 코너 (처치대) */
-    isoBox(18.6, 16.6, 1.7, 1.0, 0.62, 0, '#dfe9f5', '#a9b8cc', '#8595ab');
-    var p = P(19.45, 16.7, 0.7);
+    isoBox(25.0, 15.4, 1.7, 1.0, 0.62, 0, '#dfe9f5', '#a9b8cc', '#8595ab');
+    var p = P(25.85, 15.5, 0.7);
     ctx.fillStyle = 'rgba(255,110,140,.85)';
     ctx.fillRect(p.x - cam.S * 0.06, p.y - cam.S * 0.2, cam.S * 0.12, cam.S * 0.26);
     ctx.fillRect(p.x - cam.S * 0.15, p.y - cam.S * 0.12, cam.S * 0.3, cam.S * 0.1);
