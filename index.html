@@ -4552,7 +4552,7 @@
   /* ⚽ 무리뉴 감독실 (왼쪽 라인 · 구단주실 바로 아래) — 유리벽 전술 스크린 + 트로피·메달 캐비닛 + 소파 */
   function drawDirProps(){
     /* 유리 파티션(y=3.7)에 걸린 전술 스크린 */
-    var pn = wallPanelY(4.55, 7.95, 3.77, 1.02, 2.50, '#20283A', 'rgba(139,123,255,.85)', 1.6);
+    var pn = wallPanelY(4.55, 7.95, 3.77, 0.95, 2.28, '#20283A', 'rgba(139,123,255,.85)', 1.6);
     var q1 = pn.Q(0.03, 0.06), q2 = pn.Q(0.97, 0.06), q3 = pn.Q(0.97, 0.94), q4 = pn.Q(0.03, 0.94);
     poly([q1, q2, q3, q4], '#EFF7EF');
     ctx.strokeStyle = 'rgba(70,140,90,.55)';
@@ -4611,16 +4611,6 @@
     ctx.beginPath(); ctx.arc(0, 0, DTR, 0, TAU); ctx.fillStyle = drg; ctx.fill();
     ctx.restore();
     drawFloorLamp(30.80, 5.60, 2.05);
-    /* 인사팀장 명패 — 책상 위 */
-    var np = P(28.80, 1.62, 1.14);
-    var nw = cam.S * 1.05;
-    ctx.fillStyle = 'rgba(255,255,255,.94)';
-    rr(ctx, np.x - nw / 2, np.y - cam.S * 0.10, nw, cam.S * 0.20, cam.S * 0.05); ctx.fill();
-    ctx.strokeStyle = 'rgba(37,208,165,.85)'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.fillStyle = '#0F3B33';
-    ctx.font = '900 ' + Math.max(4.6, cam.S * 0.12) + 'px ' + FONT;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('인사팀장 · 손가람', np.x, np.y + cam.S * 0.005);
   }
 
   function drawTacticalWall(){
