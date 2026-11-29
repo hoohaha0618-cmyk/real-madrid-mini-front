@@ -3328,7 +3328,7 @@
         var s = c.seat, mx = TABLE.x + TABLE.w / 2, my = TABLE.y + TABLE.d / 2;
         var dx = s[0] - mx, dy = s[1] - my, L = Math.hypot(dx, dy) || 1;
         var px = s[0] + dx / L * 0.52, py = s[1] + dy / L * 0.52;
-        items.push({ z: px + py + 0.0015, f: function(){ drawChair(px, py, '#DCE6F0', false, dy > 0); } });
+        items.push({ z: px + py + 0.0015, f: function(){ drawChair(px, py, '#B9C8DA', false, dy > 0); } });
       })(CAST[ORDER[i]]);
     }
 
@@ -3731,8 +3731,8 @@
     /* 회의실 카펫 */
     var ca = P(21.15, 12.95, 0.0085), cb = P(31.55, 12.95, 0.0085),
         cc = P(31.55, 20.85, 0.0085), cd = P(21.15, 20.85, 0.0085);
-    poly([ca, cb, cc, cd], 'rgba(226,238,250,.62)');
-    poly([ca, cb, cc, cd], null, 'rgba(152,184,216,.38)', 1.2);
+    poly([ca, cb, cc, cd], 'rgba(203,222,241,.9)');
+    poly([ca, cb, cc, cd], null, 'rgba(122,158,196,.55)', 1.2);
 
     /* 미팅룸 라운드 러그 */
     var m = P(TABLE.x + TABLE.w / 2, TABLE.y + TABLE.d / 2, 0.010);
@@ -4030,10 +4030,10 @@
 
     /* 유리 */
     var g = ctx.createLinearGradient(p1.x, p1.y, p4.x, p3.y);
-    g.addColorStop(0, 'rgba(206,236,248,.20)');
-    g.addColorStop(0.5, 'rgba(232,248,252,.07)');
-    g.addColorStop(0.82, 'rgba(198,230,244,.14)');
-    g.addColorStop(1, 'rgba(170,214,236,.30)');
+    g.addColorStop(0, 'rgba(202,234,248,.13)');
+    g.addColorStop(0.5, 'rgba(232,248,252,.04)');
+    g.addColorStop(0.82, 'rgba(198,230,244,.09)');
+    g.addColorStop(1, 'rgba(160,208,234,.24)');
     poly([p1, p2, p3, p4], g);
     poly([p1, p2, p3, p4], null, 'rgba(255,255,255,.5)', 1);
 
@@ -4044,9 +4044,9 @@
     ctx.closePath(); ctx.clip();
     var hg = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
     hg.addColorStop(0, 'rgba(255,255,255,0)');
-    hg.addColorStop(0.42, 'rgba(255,255,255,.26)');
+    hg.addColorStop(0.42, 'rgba(255,255,255,.18)');
     hg.addColorStop(0.56, 'rgba(255,255,255,0)');
-    hg.addColorStop(0.7, 'rgba(255,255,255,.10)');
+    hg.addColorStop(0.7, 'rgba(255,255,255,.07)');
     hg.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = hg;
     ctx.fillRect(Math.min(p1.x, p2.x) - 2, Math.min(p4.y, p3.y), Math.abs(p2.x - p1.x) + 4, Math.abs(p1.y - p4.y) + 4);
@@ -4054,8 +4054,8 @@
 
     /* 상단 프레임 */
     var r1 = P(pn.ax, pn.ay, z1), r2 = P(pn.bx, pn.by, z1);
-    ctx.strokeStyle = 'rgba(226,196,142,.95)';
-    ctx.lineWidth = Math.max(1.6, cam.S * 0.055);
+    ctx.strokeStyle = 'rgba(206,172,112,.95)';
+    ctx.lineWidth = Math.max(1.8, cam.S * 0.062);
     ctx.beginPath(); ctx.moveTo(r1.x, r1.y); ctx.lineTo(r2.x, r2.y); ctx.stroke();
     ctx.strokeStyle = 'rgba(255,255,255,.8)';
     ctx.lineWidth = Math.max(1, cam.S * 0.02);
@@ -4390,6 +4390,7 @@
 
   function drawSofa(x, y, w, d, color, backAt){
     var c = color || '#E7EDF5';
+    groundShadow(x + w / 2 + 0.12, y + d / 2 + 0.14, w * 0.56, d * 0.66, 0.12);
     isoBox(x, y, w, d, 0.38, 0.06, shade(c, 1.10), shade(c, 0.92), shade(c, 0.84));
     var by = (backAt === 's') ? (y + d - 0.2) : y;
     isoBox(x, by, w, 0.2, 0.86, 0.06, shade(c, 1.16), shade(c, 0.94), shade(c, 0.86));
@@ -4410,8 +4411,8 @@
 
   function drawLounge(){
     /* 소파 두 개가 마주 보는 협업 라운지 */
-    drawSofa(10.45, 8.55, 3.1, 1.05, '#E4ECF6', 'n');
-    drawSofa(12.15, 11.75, 3.1, 1.05, '#EAF2E4', 's');
+    drawSofa(10.45, 8.55, 3.1, 1.05, '#BBD5EA', 'n');
+    drawSofa(12.15, 11.75, 3.1, 1.05, '#C4DCC0', 's');
 
     /* 라운드 커피 테이블 */
     var t = { x: 13.35, y: 10.35, r: 0.98 };
@@ -4543,7 +4544,7 @@
     ctx.fillStyle = '#FFFFFF';
     ell(ctx, pl.x, pl.y, cam.S * 0.28, cam.S * 0.15); ctx.fill();
     var bl = P(m[0] + 0.25, m[1], 0.44);
-    ctx.fillStyle = 'rgba(143,217,192,.5)';
+    ctx.fillStyle = 'rgba(126,196,170,.75)';
     ell(ctx, bl.x, bl.y, cam.S * 0.55, cam.S * 0.3); ctx.fill();
   }
 
@@ -4592,6 +4593,7 @@
 
   function drawCafeTable(t){
     var cx = t.x, cy = t.y;
+    groundShadow(cx + 0.1, cy + 0.12, t.r * 0.95, t.r * 0.8, 0.1);
     drawChair(cx - 0.15, cy - 1.05, '#DCE6F0', false, true);
 
     isoBox(cx - 0.1, cy - 0.1, 0.2, 0.2, 0.7, 0, '#E9DCC8', '#D6C5AC', '#C2AF93');
@@ -4642,7 +4644,7 @@
 
   function drawCafeCounter(cf){
     /* 우드 바디 + 테라조 상판 */
-    isoBox(cf.x, cf.y, cf.w, cf.d, cf.h - 0.1, 0, '#E4D2B6', '#C9B393', '#AD9675');
+    isoBox(cf.x, cf.y, cf.w, cf.d, cf.h - 0.1, 0, '#D9C09A', '#B99A72', '#9C7F58');
     isoBox(cf.x - 0.04, cf.y - 0.04, cf.w + 0.08, cf.d + 0.08, 0.12, cf.h - 0.1, '#FFFFFF', '#F1F4F7', '#E2E7EC');
 
     var a = P(cf.x - 0.04, cf.y - 0.04, cf.h + 0.02), b = P(cf.x + cf.w + 0.04, cf.y - 0.04, cf.h + 0.02);
@@ -4986,8 +4988,15 @@
   }
 
 
+  function groundShadow(x, y, rx, ry, a){
+    ctx.fillStyle = 'rgba(96,78,52,' + (a || 0.13) + ')';
+    ell(ctx, P(x, y, 0.004).x, P(x, y, 0.004).y, rx * cam.S * 1.22, ry * cam.S * 0.62);
+    ctx.fill();
+  }
+
   function drawDesk(d){
     var cx = d.x + d.w / 2;
+    groundShadow(d.x + d.w / 2 + 0.12, d.y + d.d / 2 + 0.16, d.w * 0.55, d.d * 0.62, 0.12);
     var chairCol = d.chairColor || '#DCE6F0';
     if (d.chair === 'top') { drawChair(cx, d.y - 0.55, chairCol, false, true); }
     else if (d.side === 'left') { drawChair(d.x - 0.55, d.y + d.d / 2, chairCol, false); }
