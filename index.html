@@ -1700,13 +1700,13 @@
       c.suit = L.suit || c.suit;
       c.suit2 = L.suit2 || c.suit2;
       c.accent = r.accent;
-      if (c.desk) { c.desk.color = L.suit || c.desk.color; c.desk.accent = r.accent; }
+      if (c.desk) { c.desk.color = c.desk.color || '#CBAA80'; c.desk.accent = r.accent; }
     } else {
       c.name = r.title + ' (공석)'; c.short = '공석'; c.personId = null;
       c.skin = '#C9B7A4'; c.hair = '#7b7f86'; c.hairStyle = 'short'; c.spiky = false;
       c.glasses = false; c.coat = false; c.facial = 'none';
       c.suit = '#232a33'; c.suit2 = '#2f3843'; c.accent = '#7c8899';
-      if (c.desk) { c.desk.color = '#222932'; c.desk.accent = '#7c8899'; }
+      if (c.desk) { c.desk.color = '#D9CFBE'; c.desk.accent = '#7c8899'; }
     }
     if (nameEls && nameEls[roleId]) { nameEls[roleId].textContent = c.short; }
     if (S && S.speaker === roleId) { setSpeaker(p ? c.name : r.title + ' (공석)'); }
