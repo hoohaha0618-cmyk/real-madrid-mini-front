@@ -1903,7 +1903,7 @@
       h += '</div>';
     }
     h += '</div>';
-    h += '<div class="pffoot">평점은 데이터팀 산정(10점 만점) · 연봉/주급/몸값은 추정치 · ' + FINANCE.note + '</div>';
+    h += '<div class="pffoot">평점은 데이터팀 산정(10점 만점) · ' + FINANCE.note + '</div>';
     body.innerHTML = h;
   }
 
@@ -2706,8 +2706,8 @@
       lines: [['trans', '미드필더 하나, 4천만 유로면 됩니다.'], ['biz', '연봉까지요? 그럼 5천만이에요.'], ['trans', '…3천5백으로 다시 짜죠 ㅋㅋ']] },
     { ids: ['scout', 'med'], spots: [[7.4, 6.6], [7.4, 7.35]], tag: '스카우팅 ↔ 의무', text: '아스널 우측 풀백 부상 이력', dur: 9,
       lines: [['scout', '저 풀백, 후반에 꼭 올라와요.'], ['med', '그럼 후반에 다리 붙잡히는 거죠 ㅋㅋ']] },
-    { ids: ['tact', 'trans'], cafe: true, spots: [[25.3, 6.6], [26.4, 6.5]], tag: '☕ 카페 · 전술 ↔ 이적', text: '커피 값으로 미드필더', dur: 14,
-      lines: [['trans', '커피 한 잔에 미드필더 하나 데려와 줄 수 있어요?'], ['tact', '그럼 난 에스프레소 두 잔에 센터백.'], ['trans', '예산 안에서요 ㅋㅋ'], ['tact', '그럼 컵라면이나 먹자.']] }
+    { ids: ['tact', 'trans', 'biz'], cafe: true, spots: [[25.3, 6.6], [26.4, 6.5], [26.0, 6.1]], tag: '☕ 카페 · 전술 ↔ 이적 ↔ 비즈니스', text: '커피 값으로 미드필더', dur: 15,
+      lines: [['trans', '커피 한 잔에 미드필더 하나 데려와 줄 수 있어요?'], ['tact', '그럼 난 에스프레소 두 잔에 센터백.'], ['biz', '커피값도 예산입니다. 이번 달은 제가 쏘죠.'], ['trans', '예산 안에서요 ㅋㅋ'], ['tact', '그럼 컵라면이나 먹자.']] }
   ];
 
   var collab = { idx: 0, phase: 'walk', t: 0, g: null, bubbleOn: false };
@@ -3904,8 +3904,8 @@
 
   function drawMedProps(){
     /* 오픈 플랜 메디컬 체크 코너 (처치대) */
-    isoBox(28.6, 19.9, 1.7, 1.0, 0.62, 0, '#dfe9f5', '#a9b8cc', '#8595ab');
-    var p = P(29.45, 20.0, 0.7);
+    isoBox(18.9, 20.9, 1.7, 1.0, 0.62, 0, '#dfe9f5', '#a9b8cc', '#8595ab');
+    var p = P(19.75, 21.0, 0.7);
     ctx.fillStyle = 'rgba(255,110,140,.85)';
     ctx.fillRect(p.x - cam.S * 0.06, p.y - cam.S * 0.2, cam.S * 0.12, cam.S * 0.26);
     ctx.fillRect(p.x - cam.S * 0.15, p.y - cam.S * 0.12, cam.S * 0.3, cam.S * 0.1);
