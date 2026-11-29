@@ -790,11 +790,11 @@
 
   /* 오픈 플랜 — 마주 보는 데스크 클러스터의 낮은 파티션 (가운데 스파인 + 양쪽 윙) */
   var CUBICLES = [
-    { x1: 7.2,  y1: 2.88, x2: 11.2, y2: 2.88, tone: '#8FD9C0' },
-    { x1: 12.6, y1: 2.88, x2: 16.6, y2: 2.88, tone: '#9CC6EE' },
-    { x1: 18.0, y1: 2.88, x2: 19.9, y2: 2.88, tone: '#F0C489' },
-    { x1: 7.13, y1: 1.55, x2: 7.13, y2: 4.25, tone: '#8FD9C0' },
-    { x1: 19.97, y1: 1.55, x2: 19.97, y2: 4.25, tone: '#F0C489' }
+    { x1: 7.3,  y1: 2.88, x2: 11.6, y2: 2.88, tone: '#8FD9C0' },
+    { x1: 13.1, y1: 2.88, x2: 17.4, y2: 2.88, tone: '#9CC6EE' },
+    { x1: 7.23, y1: 1.55, x2: 7.23, y2: 4.25, tone: '#8FD9C0' },
+    { x1: 17.47, y1: 1.55, x2: 17.47, y2: 4.25, tone: '#9CC6EE' },
+    { x1: 10.5, y1: 13.62, x2: 10.5, y2: 14.78, tone: '#F0C489' }
   ];
 
   var SEATS = {
@@ -812,7 +812,7 @@
       suit: '#1B2A4A', suit2: '#2C4470', skin: '#F7CFAC', hair: '#17110d', hairStyle: 'short', facial: 'none',
       crown: true, glasses: false, headset: false, spiky: false, coat: false, medal: true,
       home: [2.50, 2.90], seat: SEATS.owner, route: [[5.3, 4.5], [6.6, 4.5], [6.6, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2]],
-      pos: [2.50, 2.90], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 1.40,
+      pos: [2.50, 2.90], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 1.77,
         desk: { x: 0.80, y: 0.80, w: 3.40, d: 1.35, h: 1.20, color: '#B08A5E', accent: GOLD, kind: 'owner' }
     },
     dir: {
@@ -820,88 +820,88 @@
       suit: '#242B3D', suit2: '#3A4560', skin: '#E7B48C', hair: '#9aa3ac', hairStyle: 'short', facial: 'stubble',
       crown: false, glasses: false, headset: false, spiky: false, coat: false, medal: false,
       home: [2.25, 9.30], seat: SEATS.dir, route: [[5.3, 8], [6.6, 8], [6.6, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.7, 13.7], [30.6, 13.7]],
-      pos: [2.25, 9.30], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 1.77,
+      pos: [2.25, 9.30], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.14,
         desk: { x: 0.70, y: 7.30, w: 3.10, d: 1.30, h: 1.14, color: '#A8895F', accent: GOLD, kind: 'dir' }
     },
     tact: {
       id: 'tact', name: '전술가', short: '전술', role: '전술 분석', accent: VIOLET,
       suit: '#4B3F8C', suit2: '#6A5CC0', skin: '#F2C7A3', hair: '#1b1524', hairStyle: 'short', facial: 'none',
       crown: false, glasses: true, headset: false, spiky: false, coat: false, medal: false,
-      home: [8.15, 1.05], seat: SEATS.tact, route: [[8.15, 0.5], [6.6, 0.5], [6.6, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.6, 13.7]],
-      pos: [8.15, 1.05], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 2.14,
-        desk: { x: 7.20, y: 1.60, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: VIOLET, kind: 'tact', chair: 'top', mon: 'far', dual: true }
+      home: [8.25, 1.05], seat: SEATS.tact, route: [[8.25, 0.5], [6.6, 0.5], [6.6, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.6, 13.7]],
+      pos: [8.25, 1.05], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 2.51,
+        desk: { x: 7.30, y: 1.60, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: VIOLET, kind: 'tact', chair: 'top', mon: 'far', dual: true }
     },
     data: {
       id: 'data', name: '데이터 애널리스트', short: '데이터', role: '데이터 · xG', accent: CYAN,
       suit: '#1B5E6E', suit2: '#28798C', skin: '#F7CFAC', hair: '#1d2026', hairStyle: 'short', facial: 'none',
       crown: false, glasses: true, headset: false, spiky: false, coat: false, medal: false,
-      home: [10.25, 1.05], seat: SEATS.data, route: [[10.25, 0.5], [11.9, 0.5], [11.9, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.6, 13.7]],
-      pos: [10.25, 1.05], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 2.51,
-        desk: { x: 9.30, y: 1.60, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: CYAN, kind: 'data', chair: 'top', mon: 'far', dual: true }
+      home: [10.65, 1.05], seat: SEATS.data, route: [[10.65, 0.5], [12.35, 0.5], [12.35, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.6, 13.7]],
+      pos: [10.65, 1.05], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 2.88,
+        desk: { x: 9.70, y: 1.60, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: CYAN, kind: 'data', chair: 'top', mon: 'far', dual: true }
     },
     press: {
       id: 'press', name: '현지 기자', short: '기자', role: '마드리드 프레스', accent: AMBER,
       suit: '#7A5A2E', suit2: '#A37A3E', skin: '#F7CFAC', hair: '#3a2a1c', hairStyle: 'short', facial: 'none',
       crown: false, glasses: false, headset: false, spiky: false, coat: false, medal: false,
-      home: [13.55, 1.05], seat: SEATS.press, route: [[13.55, 0.5], [11.9, 0.5], [11.9, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.6, 13.7]],
-      pos: [13.55, 1.05], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.88,
-        desk: { x: 12.60, y: 1.60, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: AMBER, kind: 'press', chair: 'top', mon: 'far', dual: true }
+      home: [14.05, 1.05], seat: SEATS.press, route: [[14.05, 0.5], [12.35, 0.5], [12.35, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.6, 13.7]],
+      pos: [14.05, 1.05], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 3.25,
+        desk: { x: 13.10, y: 1.60, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: AMBER, kind: 'press', chair: 'top', mon: 'far', dual: true }
     },
     trans: {
       id: 'trans', name: '이적시장 팀장', short: '이적', role: '이적시장', accent: LIME,
       suit: '#2F6B45', suit2: '#438A5C', skin: '#F2C7A3', hair: '#171a16', hairStyle: 'short', facial: 'none',
       crown: false, glasses: true, headset: false, spiky: false, coat: false, medal: false,
-      home: [15.65, 1.05], seat: SEATS.trans, route: [[15.65, 0.5], [17.3, 0.5], [17.3, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.6, 13.7]],
-      pos: [15.65, 1.05], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 3.25,
-        desk: { x: 14.70, y: 1.60, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: LIME, kind: 'trans', chair: 'top', mon: 'far', dual: true }
+      home: [16.45, 1.05], seat: SEATS.trans, route: [[16.45, 0.5], [20, 0.5], [20, 15.2], [21.35, 15.2], [21.6, 13.7]],
+      pos: [16.45, 1.05], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 3.62,
+        desk: { x: 15.50, y: 1.60, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: LIME, kind: 'trans', chair: 'top', mon: 'far', dual: true }
     },
     ops: {
       id: 'ops', name: '운영 및 행정 팀장', short: '운영', role: '선수 계약 · 원정 운영', accent: '#7FB2FF',
       suit: '#2E5A8C', suit2: '#4577B0', skin: '#E7B48C', hair: '#2a1c14', hairStyle: 'short', facial: 'none',
       crown: false, glasses: false, headset: true, spiky: false, coat: false, medal: false,
-      home: [18.95, 1.05], seat: SEATS.ops, route: [[18.95, 0.5], [20, 0.5], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.6, 13.7]],
-      pos: [18.95, 1.05], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 3.62,
-        desk: { x: 18.00, y: 1.60, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: '#7FB2FF', kind: 'ops', chair: 'top', mon: 'far', dual: true }
+      home: [9.45, 15.25], seat: SEATS.ops, route: [[9.45, 16.6], [20, 16.6], [20, 15.2], [21.35, 15.2], [21.6, 13.7]],
+      pos: [9.45, 15.25], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 1.59,
+        desk: { x: 8.50, y: 13.70, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: '#7FB2FF', kind: 'ops', dual: true }
     },
     scout: {
       id: 'scout', name: '스카우터', short: '스카우터', role: '현장 스카우팅', accent: MINT,
       suit: '#1F6B66', suit2: '#2E9188', skin: '#F7CFAC', hair: '#241611', hairStyle: 'short', facial: 'none',
       crown: false, glasses: false, headset: true, spiky: false, coat: false, medal: false,
-      home: [8.15, 4.70], seat: SEATS.scout, route: [[8.15, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.6, 20.2]],
-      pos: [8.15, 4.70], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 1.59,
-        desk: { x: 7.20, y: 3.15, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: MINT, kind: 'scout', dual: true }
+      home: [8.25, 4.70], seat: SEATS.scout, route: [[8.25, 5.4], [20, 16.6], [20, 15.2], [21.35, 15.2], [21.6, 20.2]],
+      pos: [8.25, 4.70], path: [], walking: false, face: 1, step: 0, speed: 3.3, phase: 1.96,
+        desk: { x: 7.30, y: 3.15, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: MINT, kind: 'scout', dual: true }
     },
     med: {
       id: 'med', name: '의무팀장', short: '의무', role: '메디컬 · 체력 관리', accent: ROSE,
       suit: '#4A5570', suit2: '#66738F', skin: '#F2C7A3', hair: '#2a2018', hairStyle: 'bob', facial: 'none',
       crown: false, glasses: false, headset: false, spiky: false, coat: true, medal: false,
-      home: [10.25, 4.70], seat: SEATS.med, route: [[10.25, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.6, 20.2]],
-      pos: [10.25, 4.70], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 1.96,
-        desk: { x: 9.30, y: 3.15, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: ROSE, kind: 'med', dual: true }
+      home: [10.65, 4.70], seat: SEATS.med, route: [[10.65, 5.4], [20, 16.6], [20, 15.2], [21.35, 15.2], [21.6, 20.2]],
+      pos: [10.65, 4.70], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.33,
+        desk: { x: 9.70, y: 3.15, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: ROSE, kind: 'med', dual: true }
     },
     red: {
       id: 'red', name: '반론가 (레드팀)', short: '레드팀', role: '리스크 검증', accent: CRIMSON,
       suit: '#8A2C33', suit2: '#B44149', skin: '#F5C9A6', hair: '#C0352C', hairStyle: 'spiky', facial: 'none',
       crown: false, glasses: false, headset: false, spiky: true, coat: false, medal: false,
-      home: [13.55, 4.70], seat: SEATS.red, route: [[13.55, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.6, 20.2]],
-      pos: [13.55, 4.70], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.33,
-        desk: { x: 12.60, y: 3.15, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: CRIMSON, kind: 'red', dual: true }
+      home: [14.05, 4.70], seat: SEATS.red, route: [[14.05, 5.4], [20, 16.6], [20, 15.2], [21.35, 15.2], [21.6, 20.2]],
+      pos: [14.05, 4.70], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.70,
+        desk: { x: 13.10, y: 3.15, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: CRIMSON, kind: 'red', dual: true }
     },
     mkt: {
       id: 'mkt', name: '마케팅 및 홍보 팀장', short: '마케팅', role: '스폰서십 · 브랜드 · SNS', accent: '#FF9AC1',
       suit: '#8A3A5E', suit2: '#B2507D', skin: '#F2D7BD', hair: '#6b4a2f', hairStyle: 'wavy', facial: 'none',
       crown: false, glasses: false, headset: false, spiky: false, coat: false, medal: false,
-      home: [15.65, 4.70], seat: SEATS.mkt, route: [[15.65, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.6, 20.2]],
-      pos: [15.65, 4.70], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.70,
-        desk: { x: 14.70, y: 3.15, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: '#FF9AC1', kind: 'mkt', dual: true }
+      home: [16.45, 4.70], seat: SEATS.mkt, route: [[16.45, 5.4], [20, 16.6], [20, 15.2], [21.35, 15.2], [21.6, 20.2]],
+      pos: [16.45, 4.70], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 3.07,
+        desk: { x: 15.50, y: 3.15, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: '#FF9AC1', kind: 'mkt', dual: true }
     },
     biz: {
       id: 'biz', name: '비즈니스 관리 팀장', short: '비즈니스', role: '재정 · 티켓 · 굿즈', accent: '#B7E36B',
       suit: '#4A6B2E', suit2: '#668C42', skin: '#F2C7A3', hair: '#b9bec4', hairStyle: 'short', facial: 'none',
       crown: false, glasses: true, headset: false, spiky: false, coat: false, medal: false,
-      home: [18.95, 4.70], seat: SEATS.biz, route: [[18.95, 5.4], [20, 5.4], [20, 15.2], [21.35, 15.2], [21.6, 20.2]],
-      pos: [18.95, 4.70], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 3.07,
-        desk: { x: 18.00, y: 3.15, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: '#B7E36B', kind: 'biz', dual: true }
+      home: [11.55, 15.25], seat: SEATS.biz, route: [[11.55, 16.6], [20, 16.6], [20, 15.2], [21.35, 15.2], [21.6, 20.2]],
+      pos: [11.55, 15.25], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 3.44,
+        desk: { x: 10.60, y: 13.70, w: 1.90, d: 1.05, h: 1.12, color: '#CBAA80', accent: '#B7E36B', kind: 'biz', dual: true }
     },
   };
 
@@ -2844,7 +2844,7 @@
      8.5 자유 협업 모드 — 파티션 사이를 오가며 팀별 협업
      ========================================================= */
   var COLLAB = [
-    { ids: ['tact', 'data'], spots: [[11.6, 5.2], [12.5, 5.2]], tag: '전술 ↔ 데이터', text: '아스널 압박 탈출 루트', dur: 10,
+    { ids: ['tact', 'data'], spots: [[12.0, 7.3], [13.0, 7.4]], tag: '전술 ↔ 데이터', text: '아스널 압박 탈출 루트', dur: 10,
       lines: [['tact', '아스널이 첫 패스에 바로 붙으면요?'], ['data', '옵션 3개 중에 2번이 제일 안전해요.'], ['tact', '그럼 2번 고정. 예쁜 빌드업은 다음 시즌에 ㅋㅋ']] },
     { ids: ['med', 'scout'], cafe: true, spots: [[22.5, 3.9], [23.5, 3.85]], tag: '☕ 카페 · 의무 ↔ 스카우팅', text: '하위선 커피 내기', dur: 15,
       lines: [['med', '야, 하위선 오늘 커피 쏜다는데?'], ['scout', '당연하지. 백패스 하나로 10연승 날렸는데 ㅋㅋ'], ['med', '조용히 해, 저기 감독님 온다.'], ['scout', '커피 세 잔이요, 감독님 거까지 ㅋㅋ']] },
@@ -3253,6 +3253,7 @@
     ctx.clearRect(0, 0, W, H);
     drawBackdrop();
     drawBoardWall();
+    drawSite();
     drawFloor();
     drawWalls();
     drawZoneFloors();
@@ -3294,9 +3295,9 @@
     items.push({ z: 0.15, f: drawPressWall });
     items.push({ z: 40.4, f: drawMedProps });
     items.push({ z: 24.0, f: drawLounge });
-    items.push({ z: 24.2, f: drawFoosball });
-    items.push({ z: 14.2, f: function(){ drawBoardStand(11.9, 2.25); } });
-    items.push({ z: 19.6, f: function(){ drawBoardStand(17.3, 2.25); } });
+    items.push({ z: 31.4, f: drawFoosball });
+    items.push({ z: 14.6, f: function(){ drawBoardStand(12.35, 2.25); } });
+    items.push({ z: 20.4, f: function(){ drawBoardStand(18.55, 2.25); } });
     for (i = 0; i < PLANTS.length; i++) {
       (function(pl){
         items.push({ z: pl[0] + pl[1] + 0.06, f: function(){ drawPlant(pl[0], pl[1], pl[2], pl[3]); } });
@@ -3548,12 +3549,61 @@
     poly([a, b, c, d], null, 'rgba(203,192,173,.55)', 1);
   }
 
+
+  function drawSite(){
+    var o = 2.35;
+    var la = P(-o, -o, -0.06), lb = P(ROOM.w + o, -o, -0.06),
+        lc = P(ROOM.w + o, ROOM.d + o, -0.06), ld = P(-o, ROOM.d + o, -0.06);
+    var lg = ctx.createLinearGradient(la.x, la.y, lc.x, lc.y);
+    lg.addColorStop(0, '#D9E8C3');
+    lg.addColorStop(0.5, '#CFE0B6');
+    lg.addColorStop(1, '#BFD5A4');
+    poly([la, lb, lc, ld], lg);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(la.x, la.y); ctx.lineTo(lb.x, lb.y); ctx.lineTo(lc.x, lc.y); ctx.lineTo(ld.x, ld.y);
+    ctx.closePath(); ctx.clip();
+    withTop(-0.05, function(){
+      ctx.strokeStyle = 'rgba(255,255,255,.16)';
+      ctx.lineWidth = 1 / cam.S;
+      for (var yy = -o; yy < ROOM.d + o; yy += 1.5) {
+        ctx.beginPath(); ctx.moveTo(-o, yy); ctx.lineTo(ROOM.w + o, yy); ctx.stroke();
+      }
+    });
+    ctx.restore();
+
+    /* 스톤 테라스 */
+    var t = 1.15;
+    var ta = P(-t, -t, -0.02), tb = P(ROOM.w + t, -t, -0.02),
+        tc = P(ROOM.w + t, ROOM.d + t, -0.02), td = P(-t, ROOM.d + t, -0.02);
+    poly([ta, tb, tc, td], '#F0EDE4');
+    poly([ta, tb, tc, td], null, 'rgba(198,190,170,.65)', 1);
+
+    /* 관목 */
+    var shrubs = [[-1.7, -1.7, 0.9], [ROOM.w + 1.6, -1.6, 0.85], [-1.6, ROOM.d + 1.5, 0.8],
+                  [ROOM.w + 1.4, ROOM.d + 1.4, 0.9], [ROOM.w * 0.5, ROOM.d + 1.9, 0.75]];
+    for (var i = 0; i < shrubs.length; i++) {
+      var s = shrubs[i], p = P(s[0], s[1], 0.1);
+      ctx.fillStyle = i % 2 ? 'rgba(112,172,100,.9)' : 'rgba(96,158,88,.9)';
+      ell(ctx, p.x, p.y, cam.S * 0.42 * s[2], cam.S * 0.22 * s[2]); ctx.fill();
+      ctx.fillStyle = 'rgba(126,186,110,.9)';
+      ell(ctx, p.x - cam.S * 0.1 * s[2], p.y - cam.S * 0.1 * s[2], cam.S * 0.26 * s[2], cam.S * 0.14 * s[2]); ctx.fill();
+    }
+  }
+
   function drawFloor(){
     var a = P(0, 0, 0), b = P(ROOM.w, 0, 0), c = P(ROOM.w, ROOM.d, 0), d = P(0, ROOM.d, 0);
+
+    /* 슬래브 (건물 두께) */
+    var pa = P(0, ROOM.d, 0), pb = P(ROOM.w, ROOM.d, 0), pc = P(ROOM.w, ROOM.d, -0.34), pd = P(0, ROOM.d, -0.34);
+    poly([pa, pb, pc, pd], '#E3D6BE');
+    var qa = P(ROOM.w, 0, 0), qb = P(ROOM.w, ROOM.d, 0), qc = P(ROOM.w, ROOM.d, -0.34), qd = P(ROOM.w, 0, -0.34);
+    poly([qa, qb, qc, qd], '#D8C9AE');
+
     var g = ctx.createLinearGradient(0, a.y, 0, c.y);
-    g.addColorStop(0, '#F8ECD8');
-    g.addColorStop(0.45, '#F0DEBF');
-    g.addColorStop(1, '#E2CBA6');
+    g.addColorStop(0, '#F6E4C4');
+    g.addColorStop(0.45, '#EDD7B2');
+    g.addColorStop(1, '#DCC196');
     poly([a, b, c, d], g);
 
     ctx.save();
@@ -3561,7 +3611,6 @@
     ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y);
     ctx.closePath(); ctx.clip();
     withTop(0, function(){
-      /* 라이트 오크 플랭크 */
       for (var yy = 0; yy < ROOM.d; yy += 0.64){
         var k = Math.round(yy / 0.64);
         ctx.fillStyle = (k % 2) ? 'rgba(255,250,240,.30)' : 'rgba(196,164,124,.12)';
@@ -3574,7 +3623,6 @@
           ctx.beginPath(); ctx.moveTo(xx, yy + 0.02); ctx.lineTo(xx, yy + 0.60); ctx.stroke();
         }
       }
-      /* 우드 결 */
       ctx.strokeStyle = 'rgba(190,155,112,.10)';
       ctx.lineWidth = 2 / cam.S;
       for (var s = 0; s < 26; s++){
@@ -3594,7 +3642,7 @@
     lg.addColorStop(1, 'rgba(255,250,238,.10)');
     poly([la, lb, lc, ld], lg);
 
-    /* 테라조 동선 링 — 스튜디오 복도 / 워크존 앞 / 아트리움 사우스 */
+    /* 테라조 동선 링 */
     drawTerrazzo(6.12, 0.0, 7.12, 22.0, 1.3);
     drawTerrazzo(19.62, 0.0, 20.62, 22.0, 2.7);
     drawTerrazzo(6.12, 5.30, 20.62, 6.22, 3.9);
@@ -3605,22 +3653,15 @@
     vg.addColorStop(0, 'rgba(120,96,64,0)');
     vg.addColorStop(1, 'rgba(120,96,64,.10)');
     poly([a, b, c, d], vg);
-    poly([a, b, c, d], null, 'rgba(196,164,116,.65)', 1.6);
-    var g1 = P(0, 0, 0.02), g2 = P(ROOM.w, 0, 0.02), g3 = P(0, ROOM.d, 0.02);
-    ctx.strokeStyle = 'rgba(254,190,16,.32)';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(g1.x, g1.y); ctx.lineTo(g2.x, g2.y);
-    ctx.moveTo(g1.x, g1.y); ctx.lineTo(g3.x, g3.y);
-    ctx.stroke();
+    poly([a, b, c, d], null, 'rgba(196,164,116,.7)', 1.6);
   }
 
   /* ---------- 바닥 문장(문양) · 화분 ---------- */
 
   function drawFloorArt(){
     /* 아트리움 라운드 러그 */
-    var c = P(13.35, 10.55, 0.012);
-    var R = 3.15 * 1.2247 * cam.S;
+    var c = P(13.35, 10.4, 0.012);
+    var R = 3.5 * 1.2247 * cam.S;
     ctx.save();
     ctx.translate(c.x, c.y);
     ctx.scale(1, 0.5773);
@@ -3752,68 +3793,70 @@
   var WINDOWS_N = [[7.0, 12.8, 0.75, 4.55], [13.7, 19.4, 0.75, 4.55], [21.3, 31.1, 0.85, 4.4]];
   var WINDOWS_W = [[0.55, 5.0, 3.05, 4.7], [6.9, 10.7, 3.05, 4.7], [12.4, 16.5, 3.05, 4.7], [17.4, 21.2, 3.05, 4.7]];
 
+
   function outdoorFill(p1, p2, p3, p4, seed){
     var sky = ctx.createLinearGradient(0, p4.y, 0, p1.y);
-    sky.addColorStop(0, '#cfe9ff');
-    sky.addColorStop(0.45, '#e8f6ff');
-    sky.addColorStop(0.58, '#f2fbe9');
-    sky.addColorStop(0.62, '#8fcb74');
-    sky.addColorStop(1, '#4b9550');
+    sky.addColorStop(0, '#D6EAFB');
+    sky.addColorStop(0.34, '#EAF5FE');
+    sky.addColorStop(0.56, '#F6FBEF');
+    sky.addColorStop(0.70, '#BEDCA0');
+    sky.addColorStop(0.86, '#8FC470');
+    sky.addColorStop(1, '#6FAF5C');
     poly([p1, p2, p3, p4], sky);
 
-    /* 태양광 */
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y);
     ctx.closePath(); ctx.clip();
-    var sx = lerp(p4.x, p3.x, 0.78), sy = lerp(p4.y, p1.y, 0.16);
-    var sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, Math.max(30, cam.S * 1.1));
-    sg.addColorStop(0, 'rgba(255,250,220,.9)');
-    sg.addColorStop(1, 'rgba(255,250,220,0)');
+    var hz = lerp(p1.y, p4.y, 0.34);
+
+    /* 태양광 */
+    var sx = lerp(p4.x, p3.x, 0.76), sy = lerp(p4.y, p1.y, 0.12);
+    var sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, Math.max(30, cam.S * 1.3));
+    sg.addColorStop(0, 'rgba(255,252,232,.95)');
+    sg.addColorStop(1, 'rgba(255,252,232,0)');
     ctx.fillStyle = sg;
-    ctx.beginPath(); ctx.arc(sx, sy, Math.max(30, cam.S * 1.1), 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(sx, sy, Math.max(30, cam.S * 1.3), 0, TAU); ctx.fill();
+
+    /* 구름 */
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    var cx0 = lerp(p1.x, p2.x, 0.3), cy0 = lerp(p4.y, p1.y, 0.16);
+    ell(ctx, cx0, cy0, cam.S * 0.5, cam.S * 0.16); ctx.fill();
+    ell(ctx, cx0 + cam.S * 0.38, cy0 - cam.S * 0.07, cam.S * 0.34, cam.S * 0.14); ctx.fill();
 
     /* 잔디 스트라이프 */
-    var hz = lerp(p1.y, p4.y, 0.42);
-    ctx.strokeStyle = 'rgba(255,255,255,.16)';
+    ctx.strokeStyle = 'rgba(255,255,255,.22)';
     ctx.lineWidth = Math.max(1, cam.S * 0.03);
     for (var i = 1; i <= 4; i++) {
       var yy = lerp(hz, p1.y, i / 5);
       ctx.beginPath(); ctx.moveTo(p1.x, yy); ctx.lineTo(p2.x, yy); ctx.stroke();
     }
-    /* 훈련장 골대 */
-    var gx = lerp(p1.x, p2.x, 0.62), gy = lerp(hz, p1.y, 0.3);
-    ctx.strokeStyle = 'rgba(255,255,255,.7)';
-    ctx.lineWidth = Math.max(1, cam.S * 0.035);
-    ctx.strokeRect(gx, gy, cam.S * 0.5, cam.S * 0.22);
-
-    /* 나무 숲 */
-    var tn = 5, s2 = Math.abs(seed);
+    /* 정원 수목 */
+    var tn = 4, s2 = Math.abs(seed);
     for (var t = 0; t < tn; t++) {
       var u = (t + 0.5) / tn + ((s2 * 0.017 + t * 0.11) % 0.08) - 0.04;
       var tx = lerp(p1.x, p2.x, u);
-      var ty = lerp(hz, p1.y, 0.06 + (t % 3) * 0.05);
-      var r = cam.S * (0.22 + (t % 3) * 0.05);
-      ctx.fillStyle = t % 2 ? 'rgba(49,110,58,.95)' : 'rgba(63,133,66,.95)';
+      var ty = lerp(hz, p1.y, 0.16 + (t % 3) * 0.06);
+      var r = cam.S * (0.2 + (t % 3) * 0.045);
+      ctx.fillStyle = t % 2 ? 'rgba(96,158,88,.95)' : 'rgba(120,180,104,.95)';
       ctx.beginPath(); ctx.arc(tx - r * 0.4, ty - r * 0.2, r * 0.8, 0, TAU); ctx.fill();
       ctx.beginPath(); ctx.arc(tx + r * 0.45, ty - r * 0.1, r * 0.65, 0, TAU); ctx.fill();
       ctx.beginPath(); ctx.arc(tx, ty - r * 0.75, r * 0.7, 0, TAU); ctx.fill();
-      ctx.fillStyle = 'rgba(38,82,46,.9)';
-      ctx.fillRect(tx - r * 0.07, ty, r * 0.14, cam.S * 0.3);
+      ctx.fillStyle = 'rgba(120,92,56,.85)';
+      ctx.fillRect(tx - r * 0.06, ty, r * 0.12, cam.S * 0.26);
     }
 
     /* 유리 반사 */
     var gh = ctx.createLinearGradient(p1.x, p1.y, p4.x, p4.y);
     gh.addColorStop(0, 'rgba(255,255,255,0)');
-    gh.addColorStop(0.45, 'rgba(255,255,255,.24)');
-    gh.addColorStop(0.55, 'rgba(255,255,255,.05)');
-    gh.addColorStop(1, 'rgba(255,255,255,.14)');
-    ctx.fillStyle = gh;
+    gh.addColorStop(0.42, 'rgba(255,255,255,.30)');
+    gh.addColorStop(0.56, 'rgba(255,255,255,.06)');
+    gh.addColorStop(1, 'rgba(255,255,255,.16)');
     poly([p1, p2, p3, p4], gh);
     ctx.restore();
 
     /* 창틀 */
-    poly([p1, p2, p3, p4], null, 'rgba(235,248,255,.55)', 1.2);
+    poly([p1, p2, p3, p4], null, 'rgba(255,255,255,.75)', 1.2);
   }
 
   function drawWindowNorth(x0, x1, z0, z1){
@@ -4258,11 +4301,11 @@
 
   function drawLounge(){
     /* 소파 두 개가 마주 보는 협업 라운지 */
-    drawSofa(10.75, 8.75, 2.7, 1.0, '#E4ECF6', 'n');
-    drawSofa(12.35, 11.55, 2.7, 1.0, '#EAF2E4', 's');
+    drawSofa(10.45, 8.55, 3.1, 1.05, '#E4ECF6', 'n');
+    drawSofa(12.15, 11.75, 3.1, 1.05, '#EAF2E4', 's');
 
     /* 라운드 커피 테이블 */
-    var t = { x: 13.35, y: 10.45, r: 0.85 };
+    var t = { x: 13.35, y: 10.35, r: 0.98 };
     var tp = P(t.x, t.y, 0.44);
     isoBox(t.x - 0.08, t.y - 0.08, 0.16, 0.16, 0.4, 0, '#D8BE95', '#C4A87D', '#AE9167');
     var R = t.r * 1.2247 * cam.S;
@@ -4294,7 +4337,7 @@
     ctx.beginPath(); ctx.moveTo(mg1.x, mg1.y); ctx.lineTo(mg2.x, mg2.y); ctx.stroke();
 
     /* 푸프 */
-    var poufs = [[11.7, 11.9, '#F3D08A'], [15.15, 9.15, '#A9D8C6']];
+    var poufs = [[11.35, 12.15, '#F3D08A'], [15.55, 8.95, '#A9D8C6']];
     for (var k = 0; k < poufs.length; k++){
       var q = poufs[k], pp = P(q[0], q[1], 0.3);
       ctx.fillStyle = q[2];
