@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#060c17">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>⚽ 레알 마드리드 · 구단 프런트 전략회의</title>
+<title>⚽ 레알 마드리드 · 구단 프런트 긴급 전략회의</title>
 <style>
   :root{
     --gold:#FEBE10; --gold2:#FFE08A; --gold3:#FFF6D6;
@@ -403,7 +403,7 @@
       <div class="crest">RM</div>
       <div class="btxt">
         <div class="t1">레알 마드리드 · 구단 프런트</div>
-        <div class="t2">제1차 전략회의 · 2026.11.28 토</div>
+        <div class="t2">제2차 긴급 전략회의 · 2026.11.29 일</div>
       </div>
     </div>
     <div class="badge" id="badge"><span class="dot"></span><span id="badgeText">1단계 · 소집 &amp; 현황</span></div>
@@ -415,7 +415,7 @@
     <div id="labels"></div>
     <div id="bubbleLayer">
       <div id="bubble">
-        <div class="who" id="bubbleWho">총괄 디렉터</div>
+        <div class="who" id="bubbleWho">무리뉴 감독</div>
         <div id="bubbleText"></div>
         <i class="tail" id="bubbleTail"></i>
       </div>
@@ -432,7 +432,7 @@
           <div class="nm" id="phaseName">소집 &amp; 현황</div>
           <div class="sub" id="phaseSub">회의 소집</div>
         </div>
-        <div class="chip" id="speakerChip">총괄 디렉터</div>
+        <div class="chip" id="speakerChip">무리뉴 감독</div>
       </div>
       <div id="subtitle">제1차 프런트 전략회의를 시작합니다.</div>
       <div id="bar"><div id="barFill"></div></div>
@@ -490,11 +490,11 @@
     <div class="tt">📋 제1차 전략회의 회의록</div>
     <button class="cl" id="notesClose" aria-label="닫기">✕</button>
   </div>
-  <div class="nmeta">2026.11.28 토 · 레알 마드리드 구단 프런트</div>
+  <div class="nmeta">2026.11.29 일 · 레알 마드리드 구단 프런트</div>
   <div class="nsum">
-    UCL 리그 페이즈 <b>5전 전승 · 승점 15점 단독 1위</b><br>
-    다음 경기 <b>12/10(목) 새벽 5시 아스널 원정</b><br>
-    오늘 밤 <b>11/29(토) 새벽 5시 라리가 알라베스전</b>
+    라리가 <b>알라베스 1-2 충격패</b> · 승점 33 · 3위 (바르사 36 · 아틀레티코 34)<br>
+    공식전 <b>10연승 마감</b> · UCL 리그 페이즈 <b>5전 전승 15점 1위</b><br>
+    다음 경기 <b>12/10(목) 새벽 5시 아스널 원정</b>
   </div>
   <div id="notesList"></div>
 </aside>
@@ -590,33 +590,30 @@
   var TABLE = { x: 9.3, y: 7.9, w: 8.6, d: 5.4, h: 1.42 };
   var FOCUS_W = { x: 13.5, y: 9.75, z: 1.1 };
 
-  /* 유리벽 개인실 3개 — 구단주실 · 총괄 디렉터실 · 인사팀실 (나머지는 전부 오픈 큐비클) */
+  /* 유리벽 개인실 3개 — 구단주실 · 무리뉴 감독실 · 인사팀실 + 오픈 카페테리아 · 터치라인 */
   var ZONES = [
     { id: 'owner', name: '👑 구단주실', dot: GOLD, big: true,
       x: 0, y: 0, w: 6.4, d: 6.4, accent: GOLD, floor: 'rgba(254,190,16,.11)', rail: GOLD,
       doors: [ { axis: 'v', at: 6.4, a: 4.55, b: 6.15 } ] },
-    { id: 'dir', name: '💼 총괄 디렉터실', dot: SKY,
-      x: 0, y: 7.2, w: 6.4, d: 4.6, accent: SKY, floor: 'rgba(90,167,255,.10)', rail: '#9FCBFF',
+    { id: 'dir', name: '⚽ 무리뉴 감독실', dot: GOLD, big: true,
+      x: 0, y: 7.2, w: 6.4, d: 4.6, accent: GOLD, floor: 'rgba(254,190,16,.10)', rail: '#FFD76A',
       doors: [ { axis: 'v', at: 6.4, a: 8.85, b: 10.45 } ] },
     { id: 'hr', name: '👔 인사팀실', dot: MINT,
       x: 0, y: 12.8, w: 6.4, d: 5.4, accent: MINT, floor: 'rgba(37,208,165,.10)', rail: '#8CF4D6',
-      doors: [ { axis: 'v', at: 6.4, a: 13.55, b: 15.15 } ] }
+      doors: [ { axis: 'v', at: 6.4, a: 13.55, b: 15.15 } ] },
+    { id: 'cafe', name: '☕ 카페테리아', dot: AMBER, open: true,
+      x: 18.6, y: 13.6, w: 8.2, d: 5.6, accent: AMBER, floor: 'rgba(255,176,58,.10)', rail: '#FFC97A' },
+    { id: 'pitch', name: '⚽ 터치라인 · 지휘 구역', dot: MINT, open: true,
+      x: 7.2, y: 15.6, w: 10.6, d: 3.6, accent: MINT, floor: 'rgba(0,0,0,0)', rail: 'rgba(255,255,255,0)' }
   ];
 
-  /* 오픈 플랜 큐비클 파티션 (낮은 파티션으로 나눈 자유석) */
+  /* 오픈 플랜 — 마주 보는 데스크 클러스터의 낮은 파티션 (가운데 스파인 + 양쪽 윙) */
   var CUBICLES = [
-    { x1: 7.0,  y1: 0.95, x2: 7.0,  y2: 2.6 },
-    { x1: 9.95, y1: 0.95, x2: 9.95, y2: 2.6 },
-    { x1: 13.15, y1: 0.95, x2: 13.15, y2: 2.6 },
-    { x1: 16.35, y1: 0.95, x2: 16.35, y2: 2.6 },
-    { x1: 23.15, y1: 3.4,  x2: 26.2, y2: 3.4 },
-    { x1: 23.15, y1: 6.7,  x2: 26.2, y2: 6.7 },
-    { x1: 23.15, y1: 11.3, x2: 26.2, y2: 11.3 },
-    { x1: 23.15, y1: 14.6, x2: 26.2, y2: 14.6 },
-    { x1: 19.6, y1: 16.5, x2: 22.8, y2: 16.5 },
-    { x1: 7.4,  y1: 17.7, x2: 13.6, y2: 17.7 },
-    { x1: 14.2, y1: 17.7, x2: 18.4, y2: 17.7 },
-    { x1: 19.9, y1: 0.7,  x2: 19.9, y2: 2.5 }
+    { x1: 7.7,  y1: 3.55, x2: 17.6, y2: 3.55 },
+    { x1: 7.7,  y1: 1.95, x2: 7.7,  y2: 3.55 },
+    { x1: 7.7,  y1: 3.55, x2: 7.7,  y2: 5.15 },
+    { x1: 17.6, y1: 1.95, x2: 17.6, y2: 3.55 },
+    { x1: 17.6, y1: 3.55, x2: 17.6, y2: 5.15 }
   ];
 
   var SEATS = {
@@ -638,68 +635,68 @@
       desk: { x: 0.9, y: 1.1, w: 3.4, d: 1.35, h: 1.22, color: '#2a1a12', accent: GOLD, kind: 'owner' }
     },
     dir: {
-      id: 'dir', name: '총괄 디렉터', short: '디렉터', role: '단장 · 회의 진행', accent: SKY,
-      suit: '#152a4a', suit2: '#20406e', skin: '#F2C7A3', hair: '#20242c',
-      crown: false, glasses: false, headset: true, spiky: false, coat: false, medal: false,
+      id: 'dir', name: '조제 무리뉴', short: '무리뉴', role: '감독 · 프런트 총괄 헤드', accent: GOLD,
+      suit: '#141b2b', suit2: '#202b42', skin: '#E7B48C', hair: '#9aa3ac', hairStyle: 'short', facial: 'stubble',
+      crown: false, glasses: false, headset: false, spiky: false, coat: false, medal: false,
       home: [2.5, 9.7], seat: SEATS.dir, route: [[5.4, 9.7], [6.95, 10.25], [8.2, 13.85]],
       pos: [2.5, 9.7], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 1.1,
-      desk: { x: 0.8, y: 8.15, w: 3.1, d: 1.3, h: 1.14, color: '#16304a', accent: SKY, kind: 'dir' }
+      desk: { x: 0.8, y: 8.15, w: 3.1, d: 1.3, h: 1.14, color: '#1a2233', accent: GOLD, kind: 'dir' }
     },
     tact: {
       id: 'tact', name: '전술가', short: '전술', role: '전술 분석', accent: VIOLET,
       suit: '#241b52', suit2: '#3a2a7a', skin: '#F2C7A3', hair: '#1b1524',
       crown: false, glasses: true, headset: false, spiky: false, coat: false, medal: false,
-      home: [8.45, 3.05], seat: SEATS.tact, route: [[9.2, 6.25]],
-      pos: [8.45, 3.05], path: [], walking: false, face: -1, step: 0, speed: 3.2, phase: 2.1,
-      desk: { x: 7.2, y: 1.05, w: 2.5, d: 1.35, h: 1.12, color: '#1b2450', accent: VIOLET, kind: 'tact' }
+      home: [9.05, 1.34], seat: SEATS.tact, route: [[7.5, 1.35], [7.5, 6.55]],
+      pos: [9.05, 1.34], path: [], walking: false, face: -1, step: 0, speed: 3.2, phase: 2.1,
+      desk: { x: 8.0, y: 1.9, w: 2.1, d: 1.25, h: 1.12, color: '#1b2450', accent: VIOLET, kind: 'tact', chair: 'top', mon: 'far' }
     },
     data: {
       id: 'data', name: '데이터 애널리스트', short: '데이터', role: '데이터 · xG', accent: CYAN,
       suit: '#12303f', suit2: '#1b4a5e', skin: '#F7CFAC', hair: '#1d2026',
       crown: false, glasses: true, headset: false, spiky: false, coat: false, medal: false,
-      home: [11.65, 3.05], seat: SEATS.data, route: [[12.9, 6.35]],
-      pos: [11.65, 3.05], path: [], walking: false, face: 1, step: 0, speed: 3.25, phase: 3.4,
-      desk: { x: 10.4, y: 1.05, w: 2.5, d: 1.35, h: 1.12, color: '#14323f', accent: CYAN, kind: 'data' }
+      home: [11.45, 1.34], seat: SEATS.data, route: [[11.45, 1.02], [7.45, 1.02], [7.45, 6.55]],
+      pos: [11.45, 1.34], path: [], walking: false, face: 1, step: 0, speed: 3.25, phase: 3.4,
+      desk: { x: 10.4, y: 1.9, w: 2.1, d: 1.25, h: 1.12, color: '#14323f', accent: CYAN, kind: 'data', chair: 'top', mon: 'far' }
     },
     scout: {
       id: 'scout', name: '스카우터', short: '스카우터', role: '현장 스카우팅', accent: MINT,
       suit: '#0d3a44', suit2: '#125b5c', skin: '#F7CFAC', hair: '#241611',
       crown: false, glasses: false, headset: true, spiky: false, coat: false, medal: false,
-      home: [22.35, 10.45], seat: SEATS.scout, route: [[19.9, 12.2], [19.4, 15.2], [9.4, 15.6]],
-      pos: [22.35, 10.45], path: [], walking: false, face: 1, step: 0, speed: 3.35, phase: 0.4,
-      desk: { x: 23.6, y: 9.6, w: 2.4, d: 1.4, h: 1.12, color: '#0f3a42', accent: MINT, kind: 'scout', side: 'left' }
+      home: [9.05, 5.68], seat: SEATS.scout, route: [[8.55, 6.45]],
+      pos: [9.05, 5.68], path: [], walking: false, face: 1, step: 0, speed: 3.35, phase: 0.4,
+      desk: { x: 8.0, y: 3.95, w: 2.1, d: 1.25, h: 1.12, color: '#0f3a42', accent: MINT, kind: 'scout' }
     },
     med: {
       id: 'med', name: '의무팀장', short: '의무', role: '메디컬 · 체력 관리', accent: ROSE,
       suit: '#2b3348', suit2: '#3c4763', skin: '#F2C7A3', hair: '#2a2018',
       crown: false, glasses: false, headset: false, spiky: false, coat: true, medal: false,
-      home: [22.35, 13.75], seat: SEATS.med, route: [[19.9, 15.1], [9.7, 16.2], [7.4, 12.9]],
-      pos: [22.35, 13.75], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 4.4,
-      desk: { x: 23.6, y: 12.9, w: 2.4, d: 1.4, h: 1.12, color: '#2a3446', accent: ROSE, kind: 'med', side: 'left' }
+      home: [11.45, 5.68], seat: SEATS.med, route: [[7.5, 6.3], [7.5, 11.9]],
+      pos: [11.45, 5.68], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 4.4,
+      desk: { x: 10.4, y: 3.95, w: 2.1, d: 1.25, h: 1.12, color: '#2a3446', accent: ROSE, kind: 'med' }
     },
     press: {
       id: 'press', name: '현지 기자', short: '기자', role: '마드리드 프레스', accent: AMBER,
       suit: '#3a2a14', suit2: '#55401f', skin: '#F7CFAC', hair: '#3a2a1c',
       crown: false, glasses: false, headset: false, spiky: false, coat: false, medal: false,
-      home: [14.85, 3.05], seat: SEATS.press, route: [[12.9, 6.2], [8.6, 7.2], [8.4, 13.95]],
-      pos: [14.85, 3.05], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.7,
-      desk: { x: 13.6, y: 1.05, w: 2.5, d: 1.35, h: 1.12, color: '#3a2c17', accent: AMBER, kind: 'press' }
+      home: [13.85, 1.34], seat: SEATS.press, route: [[17.9, 1.02], [18.25, 2.0], [18.25, 13.7]],
+      pos: [13.85, 1.34], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.7,
+      desk: { x: 12.8, y: 1.9, w: 2.1, d: 1.25, h: 1.12, color: '#3a2c17', accent: AMBER, kind: 'press', chair: 'top', mon: 'far' }
     },
     trans: {
       id: 'trans', name: '이적시장 팀장', short: '이적', role: '이적시장', accent: LIME,
       suit: '#1d3226', suit2: '#2b4c38', skin: '#F2C7A3', hair: '#171a16',
       crown: false, glasses: true, headset: false, spiky: false, coat: false, medal: false,
-      home: [22.35, 2.55], seat: SEATS.trans, route: [[19.6, 7.6], [19.4, 12.8]],
-      pos: [22.35, 2.55], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 1.9,
-      desk: { x: 23.6, y: 1.7, w: 2.4, d: 1.4, h: 1.12, color: '#1e3a29', accent: LIME, kind: 'trans', side: 'left' }
+      home: [16.25, 1.34], seat: SEATS.trans, route: [[17.9, 1.02], [18.25, 2.0], [18.25, 13.8]],
+      pos: [16.25, 1.34], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 1.9,
+      desk: { x: 15.2, y: 1.9, w: 2.1, d: 1.25, h: 1.12, color: '#1e3a29', accent: LIME, kind: 'trans', chair: 'top', mon: 'far' }
     },
     red: {
       id: 'red', name: '반론가 (레드팀)', short: '레드팀', role: '리스크 검증', accent: CRIMSON,
       suit: '#4a1520', suit2: '#6d1f2a', skin: '#F5C9A6', hair: '#C0352C',
       crown: false, glasses: false, headset: false, spiky: true, coat: false, medal: false,
-      home: [22.35, 5.85], seat: SEATS.red, route: [[19.9, 8.8]],
-      pos: [22.35, 5.85], path: [], walking: false, face: -1, step: 0, speed: 3.35, phase: 3.7,
-      desk: { x: 23.6, y: 5.0, w: 2.4, d: 1.4, h: 1.12, color: '#3a1a22', accent: CRIMSON, kind: 'red', side: 'left' }
+      home: [13.85, 5.68], seat: SEATS.red, route: [[17.9, 6.2], [18.25, 7.4], [18.25, 10.4]],
+      pos: [13.85, 5.68], path: [], walking: false, face: -1, step: 0, speed: 3.35, phase: 3.7,
+      desk: { x: 12.8, y: 3.95, w: 2.1, d: 1.25, h: 1.12, color: '#3a1a22', accent: CRIMSON, kind: 'red' }
     }
   };
   var ORDER = ['owner', 'dir', 'tact', 'data', 'scout', 'med', 'press', 'trans', 'red'];
@@ -718,75 +715,67 @@
      3. 회의 단계 / 발언
      ========================================================= */
   var PHASES = [
-    { n: 1, short: '소집 & 현황', sub: '회의 소집 · 부서 현황', badge: '1단계 · 소집 & 현황',
-      board: ['제1차 프런트 전략회의', 'UCL 5전 전승 · 승점 15점 단독 1위', '12/10 아스널 원정 · 오늘 밤 알라베스전'] },
-    { n: 2, short: '데이터 & 전술', sub: 'xG · 선수 경기력 · 전술 카드', badge: '2단계 · 데이터 & 전술',
-      board: ['PSV전 5-1 · 후반 4골 폭발', '음바페 챔스 5경기 연속골 · 벨링엄 2경기 연속골', '무리뉴: 16강 직행까지 승점 3~4점'] },
-    { n: 3, short: '현지 여론 & 이적', sub: '마르카 · 아스 · 보강 우선순위', badge: '3단계 · 현지 여론 & 이적',
-      board: ['마르카: 완벽한 5연승, 그러나 수비는 경고음', '겨울 보강 1순위 — 수비형 미드필더', '루머 3건 검증 결과 모두 무근거'] },
+    { n: 1, short: '소집 & 현황', sub: '긴급 소집 · 알라베스전 리뷰', badge: '1단계 · 소집 & 현황',
+      board: ['제2차 긴급 전략회의', '알라베스 1-2 충격패 · 승점 33 3위', '바르사 36 · 아틀레티코 34 — 선두와 3점 차'] },
+    { n: 2, short: '데이터 & 전술', sub: '실점 장면 · 아스널 대응', badge: '2단계 · 데이터 & 전술',
+      board: ['22분 하위선 백패스 실책 → 선제 실점', '후반 24분 음바페 추격골(벨링엄 도움)', '벨링엄 경고 누적 퇴장 → 리그 징계'] },
+    { n: 3, short: '현지 여론 & 이적', sub: '마르카 · 아스 · 겨울 보강', badge: '3단계 · 현지 여론 & 이적',
+      board: ['마르카: 베르나베우 참사, 수비 경고음', '무리뉴: “책임은 내게 있다” + 심판 유머', '겨울 1순위 수비형 미드필더 · 루머 무근거'] },
     { n: 4, short: '레드팀 반론 & 토론', sub: '리스크 검증 · 티키타카', badge: '4단계 · 레드팀 반론 & 토론',
-      board: ['레드팀: 아스널 원정 초반 실점 위험', '대응 — 초반 15분 안전 운영', '교체 3장은 60~70분 투입'] },
-    { n: 5, short: '총괄 보고 & 결재', sub: '두 가지 안 · 구단주 최종 결정', badge: '5단계 · 총괄 보고 & 결재',
-      board: ['A안 전반 총력 압박 vs B안 후반 실리 역습', '구단주 최종 결정 대기', '결정 시 전 부서 즉시 가동'] }
+      board: ['레드팀: 빌드업 실책이 습관이 됐다', '대응 — 빌드업 옵션 3개 고정', '교체 3장은 60~70분 · 벨링엄 리그 징계'] },
+    { n: 5, short: '감독 보고 & 결재', sub: 'A/B안 · 구단주 최종 결정', badge: '5단계 · 감독 보고 & 결재',
+      board: ['A안 전반 총력 압박 vs B안 후반 실리 역습', '구단주 최종 결정 대기', '결정 즉시 무리뉴 터치라인 지휘'] }
   ];
 
   var BEATS = [
     /* ── 1단계 · 소집 & 현황 ── */
-    { p: 1, who: 'dir', text: '제1차 프런트 전략회의를 시작합니다. 아홉 명 전원 소집 확인했습니다, 구단주님.' },
-    { p: 1, who: 'dir', text: '오늘 안건은 하나입니다. 오늘 밤 알라베스를 넘기고, 12월 10일 아스널 원정에서 16강 직행을 확정하는 것.' },
-    { p: 1, who: 'owner', text: '좋습니다. 각 부서 현황부터 순서대로 듣죠.' },
-    { p: 1, who: 'scout', text: '스카우팅입니다. 챔피언스리그 리그 페이즈 5전 전승, 승점 15점 단독 1위입니다.' },
-    { p: 1, who: 'scout', text: '인테르 2-1, 로마 4-3, 라이프치히 4-1, AEK 3-2, PSV 5-1. 다섯 경기 모두 우리가 가져왔습니다.' },
-    { p: 1, who: 'scout', text: '다음 챔스는 12월 10일 목요일 새벽 5시, 아스널 원정입니다. 그 전에 오늘 밤 11월 29일 새벽 5시 라리가 알라베스전이 있고요.' },
-    { p: 1, who: 'med', text: '의무팀입니다. 5연전 일정에 주전 체력이 90분을 못 버티는 구간이 나오고 있습니다.' },
-    { p: 1, who: 'med', text: '회복과 로테이션을 지금 정해두지 않으면, 아스널 원정에서 후반에 다리가 무겁습니다.' },
-    { p: 1, who: 'dir', text: '현황 접수했습니다. 데이터팀, 이어서 부탁합니다.' },
+    { p: 1, who: 'dir', text: '자, 다들 커피는 내려놓고. 어제 새벽 경기, 다들 봤죠? 좋아요. 오늘 회의는 짧게 갑니다.' },
+    { p: 1, who: 'dir', text: '알라베스한테 1-2로 졌습니다. 베르나베우에서요. 10연승이고 뭐고, 오늘 아침에 다 끝났어요.' },
+    { p: 1, who: 'owner', text: '무리뉴, 아침부터 표정이 안 좋더라. 보고는 간단히, 대신 해법은 구체적으로.' },
+    { p: 1, who: 'scout', text: '스카우팅입니다. 알라베스전 패배로 리그 승점 33, 3위로 내려갔습니다. 바르사 36, 아틀레티코 34 — 선두랑 3점 차예요.' },
+    { p: 1, who: 'scout', text: '챔스는 5전 전승 15점 1위 그대로입니다. 다음은 12월 10일 아스널 원정. 그건 안 흔들렸어요.' },
+    { p: 1, who: 'med', text: '의무팀입니다. 어제 90분 뛴 애들 다리가 말이 아니에요. 벨링엄은 퇴장까지 겹쳤고요.' },
+    { p: 1, who: 'red', text: '퇴장이요? VAR이 다이빙이라고 했대요. 2년 전 음바페, 작년 비니, 올해 벨링엄… 내년엔 쿠르투아래요 ㅋㅋ' },
+    { p: 1, who: 'dir', text: '그 농담, 기자회견에서 접니다. 웃으라고 했는데 아무도 안 웃더라고요. 자, 데이터팀.' },
 
     /* ── 2단계 · 데이터 & 전술 ── */
-    { p: 2, who: 'data', text: '데이터팀입니다. PSV전 5-1, 다섯 골 중 네 골이 후반에 나왔습니다. 전반 xG 0.6, 후반 2.4입니다.' },
-    { p: 2, who: 'data', text: '최근 5경기 실점은 1, 3, 1, 2, 1. 이기고 있어도 매 경기 실점이 따라옵니다.' },
-    { p: 2, who: 'data', text: '아스널은 전방 압박 강도가 리그 상위입니다. 후방 빌드업 첫 패스가 통계적으로 가장 위험한 지점입니다.' },
-    { p: 2, who: 'data', text: '구단주님이 따로 시키신 선수 경기력 분석입니다. 음바페는 챔스 5경기 연속골, PSV전 멀티골. 결정력·박스 침투 모두 팀 최상입니다.' },
-    { p: 2, who: 'data', text: '벨링엄은 PSV전 환상적인 발리골 포함 2경기 연속골. 중원 지배력과 리더십까지, 지금 우리 팀의 척추입니다.' },
-    { p: 2, who: 'data', text: '아르다 귈러와 베르나르두 실바는 하프타임 투입 후 후반 흐름을 바꾼 카드입니다. 투입 직후 패스와 창의성 지표가 급상승합니다.' },
-    { p: 2, who: 'data', text: '발베르데와 비니시우스는 활동량·측면 돌파가 리그 최상위. 반대로 추아메니와 센터백 라인의 전반 실점 관리가 남은 숙제입니다.' },
-    { p: 2, who: 'tact', text: '전술입니다. 무리뉴 감독 기자회견 그대로 옮깁니다. "플레이오프 없이 16강 직행하려면 승점 3~4점이 더 필요하다."' },
-    { p: 2, who: 'tact', text: '우리 패턴은 정해져 있습니다. 전반에 끌려가고, 하프타임 영상 피드백, 후반에 뒤집는 것.' },
-    { p: 2, who: 'tact', text: '귈러·베르나르두 실바·벨링엄 조합이 들어오면 후반 전개 속도가 확 올라갑니다. 아스널전도 이 카드가 승부처입니다.' },
-    { p: 2, who: 'dir', text: '정리하면 전반은 버티고 후반에 뒤집는 그림. 레드팀, 반론 있으면 지금 말해 두십시오.' },
+    { p: 2, who: 'data', text: '데이터팀입니다. 전반 22분 하위선 백패스가 그대로 선제 실점. 토니 마르티네스한테 xG 0.2짜리 골을 줬습니다.' },
+    { p: 2, who: 'data', text: '후반 16분 앙헬 페레스한테 또 0-2. 이 두 장면만 지우면 어제 경기는 우리 겁니다. 숫자로는요.' },
+    { p: 2, who: 'data', text: '우리 골은 후반 24분, 벨링엄 도움에 음바페. 1-2. 그리고 후반 41분 벨링엄 PK 유도가 VAR 다이빙으로 뒤집혔고요.' },
+    { p: 2, who: 'data', text: '참고로 AI 예측은 아스널전 승률 48%. …감독님 또 “AI는 헛소리”라고 하실라 ㅋㅋ' },
+    { p: 2, who: 'tact', text: '전술입니다. 아스널도 우리 백패스 라인을 똑같이 노립니다. 아르테타가 어제 경기 안 봤을 리가 없어요.' },
+    { p: 2, who: 'tact', text: '빌드업 옵션 세 개를 고정합니다. 첫 패스는 무조건 라인 밖으로. 예쁘게 나가려다 또 실점하면 안 되죠.' },
+    { p: 2, who: 'dir', text: '좋아요. 전반에 한 번 흔들리면 후반에 다 메꾸는 축구, 이제 지겹습니다. 여론은?' },
 
     /* ── 3단계 · 현지 여론 & 이적 ── */
-    { p: 3, who: 'press', text: '마드리드 현지 반응입니다. 마르카는 "완벽한 5연승, 그러나 수비는 경고음", 아스는 "아스널 원정이 진짜 시험대"로 뽑았습니다.' },
-    { p: 3, who: 'press', text: '무리뉴 감독 왈, "AI 예측은 헛소리다!" — 오늘도 기자들 웃고 돌아갔습니다.' },
-    { p: 3, who: 'press', text: '현지 팬 여론은 "겨울에 한 명만 제대로 데려오자" 쪽이 많습니다.' },
-    { p: 3, who: 'trans', text: '이적시장팀입니다. 겨울 우선순위는 수비형 미드필더 1명, 차선은 오른쪽 풀백입니다.' },
-    { p: 3, who: 'trans', text: '돌고 있는 루머 3건은 전부 접촉 자체가 없었습니다. SNS발 이야기로 확인됐습니다.' },
-    { p: 3, who: 'dir', text: '여론과 시장 상황 접수했습니다. 그럼 레드팀, 우리 계획의 구멍을 찔러 주십시오.' },
+    { p: 3, who: 'press', text: '마드리드 현지입니다. 알라베스전 다음 날, 마르카는 “베르나베우 참사”, 아스는 “무리뉴의 변명”으로 뽑았습니다.' },
+    { p: 3, who: 'press', text: '감독님 인터뷰 보셨어요? “내년엔 쿠르투아 차례” ㅋㅋ 기자들이 웃다가 다음 질문을 못 했습니다.' },
+    { p: 3, who: 'trans', text: '이적시장팀입니다. 겨울 1순위 수비형 미드필더, 이제 말이 아니라 급한 불이 됐습니다. 예산은 그대로고요.' },
+    { p: 3, who: 'trans', text: '루머 3건은 여전히 무근거. SNS발입니다. 대신 실제로 접촉 중인 건 한 명 있어요. 이름은 아껴 두죠.' },
+    { p: 3, who: 'dir', text: '여론도 시장도 접수. 그럼 레드팀, 우리 계획 어디가 아픈지 찔러 보세요.' },
 
     /* ── 4단계 · 레드팀 반론 & 토론 ── */
-    { p: 4, who: 'red', text: '잠깐요. 5전 전승은 맞습니다. 그런데 PSV전도 전반엔 0-1로 끌려갔습니다.' },
-    { p: 4, who: 'red', text: '로마 4-3, AEK 3-2. 이긴 경기에서도 실점이 계속 나옵니다.' },
-    { p: 4, who: 'red', text: '아스널 원정에서 전반에 먼저 실점하면, 후반 뒤집기만 믿다가 끝납니다. 초반 수비 집중력, 그게 관건입니다.' },
-    { p: 4, who: 'tact', text: '반론 인정합니다. 그래서 전반은 라인을 5미터 내리고, 첫 15분은 짧은 빌드업 대신 길게 넘기는 걸 제안합니다.' },
-    { p: 4, who: 'med', text: '그러면 전방 압박을 뛰는 선수 활동량이 올라갑니다. 벨링엄은 70분 교체를 전제로 준비하겠습니다.' },
-    { p: 4, who: 'red', text: '좋습니다. 다만 교체 카드 3장을 언제 쓰는지까지 오늘 정해야 합니다. 그게 없으면 또 후반에 쫓깁니다.' },
-    { p: 4, who: 'scout', text: '아스널 오른쪽 풀백이 후반 20분 이후에 올라가는 패턴이 있습니다. 그때 귈러를 넣는 게 맞습니다.' },
-    { p: 4, who: 'dir', text: '정리하겠습니다. 초반 15분 안전 운영, 후반 30분 승부수, 교체 3장은 60~70분. 세 줄로 압축합니다.' },
-    { p: 4, who: 'owner', text: '좋습니다. 디렉터, 최종 보고 올려 주십시오.' },
+    { p: 4, who: 'red', text: '어제 실점 두 개 다 우리가 공을 준 겁니다. 22분 백패스, 56분 빌드업 압박. 우연이 아니라 습관이에요.' },
+    { p: 4, who: 'tact', text: '인정합니다. 그래서 첫 15분은 길게 넘깁니다. 아스널 압박 1선만 지나면 뒤에 공간이 남아요.' },
+    { p: 4, who: 'med', text: '그렇게 뛰면 벨링엄은요? 어제 90분에 퇴장까지 했는데. 아스널전은 65분 교체 전제로 관리하겠습니다.' },
+    { p: 4, who: 'red', text: '그리고 리그 징계요. 다음 리그 경기 벨링엄 없는데, 그때 중원은 누가 버팁니까?' },
+    { p: 4, who: 'trans', text: '그래서 겨울에 미드필더 한 명 데려오면 됩니다. …라는 말을 8월부터 하고 있습니다 ㅋㅋ' },
+    { p: 4, who: 'scout', text: '아스널전은 벨링엄 나옵니다. 챔스는 징계가 따로니까요. 대신 리그 복귀전 로테이션을 미리 짜두죠.' },
+    { p: 4, who: 'dir', text: '정리합니다. 전반 15분 안전 운영, 후반 귈러 승부수, 교체 3장은 60~70분. 이 세 줄로 갑니다.' },
+    { p: 4, who: 'owner', text: '무리뉴, 그럼 최종 보고 올려 봐요. 내가 고를 건 하나니까.' },
 
-    /* ── 5단계 · 총괄 보고 & 결재 ── */
-    { p: 5, who: 'dir', text: '최종 보고입니다, 구단주님. 겨울 보강은 수비형 미드필더 1명으로 좁혔고, 루머 3건은 검증 결과 무근거입니다.' },
-    { p: 5, who: 'dir', text: '오늘 결정할 것은 하나입니다. 아스널 원정, 두 가지 안을 올립니다.' },
-    { p: 5, who: 'dir', text: 'A안, 전반 총력 압박. 음바페·벨링엄·귈러를 처음부터 동시 가동해 선제골, 원정 승점 3점으로 16강을 조기 확정합니다.' },
-    { p: 5, who: 'dir', text: 'B안, 무리뉴식 실리 역습. 전반은 수비 안정으로 무실점을 버티고, 후반 귈러·비니시우스 투입으로 한 방을 노립니다.' },
-    { p: 5, who: 'dir', text: '어느 쪽으로 가시겠습니까, 구단주님. 결정해 주십시오.', decision: true }
+    /* ── 5단계 · 감독 보고 & 구단주 결재 ── */
+    { p: 5, who: 'dir', text: '구단주님, 최종 보고입니다. 알라베스전으로 확인된 건 하나예요. 이 팀은 전반에 흔들리면 후반에 다 메꿔야 합니다.' },
+    { p: 5, who: 'dir', text: 'A안, 전반부터 총력 압박. 음바페·벨링엄·귈러 동시 가동, 선제골로 분위기를 가져옵니다.' },
+    { p: 5, who: 'dir', text: 'B안, 제 방식대로 실리 역습. 하위선·센터백 라인을 내려 전반 무실점, 후반 귈러·비니시우스로 한 방.' },
+    { p: 5, who: 'dir', text: '솔직히 저는 B안입니다. 원정에서 먼저 얻어맞는 건 이제 지겹거든요. 고르십시오, 구단주님.', decision: true }
   ];
 
   /* =========================================================
      3.5 인사 · 면접 · 스카우트 + 선수 분석 데이터
      ========================================================= */
   var ROLES = [
-    { id: 'dir',   title: '총괄 디렉터',      icon: '💼', accent: '#5AA7FF', desc: '회의 진행 · 총괄 보고' },
+    { id: 'dir',   title: '감독 · 프런트 총괄 헤드', icon: '⚽', accent: '#FEBE10', desc: '회의 진행 · A/B 보고 · 터치라인 지휘' },
     { id: 'tact',  title: '전술가',          icon: '🧠', accent: '#8B7BFF', desc: '전술 설계 · 상대 분석' },
     { id: 'data',  title: '데이터 애널리스트', icon: '📊', accent: '#35D0F0', desc: 'xG · 선수 경기력 분석' },
     { id: 'scout', title: '스카우터',        icon: '🕵️', accent: '#25D0A5', desc: '현장 스카우팅 · 전력 정보' },
@@ -801,7 +790,7 @@
   var STAT_KEYS = ['전술안', '데이터 분석', '협상/소통', '위기관리', '멘탈'];
   var INTERVIEW = [
     '아스널 원정 필승 전략은?',
-    '무리뉴 감독과 충돌하면?',
+    '구단주가 다른 안을 고르면?',
     '당신만의 강점은?'
   ];
 
@@ -810,15 +799,15 @@
      --------------------------------------------------------- */
   var PEOPLE = [
     /* ── 현직 프런트 ── */
-    { id: 's_dir_raul', role: 'dir', cur: true, name: '라울 세르반테스', short: '세르반테스',
-      age: 49, nat: '스페인', tag: '노련한 조율자', phil: '회의는 짧게, 결론은 굵게.',
-      career: '레알 마드리드 유스 출신. 20년간 구단 행정을 거치며 세 차례 감독 교체기를 무사히 넘겼다.',
-      stats: [82, 78, 90, 88, 86],
-      look: { skin: '#EFC49E', hair: '#3a2f28', hairStyle: 'receding', brow: 'thick', eyes: 'warm', mouth: 'smile', facial: 'goatee', glasses: false, acc: 'none', suit: '#152a4a', suit2: '#20406e', iris: '#4a3423' },
+    { id: 's_dir_raul', role: 'dir', cur: true, name: '조제 무리뉴', short: '무리뉴',
+      age: 63, nat: '포르투갈', tag: '스페셜 원 · 프런트 총괄 헤드', phil: '“나는 특별한 사람이 아니다”… 그 말은 농담이다. 결과로 말한다.',
+      career: '포르투·첼시·인테르·레알 마드리드에서 트로피를 쓸어 담은 베테랑. 이제 감독 겸 프런트 총괄 헤드로 회의실과 터치라인을 동시에 지휘한다.',
+      stats: [92, 78, 90, 95, 96],
+      look: { skin: '#E7B48C', hair: '#9aa3ac', hairStyle: 'short', brow: 'thick', eyes: 'sharp', mouth: 'smirk', facial: 'stubble', glasses: false, acc: 'none', suit: '#141b2b', suit2: '#202b42', iris: '#3a2a1c' },
       qa: [
-        '원정은 소음과 함께 시작됩니다. 초반 15분을 조용히 넘기고, 후반에 우리 리듬으로 바꿉니다. 그 사이 벤치가 할 일을 미리 정해 두죠.',
-        '충돌은 회의실 밖으로 나가면 안 됩니다. 감독의 재량은 존중하되, 결정의 근거는 구단이 쥡니다. 그 사이를 제가 막습니다.',
-        '아홉 명을 한 목소리로 만드는 일입니다. 20년간 해 온 일이고, 오늘 회의도 그걸로 끝냈습니다.'
+        '아스널전은 전반 15분이 전부입니다. 먼저 실점하지 않으면 후반에 우리가 이깁니다. 20년째 하는 얘기고요.',
+        '구단주가 다른 안을 고르면, 그 안으로 이깁니다. 감독은 자기 취향이 아니라 결과에 책임지는 사람입니다.',
+        '선수들이 저를 위해 뛰게 만드는 것. 전술은 그다음입니다. 저는 그걸로 트로피를 들었습니다.'
       ] },
     { id: 's_tact_mateo', role: 'tact', cur: true, name: '마테오 리날디', short: '리날디',
       age: 43, nat: '이탈리아', tag: '차분한 전술 장인', phil: '패턴은 반복에서 완성된다.',
@@ -893,8 +882,8 @@
 
     /* ── 외부 영입 후보 ── */
     { id: 'c_dir_marco', role: 'dir', name: '마르코 베르티', short: '베르티',
-      age: 47, nat: '이탈리아', tag: '냉철한 데이터 광인', phil: '감동은 결과가 만든다. 결과는 숫자가 만든다.',
-      career: '세리에A 구단 분석총괄. 감독 3명을 데이터로 교체 권고해 전부 적중시켰다.',
+      age: 47, nat: '이탈리아', tag: '냉철한 데이터형 감독', phil: '감동은 결과가 만든다. 결과는 숫자가 만든다.',
+      career: '세리에A 구단 분석총괄 출신. 감독 3명을 데이터로 교체 권고해 전부 적중시킨 뒤 직접 지휘봉을 잡았다.',
       stats: [86, 97, 68, 84, 76],
       look: { skin: '#E7B48C', hair: '#2b1f18', hairStyle: 'short', brow: 'thin', eyes: 'narrow', mouth: 'flat', facial: 'none', glasses: true, acc: 'none', suit: '#101a30', suit2: '#1c2f52', iris: '#2f2a24' },
       qa: [
@@ -903,21 +892,20 @@
         '감정 없이 결정하는 것. 회의록도 세 줄로 끝냅니다.'
       ],
       lines: [
-        '제1차 프런트 전략회의 시작합니다. 출석 9명, 결석 0. 안건은 하나로 압축했습니다.',
-        '목표는 두 개입니다. 오늘 밤 알라베스 승리, 그리고 12월 10일 아스널 원정에서 16강 직행 확정.',
-        '현황 접수. 다음은 숫자입니다. 데이터팀.',
-        '정리하면 전반은 실점 확률을 낮추고, 후반에 기대 득점을 올립니다. 레드팀, 반론 있으면 지금.',
-        '여론과 시장 접수. 이제 확률을 깎아 볼 시간입니다. 레드팀.',
-        '결론 세 줄입니다. 초반 15분 안전 운영, 후반 30분 승부수, 교체 3장은 60~70분.',
-        '최종 보고입니다, 구단주님. 겨울 보강은 수비형 미드필더 1명, 루머 3건의 근거는 0입니다.',
-        '결정은 하나입니다. 아스널 원정, 두 가지 안으로 압축했습니다.',
-        'A안, 전반 총력 압박. 음바페·벨링엄·귈러 동시 가동. 선제골 확률이 가장 높은 조합이고, 승점 3점이면 16강 조기 확정입니다.',
-        'B안, 실리 역습. 전반 무실점으로 버티고 후반 귈러·비니시우스로 한 방. 리스크는 낮지만 승부가 후반으로 밀립니다.',
-        '어느 쪽입니까, 구단주님. 숫자로는 A안, 안정은 B안입니다.'
+        '다 모였네요. 커피는 내려놓고, 어제 경기부터 3분만 얘기하죠.',
+        '알라베스전 1-2. 베르나베우에서 10연승이 끝났습니다. 변명 없이 다음 경기로 갑니다.',
+        '현황 접수. 숫자부터 보죠. 데이터팀.',
+        '좋습니다. 전반은 리스크를 지우고, 후반에 확률을 올립니다. 아스널전은 그렇게 갑니다.',
+        '시장은 미드필더 한 명. 대신 가격은 우리가 정합니다. 레드팀.',
+        '세 줄로 정리했습니다. 초반 안전, 후반 승부수, 교체 60~70분.',
+        '구단주님, 최종 보고입니다. 어제 실점 두 개는 모두 빌드업 실책에서 나왔습니다.',
+        'A안, 전반 총력 압박. 확률로는 이쪽이 조금 앞섭니다.',
+        'B안, 후반 실리 역습. 리스크는 낮지만 승부가 후반으로 밀립니다.',
+        '결정해 주십시오. 저는 어느 쪽이든 그 자리에서 실행합니다.'
       ] },
     { id: 'c_dir_sergio', role: 'dir', name: '세르히오 아길라르', short: '아길라르',
-      age: 44, nat: '스페인', tag: '선수 출신 인간미 단장', phil: '사람을 알아야 팀을 안다.',
-      career: '라리가 300경기 출전 후 단장으로 전향. 라커룸 장악력 하나로 평가가 갈린다.',
+      age: 44, nat: '스페인', tag: '선수 출신 인간미 감독', phil: '사람을 알아야 팀을 안다.',
+      career: '라리가 300경기 출전 후 감독으로 전향. 라커룸 장악력 하나로 평가가 갈린다.',
       stats: [80, 66, 93, 82, 91],
       look: { skin: '#C98C60', hair: '#1f1a17', hairStyle: 'short', brow: 'thick', eyes: 'warm', mouth: 'grin', facial: 'stubble', glasses: false, acc: 'none', suit: '#1b2a44', suit2: '#27405f', iris: '#241a10' },
       qa: [
@@ -926,17 +914,16 @@
         '라커룸을 아는 것. 전술보다 사람이 먼저라는 걸 압니다.'
       ],
       lines: [
-        '자, 다들 모였네요. 아홉 명 전원, 얼굴 보니 좋습니다. 회의 시작하죠.',
-        '오늘 할 일은 두 가지예요. 알라베스전 이기고, 12월 10일 아스널 원정에서 16강 직행을 잡는 것.',
+        '자, 다들 왔네요. 커피 한 잔씩 들고, 어제 얘기부터 하죠.',
+        '1-2, 베르나베우에서 진 겁니다. 선수들 얼굴 보면 아직도 충격이에요. 그래서 오늘 회의가 급합니다.',
         '현황 잘 들었습니다. 데이터팀, 이어서 말해 주세요.',
-        '정리하면 전반은 참고 후반에 뒤집는 그림이네요. 레드팀, 우리 계획 어디가 아픈지 말해 주세요.',
-        '여론도 시장도 접수했습니다. 자, 레드팀. 솔직하게 말해 주세요.',
-        '세 줄로 정리합니다. 초반 15분 안전 운영, 후반 30분 승부수, 교체는 60~70분.',
-        '구단주님, 최종 보고입니다. 겨울 보강은 수비형 미드필더 한 명, 루머 3건은 직접 확인해 보니 전부 아니었습니다.',
-        '오늘 결정은 하나입니다. 아스널 원정, 두 가지 안을 준비했습니다.',
-        'A안은 전반 총력 압박입니다. 음바페·벨링엄·귈러를 처음부터 함께 써서 선제골, 원정 승점 3점으로 16강을 조기 확정하는 안입니다.',
-        'B안은 실리 역습입니다. 전반은 수비 안정으로 무실점을 버티고, 후반에 귈러·비니시우스를 넣어 한 방을 노립니다.',
-        '구단주님, 어느 쪽으로 가시겠습니까. 선수들은 두 안 모두 준비돼 있습니다.'
+        '정리하면 전반은 참고 후반에 뒤집는 그림. 레드팀, 솔직하게 말해 주세요.',
+        '여론도 시장도 접수. 이제 우리 계획의 구멍을 봅시다. 레드팀.',
+        '세 줄입니다. 초반 15분 안전, 후반 30분 승부수, 교체는 60~70분.',
+        '구단주님, 최종 보고입니다. 어제는 우리가 우리 발에 걸려 넘어졌습니다.',
+        'A안은 전반 총력 압박. 선수들이 처음부터 달립니다.',
+        'B안은 후반 실리 역습. 참고 기다리는 쪽입니다.',
+        '구단주님, 어느 쪽으로 가시겠습니까. 선수들은 두 안 다 준비돼 있습니다.'
       ] },
     { id: 'c_tact_andreas', role: 'tact', name: '안드레아스 슈톨', short: '슈톨',
       age: 41, nat: '독일', tag: '게겐프레싱 광신도', phil: '공은 6초 안에 되찾는다.',
@@ -949,10 +936,9 @@
         '90분 내내 같은 강도로 뛰게 만드는 것. 그게 게겐프레싱의 전부입니다.'
       ],
       lines: [
-        '전술입니다. 16강 직행에 승점 3~4점이 더 필요합니다. 그런데 우리는 수비로는 못 갑니다.',
-        '기본값은 전방 압박입니다. 잃으면 6초 안에 되찾고, 되찾으면 8초 안에 슈팅. 이게 우리 축구입니다.',
-        '귈러·베르나르두 실바·벨링엄이 들어오면 압박 트리거가 살아납니다. 아스널전도 이 카드로 밀어붙입니다.',
-        '반론 인정합니다. 다만 라인을 내리는 대신 압박 시작 지점만 내리죠. 첫 15분은 하프라인부터, 그다음은 전방부터.'
+        '전술입니다. 22분 백패스 실점, 그건 압박이 아니라 공포에서 나온 패스입니다.',
+        '아스널도 같은 자리를 노립니다. 첫 15분은 압박 시작 지점을 내리고, 그다음부터 전방에서 6초 안에 되찾습니다.',
+        '귈러·베르나르두·벨링엄이 들어오면 압박 트리거가 살아납니다. 아스널전도 그 카드로 갑니다.'
       ] },
     { id: 'c_tact_luis', role: 'tact', name: '루이스 코엘류', short: '코엘류',
       age: 58, nat: '포르투갈', tag: '현실주의 승부사', phil: '아름다운 경기는 기억되지 않는다. 결과가 기억된다.',
@@ -965,10 +951,9 @@
         '큰 경기에서 덜 흔들리는 것. 20년 동안 그걸로 먹고살았습니다.'
       ],
       lines: [
-        '전술 얘기 전에 하나만. 원정에서 예쁜 축구로 이기는 팀은 없습니다. 이기는 축구가 예쁜 겁니다.',
-        '우리 패턴은 명확합니다. 전반에 버티고, 하프타임에 칼을 갈고, 후반에 한 방.',
-        '귈러·베르나르두 실바·벨링엄은 후반 카드로 아껴 둡니다. 상대가 지친 60분 뒤, 그때가 우리 시간입니다.',
-        '좋습니다. 전반 라인 5미터 내리고 첫 15분은 길게 넘깁니다. 비난은 제가 받겠습니다. 결과만 남기면 됩니다.'
+        '원정에서 예쁜 축구로 이기는 팀은 없습니다. 어제 우리가 예쁘게 나가다 두 골 먹었죠.',
+        '전반은 라인 내리고 길게 넘깁니다. 하위선한테 짧은 패스는 오늘 금지입니다.',
+        '후반 60분, 귈러와 비니로 한 방. 비난은 제가 먹습니다. 결과만 남기면 됩니다.'
       ] },
     { id: 'c_data_im', role: 'data', name: '임서연', short: '서연',
       age: 34, nat: '한국', tag: 'xG 사냥꾼', phil: '모든 슈팅에는 확률이 있다.',
@@ -981,13 +966,10 @@
         '표본을 의심하는 것. 5경기 연속골도 운일 수 있어서 슈팅 위치까지 봅니다.'
       ],
       lines: [
-        '데이터팀입니다. PSV전 5-1, 다섯 골 중 네 골이 후반. 전반 xG 0.6, 후반 2.4. 후반 폭발은 우연이 아닙니다.',
-        '최근 5경기 실점 1, 3, 1, 2, 1. 이기면서도 매 경기 실점. 이건 구조 문제입니다.',
-        '아스널 전방 압박은 리그 상위권. 후방 빌드업 첫 패스에서 볼을 잃는 확률이 가장 높습니다.',
-        '구단주님이 시킨 선수 경기력 분석입니다. 음바페는 챔스 5경기 연속골, PSV전 멀티골. 결정력·박스 침투 모두 최상입니다.',
-        '벨링엄은 PSV전 발리골 포함 2경기 연속골. 중원 지배력과 리더십 지표까지 팀 최고입니다.',
-        '아르다 귈러와 베르나르두 실바는 하프타임 투입 후 후반 흐름을 바꾼 카드. 투입 후 패스 성공률과 창의성 지표가 급상승했습니다.',
-        '발베르데와 비니시우스는 활동량·측면 돌파가 리그 최상위. 반대로 추아메니·센터백 라인의 전반 실점 관리가 남은 과제입니다.'
+        '데이터팀입니다. 어제 실점 두 개 모두 빌드업 실책. xG 0.2, 0.4짜리 골을 줬습니다.',
+        '최근 5경기 실점 8. 이기든 지든 우리가 공을 주는 패턴이 반복됩니다.',
+        '아스널 전방 압박은 리그 상위. 첫 패스 위험 지역은 이미 지도에 있습니다.',
+        '음바페 챔스 5경기 연속골, 벨링엄 2경기 연속골. 다만 벨링엄은 리그 징계로 다음 리그를 못 나옵니다.'
       ] },
     { id: 'c_scout_javier', role: 'scout', name: '하비에르 몰리나', short: '몰리나',
       age: 52, nat: '스페인', tag: '인맥왕 스카우터', phil: '좋은 선수는 인맥에서 먼저 나온다.',
@@ -1000,10 +982,9 @@
         '유럽 전역 에이전트 네트워크. 전화 한 통이면 시장 가격이 보입니다.'
       ],
       lines: [
-        '스카우팅입니다. 챔스 리그 페이즈 5전 전승, 승점 15점 단독 1위. 지금 우리가 유럽에서 제일 뜨거운 팀입니다.',
-        '인테르 2-1, 로마 4-3, 라이프치히 4-1, AEK 3-2, PSV 5-1. 다섯 경기 다 가져왔습니다.',
-        '다음 챔스는 12월 10일 목요일 새벽 5시 아스널 원정. 그 전에 오늘 밤 11월 29일 새벽 5시 알라베스전입니다.',
-        '아스널 오른쪽 풀백, 후반 20분 지나면 올라갑니다. 제 인맥에 그 선수 에이전트가 있는데, 그 습관은 안 변합니다. 그때 귈러를 넣으세요.'
+        '스카우팅입니다. 어제 경기, 현장에서 봤습니다. 베르나베우가 22분에 조용해지더군요.',
+        '리그 33점 3위, 바르사 36, 아틀레티코 34. 챔스는 5전 전승 15점 1위, 다음은 아스널 원정입니다.',
+        '아스널 오른쪽 풀백, 후반 20분 뒤에 올라옵니다. 어제 하위선이 비운 그 자리, 귈러로 찌르면 됩니다.'
       ] },
     { id: 'c_med_elena', role: 'med', name: '엘레나 파브레', short: '파브레',
       age: 45, nat: '프랑스', tag: '스타 재활의 손', phil: '몸은 정직하다. 거짓말은 기록이 한다.',
@@ -1016,9 +997,8 @@
         '재활 속도보다 재발 방지. 스타 선수 여럿을 그렇게 살렸습니다.'
       ],
       lines: [
-        '의무팀입니다. 5연전에서 주전 체력이 90분을 못 버티는 구간이 이미 나왔습니다.',
-        '회복과 로테이션을 지금 정하지 않으면, 아스널 원정 후반에 다리가 무겁습니다. 그건 제가 아니라 기록이 말합니다.',
-        '압박 활동량이 올라가면 부하도 올라갑니다. 벨링엄은 70분 교체를 전제로 준비하겠습니다.'
+        '의무팀입니다. 어제 90분 뛴 주전들 회복이 안 됐습니다. 벨링엄은 퇴장에 근육 부하까지요.',
+        '아스널전은 65분 교체 전제로 관리하겠습니다. 리그 징계 복귀전까지 합쳐서요.'
       ] },
     { id: 'c_press_carlos', role: 'press', name: '카를로스 루나', short: '루나',
       age: 39, nat: '스페인', tag: '까칠한 팩트 폭격기', phil: '팬은 달콤한 말이 아니라 사실을 원한다.',
@@ -1031,9 +1011,8 @@
         '팩트로만 씁니다. 그래서 아무도 반박하지 못합니다.'
       ],
       lines: [
-        '마드리드 현지입니다. 마르카는 완벽한 5연승, 그러나 수비는 경고음. 아스는 아스널 원정이 진짜 시험대.',
-        '무리뉴 감독 왈, AI 예측은 헛소리다! 오늘도 기자들 웃고 돌아갔습니다. 저는 웃지 않았습니다.',
-        '팬 여론은 겨울에 한 명만 제대로, 쪽입니다. 숫자로 보면 그 한 명이 누구냐가 더 중요합니다.'
+        '마드리드 현지입니다. 마르카는 “베르나베우 참사”, 아스는 “무리뉴의 변명”으로 뽑았습니다.',
+        '감독님 “내년엔 쿠르투아 차례” 발언, 오늘도 기사 1면입니다. 저는 웃지 않았습니다.'
       ] },
     { id: 'c_trans_niklas', role: 'trans', name: '니클라스 호프만', short: '호프만',
       age: 46, nat: '독일', tag: '냉혈한 협상 귀재', phil: '감정은 협상 테이블에 두고 온다.',
@@ -1046,8 +1025,9 @@
         '협상에서 감정을 빼는 것. 그래서 늘 마지막에 이깁니다.'
       ],
       lines: [
-        '이적시장팀입니다. 겨울 우선순위는 수비형 미드필더 1명, 차선은 오른쪽 풀백. 예산 안에서 끝냅니다.',
-        '루머 3건, 접촉 자체가 없었습니다. SNS발입니다. 협상 테이블에 감정은 두고 옵니다.'
+        '이적시장팀입니다. 겨울 1순위 수비형 미드필더, 이제 협상 테이블부터 다시 짜야 합니다.',
+        '루머 3건은 무근거. 대신 실제 접촉 한 건은 살아 있습니다. 예산 안에서 끝냅니다.',
+        '벨링엄 리그 징계 공백, 겨울 영입으로 메우면 됩니다. 8월부터 하던 말이에요 ㅋㅋ'
       ] },
     { id: 'c_red_mireia', role: 'red', name: '미레이아 오르테가', short: '오르테가',
       age: 36, nat: '스페인', tag: '독설의 데이터 검증관', phil: '동의는 필요 없다. 반증만 있으면 된다.',
@@ -1060,10 +1040,9 @@
         '반증을 찾는 것. 모두가 좋다고 할 때 그 반대를 확인합니다.'
       ],
       lines: [
-        '잠깐. 5전 전승은 사실입니다. 그런데 PSV전도 전반 0-1로 끌려갔습니다. 그 숫자는 빼고 보시죠.',
-        '로마 4-3, AEK 3-2. 이긴 경기에서도 실점이 나옵니다. 반증은 충분합니다.',
-        '아스널 원정에서 전반에 먼저 실점하면, 후반 뒤집기만 믿다가 끝납니다. 초반 수비 집중력이 유일한 답입니다.',
-        '좋습니다. 그럼 교체 3장의 타이밍을 오늘 확정하죠. 여기서 안 정하면 또 후반에 쫓깁니다.'
+        '어제 실점 두 개 다 우리가 공을 준 겁니다. 이건 전술이 아니라 습관입니다.',
+        '벨링엄은 리그 다음 경기 못 나옵니다. 그리고 아스널 원정에서 또 전반에 실점하면 끝입니다.',
+        '교체 3장 타이밍까지 오늘 정하죠. 여기서 안 정하면 또 후반에 쫓깁니다.'
       ] }
   ];
 
@@ -1241,7 +1220,7 @@
 
   /* 인사카드 실사 프로필 (192×192 JPEG · data URI, 외부 파일 의존 없음) */
   var PORTRAITS = {
-    's_dir_raul': 'data:image/jpeg;base64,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',
+    's_dir_raul': 'data:image/jpeg;base64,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',
     's_tact_mateo': 'data:image/jpeg;base64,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',
     's_data_dohyun': 'data:image/jpeg;base64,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',
     's_scout_pedro': 'data:image/jpeg;base64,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',
@@ -1860,7 +1839,9 @@
       if (p) { openHR(true, 'dossier', null, p.id); } else { openHR(true, 'roster'); }
       return;
     }
-    if (z.id === 'owner') { toast('👑 구단주실 — 구단주 이투니의 집무실'); }
+    if (z.id === 'owner') { toast('👑 구단주실 — 구단주 이투니의 집무실'); return; }
+    if (z.id === 'cafe') { toast('☕ 카페테리아 — 커피 한 잔, 수다 한 판 (자유 협업 모드에서 직원들이 내려옵니다)'); return; }
+    if (z.id === 'pitch') { toast('⚽ 터치라인 — 결재가 끝나면 무리뉴 감독이 여기서 직접 지휘합니다'); }
   }
 
   function bindHRUI() {
@@ -1909,6 +1890,7 @@
     phase: 1, idx: -1, beat: null, speaker: null,
     paused: false, speed: 1, mode: 'collab',
     approved: false, choice: null, stampT: 0, cheerUntil: 0,
+    exec: false, execT: 0, execIdx: 0,
     notes: [], decision: false, clock: 0, started: false, lastLine: '',
     board: PHASES[0].board, progress: 0, total: 0, spent: 0
   };
@@ -2066,7 +2048,14 @@
     for (i = 0; i < ZONES.length; i++){
       z = ZONES[i];
       p = P(z.x + z.w / 2, z.y + z.d / 2, 3.02);
-      placeEl(zoneEls[z.id], p.x, p.y, -50);
+      var zel = zoneEls[z.id];
+      /* 화면 밖으로 나간 라벨은 잘린 채 붙잡아 두지 않고 숨긴다 */
+      if (zel && zel.style) {
+        var vis = p.x > 6 && p.x < W - 6 && p.y > 8 && p.y < H - 8;
+        zel.style.display = vis ? 'inline-flex' : 'none';
+        if (!vis) { continue; }
+      }
+      placeEl(zel, p.x, p.y, -50);
     }
     var showAll = cam.zoom >= 1.92;
     for (i = 0; i < ORDER.length; i++){
@@ -2328,9 +2317,9 @@
     setSubtitle('두 가지 안 중 하나를 골라 주세요 — ✅ A안(전반 총력 압박) 또는 🛡️ B안(후반 실리 역습).');
     var dg = CAST.dir;
     if (dg && !dg.vacant) {
-      bubbleShow(dg, '두 가지 안으로 정리했습니다, 구단주님. A안인지 B안인지 결정해 주십시오.', dg.name);
+      bubbleShow(dg, '구단주님, 두 안 다 준비했습니다. A안은 전반 압박, B안은 후반 실리 역습. 어느 쪽으로 가시겠습니까?', dg.name + ' · 감독');
     } else {
-      bubbleShow(CAST.owner, '총괄 디렉터가 공석이라 제가 직접 결정하겠습니다. A안인지 B안인지 고르세요.', '구단주 이투니');
+      bubbleShow(CAST.owner, '감독 자리가 비었으니 제가 직접 고르겠습니다. A안인지 B안인지.', '구단주 이투니');
     }
     setSpeaker('구단주 이투니');
     S.speaker = 'owner';
@@ -2357,14 +2346,19 @@
   var DECISION_LINES = {
     A: { badge: 'A안 확정',
          board: 'A안 · 전반 총력 압박 — 음바페·벨링엄·귈러 동시 가동',
-         line2: '전반부터 음바페·벨링엄·귈러 동시 가동 · 선제골 승부',
-         owner: 'A안으로 갑니다. 전반부터 총력 압박, 아스널 원정에서 승점 3점을 가져오죠. ¡Hala Madrid!',
-         ack: '구단주님 뜻대로 A안, 전반 총력 압박으로 전 부서 가동하겠습니다!' },
+         line2: '전반부터 총력 압박 · 선제골 승부',
+         owner: 'A안으로 갑니다. 전반부터 밀어붙여서 아스널 원정에서 먼저 웃읍시다. ¡Hala Madrid!',
+         ack: 'A안, 알겠습니다. 라인 올리고 첫 15분부터 목을 조르죠. 벨링엄, 오늘은 골만 넣어요.' },
     B: { badge: 'B안 확정',
          board: 'B안 · 후반 실리 역습 — 전반 무실점, 후반 한 방',
          line2: '전반 무실점 버티기 · 후반 귈러·비니시우스 한 방',
-         owner: 'B안으로 갑니다. 전반은 버티고 후반에 한 방. 무리뉴 감독과 최종 조율하세요. ¡Hala Madrid!',
-         ack: 'B안, 실리 역습으로 무리뉴 감독과 최종 조율하겠습니다!' }
+         owner: 'B안으로 갑니다. 전반은 버티고 후반에 한 방. 무리뉴, 네 방식대로 해 봐. ¡Hala Madrid!',
+         ack: 'B안, 좋습니다. 전반은 참고 후반에 한 방. 욕은 제가 먹고, 골은 애들이 넣습니다.' }
+  };
+
+  var TOUCH_LINES = {
+    A: ['라인 올려! 첫 패스는 길게!', '음바페, 등 뒤! 지금이야!', '벨링엄, 박스 안에 세 명!', '교체 준비, 귈러!', '하위선, 짧은 패스 금지!'],
+    B: ['라인 내려! 무실점으로 버텨!', '하이선, 오늘은 짧게 주지 마!', '지금이다, 귈러 넣어!', '비니, 왼쪽 끝까지 벌려!', '벨링엄, 65분에 나온다!']
   };
 
   /* 처음부터: 전원이 각자의 자리에서 회의실로 걸어 나온다 */
@@ -2375,6 +2369,8 @@
     S.choice = null;
     S.stampT = 0;
     S.cheerUntil = 0;
+    S.exec = false; S.execT = 0; S.execIdx = 0;
+    if (CAST.dir) { CAST.dir.exec = false; }
     S.notes = [];
     S.beat = null;
     S.speaker = null;
@@ -2422,6 +2418,8 @@
     S.choice = null;
     S.stampT = 0;
     S.cheerUntil = 0;
+    S.exec = false; S.execT = 0; S.execIdx = 0;
+    if (CAST.dir) { CAST.dir.exec = false; }
     confetti.length = 0;
     var cA = $('choiceA'), cB = $('choiceB');
     if (cA) { cA.disabled = false; }
@@ -2447,22 +2445,29 @@
     if (dg && !dg.vacant) {
       bubbleShow(dg, L.ack, dg.name);
       S.speaker = 'dir';
-      setSpeaker(dg.name);
+      setSpeaker(dg.name + ' · 터치라인');
+      /* 결재 직후 무리뉴가 직접 터치라인(전술 지휘 구역)으로 내려간다 */
+      dg.exec = true;
+      dg.path = [[11.9, 15.3], [9.6, 16.9]];
+      S.exec = true;
+      S.execT = 4.6;
+      S.execIdx = 0;
     } else {
       bubbleShow(CAST.owner, L.owner, '구단주 이투니');
       S.speaker = 'owner';
       setSpeaker('구단주 이투니');
+      S.exec = false;
     }
     setSubtitle('구단주 이투니 — ' + L.owner);
     addNote(5, '구단주 이투니', L.owner, true);
-    addNote(5, dg && !dg.vacant ? dg.name : '총괄 디렉터', L.ack, true);
+    addNote(5, dg && !dg.vacant ? dg.name : '감독 (공석)', L.ack, true);
     S.cheerUntil = S.clock + 5.2;
     setProgress(1);
     var cA = $('choiceA'), cB = $('choiceB');
     if (cA) { cA.disabled = true; }
     if (cB) { cB.disabled = true; }
     var bd = $('badgeText');
-    if (bd) { bd.textContent = '5단계 · ' + L.badge; }
+    if (bd) { bd.textContent = '5단계 · ' + L.badge + (dg && !dg.vacant ? ' · 터치라인 지휘' : ''); }
     var bdg = $('badge');
     if (bdg && bdg.classList) { bdg.classList.add('done'); }
     showDecided(opt);
@@ -2516,6 +2521,8 @@
     S.choice = null;
     S.stampT = 0;
     S.cheerUntil = 0;
+    S.exec = false; S.execT = 0; S.execIdx = 0;
+    if (CAST.dir) { CAST.dir.exec = false; }
     S.speaker = null;
     confetti.length = 0;
     hideDecision();
@@ -2552,15 +2559,26 @@
      8.5 자유 협업 모드 — 파티션 사이를 오가며 팀별 협업
      ========================================================= */
   var COLLAB = [
-    { ids: ['tact', 'data'],  spots: [[9.45, 4.7], [10.95, 4.7]],   tag: '전술 ↔ 데이터', text: '아스널전 xG 데이터 공유', dur: 9 },
-    { ids: ['tact', 'data', 'scout'], spots: [[9.3, 4.4], [10.7, 4.4], [10.0, 3.35]], tag: '전술·데이터·스카우팅', text: '아스널 빌드업 압박 지점 3인 검토', dur: 10 },
-    { ids: ['scout', 'trans'], spots: [[20.6, 7.6], [21.9, 8.5]],   tag: '스카우팅 ↔ 이적', text: '겨울 보강 후보 3명 압축', dur: 8.5 },
-    { ids: ['med', 'tact'],   spots: [[7.2, 6.6], [8.3, 5.6]],     tag: '의무 ↔ 전술', text: '주전 체력 체크 완료', dur: 9 },
-    { ids: ['dir', 'hr'],     spots: [[7.3, 9.4], [8.4, 10.3]],   tag: '디렉터 ↔ 인사팀', text: '후보자 인사 파일 검토', dur: 9.5 },
-    { ids: ['data', 'press'], spots: [[16.6, 5.4], [17.9, 4.6]],   tag: '데이터 ↔ 기자', text: '공개용 지표 정리', dur: 8 },
-    { ids: ['red', 'tact'],   spots: [[18.5, 8.2], [17.4, 7.3]],   tag: '레드팀 ↔ 전술', text: '무리뉴 코멘트 반영', dur: 8.5 },
-    { ids: ['trans', 'dir'],  spots: [[19.9, 12.4], [21.1, 13.2]], tag: '이적 ↔ 디렉터', text: '미드필더 영입 예산 조율', dur: 9 },
-    { ids: ['scout', 'med'],  spots: [[19.6, 15.4], [20.9, 16.2]], tag: '스카우팅 ↔ 의무', text: '아스널 우측 풀백 부상 이력', dur: 8 }
+    { ids: ['tact', 'data'], spots: [[9.9, 6.55], [11.5, 6.6]], tag: '전술 ↔ 데이터', text: '아스널 압박 탈출 루트', dur: 10,
+      lines: [['tact', '아스널이 첫 패스에 바로 붙으면요?'], ['data', '옵션 3개 중에 2번이 제일 안전해요.'], ['tact', '그럼 2번 고정. 예쁜 빌드업은 다음 시즌에 ㅋㅋ']] },
+    { ids: ['scout', 'trans'], spots: [[19.6, 4.6], [20.8, 5.2]], tag: '스카우팅 ↔ 이적', text: '겨울 미드필더 후보 압축', dur: 9,
+      lines: [['scout', '그 미드필더, 발은 되는데 머리가 어떨까요?'], ['trans', '경고 누적 3번이요. 머리는… 글쎄요 ㅋㅋ'], ['scout', '그럼 다음 후보 보죠.']] },
+    { ids: ['press', 'data'], spots: [[19.4, 8.6], [20.6, 9.2]], tag: '기자 ↔ 데이터', text: '공개용 지표 정리', dur: 9,
+      lines: [['press', '이 숫자 그대로 쓰면 기사 되나요?'], ['data', '쓰세요. 대신 “출처: 데이터팀” 한 줄만요 ㅋㅋ']] },
+    { ids: ['dir', 'hr'], spots: [[6.9, 9.8], [6.9, 11.6]], tag: '무리뉴 ↔ 인사팀', text: '감독 공석 대비 인사 파일', dur: 9.5,
+      lines: [['dir', '내가 나가면 누구 데려올 생각이죠?'], ['hr', '감독님, 그런 농담은 채용 공고에 안 씁니다 ㅋㅋ'], ['dir', '농담이 아니었는데.']] },
+    { ids: ['trans', 'red'], spots: [[19.3, 10.6], [20.4, 11.2]], tag: '이적 ↔ 레드팀', text: '영입 리스크 검증', dur: 9,
+      lines: [['trans', '이 선수, 가격은 딱 맞아요.'], ['red', '부상 이력이 딱 안 맞는데요 ㅋㅋ']] },
+    { ids: ['tact', 'press'], spots: [[12.0, 6.55], [13.6, 6.5]], tag: '전술 ↔ 기자', text: '아스널전 메시지 조율', dur: 9,
+      lines: [['press', '인터뷰에서 뭐라고 할까요?'], ['tact', '“책임은 내게 있다”만 세 번 쓰세요.']] },
+    { ids: ['scout', 'med'], spots: [[7.4, 6.6], [7.4, 7.35]], tag: '스카우팅 ↔ 의무', text: '아스널 우측 풀백 부상 이력', dur: 9,
+      lines: [['scout', '저 풀백, 후반에 꼭 올라와요.'], ['med', '그럼 후반에 다리 붙잡히는 거죠 ㅋㅋ']] },
+    { ids: ['med', 'scout'], cafe: true, spots: [[20.2, 16.2], [21.3, 16.1]], tag: '☕ 카페 · 의무 ↔ 스카우팅', text: '하위선 커피 내기', dur: 15,
+      lines: [['med', '야, 하위선 오늘 커피 쏜다는데?'], ['scout', '당연하지. 백패스 하나로 10연승 날렸는데 ㅋㅋ'], ['med', '조용히 해, 저기 감독님 온다.'], ['scout', '커피 세 잔이요, 감독님 거까지 ㅋㅋ']] },
+    { ids: ['data', 'press', 'red'], cafe: true, spots: [[23.4, 13.9], [24.2, 15.0], [23.4, 16.0]], tag: '☕ 카페 · 데이터 ↔ 기자 ↔ 레드팀', text: '쿠르투아 차례 썰', dur: 16,
+      lines: [['press', '감독님 인터뷰 보셨어요? 내년엔 쿠르투아 차례래요 ㅋㅋ'], ['data', 'VAR이 다이빙이라고? 그 각도에서 뛰어내린 것도 재능인데.'], ['red', '웃을 때가 아니야. 벨링엄 리그 징계다.'], ['press', '그래서 오늘 커피는 하위선이 쏘는 걸로.']] },
+    { ids: ['tact', 'trans'], cafe: true, spots: [[24.2, 17.3], [24.2, 18.1]], tag: '☕ 카페 · 전술 ↔ 이적', text: '커피 값으로 미드필더', dur: 14,
+      lines: [['trans', '커피 한 잔에 미드필더 하나 데려와 줄 수 있어요?'], ['tact', '그럼 난 에스프레소 두 잔에 센터백.'], ['trans', '예산 안에서요 ㅋㅋ'], ['tact', '그럼 컵라면이나 먹자.']] }
   ];
 
   var collab = { idx: 0, phase: 'walk', t: 0, g: null, bubbleOn: false };
@@ -2574,6 +2592,7 @@
   function zoneAt(pt){
     for (var i = 0; i < ZONES.length; i++) {
       var z = ZONES[i];
+      if (z.open) { continue; }
       if (pt[0] >= z.x && pt[0] <= z.x + z.w && pt[1] >= z.y && pt[1] <= z.y + z.d) { return z; }
     }
     return null;
@@ -2590,6 +2609,28 @@
     if (d.axis === 'v') { return [d.at - 0.75, (d.a + d.b) / 2]; }
     return [(d.a + d.b) / 2, d.at - 0.75];
   }
+  function segHitsTable(a, b, pad){
+    pad = (pad === undefined) ? 0.3 : pad;
+    var x0 = TABLE.x - pad, x1 = TABLE.x + TABLE.w + pad, y0 = TABLE.y - pad, y1 = TABLE.y + TABLE.d + pad;
+    for (var i = 0; i <= 24; i++) {
+      var t = i / 24, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+      if (x > x0 && x < x1 && y > y0 && y < y1) { return true; }
+    }
+    return false;
+  }
+  function routeVia(a, b){
+    if (!segHitsTable(a, b)) { return [b]; }
+    var pd = 0.75, best = null, bestD = 1e9;
+    var cs = [[TABLE.x - pd, TABLE.y - pd], [TABLE.x + TABLE.w + pd, TABLE.y - pd],
+              [TABLE.x - pd, TABLE.y + TABLE.d + pd], [TABLE.x + TABLE.w + pd, TABLE.y + TABLE.d + pd]];
+    for (var i = 0; i < 4; i++) {
+      var c = cs[i];
+      if (segHitsTable(a, c, 0.12) || segHitsTable(c, b, 0.12)) { continue; }
+      var dd = dist(a, c) + dist(c, b);
+      if (dd < bestD) { bestD = dd; best = [c, b]; }
+    }
+    return best || [b];
+  }
   function walkTo(c, target){
     if (!c) { return; }
     var pts = [];
@@ -2599,7 +2640,10 @@
     if (zs) { pts.push(doorOut(zs)); }
     if (zt) { pts.push(doorOut(zt), doorIn(zt)); }
     pts.push(target);
-    c.path = pts;
+    /* 테이블을 가로지르는 직선 구간은 모서리로 우회 */
+    var out = [c.pos];
+    for (var i = 0; i < pts.length; i++) { out = out.concat(routeVia(out[out.length - 1], pts[i])); }
+    c.path = out.slice(1);
   }
   function faceEachOther(a, b){
     if (!a || !b) { return; }
@@ -2673,6 +2717,7 @@
         collab.phase = 'talk';
         collab.t = 0;
         collab.bubbleOn = true;
+        collab.sayIdx = -1;
         if (mem.length > 1) { faceGroup(mem); }
       }
     } else if (collab.phase === 'talk') {
@@ -2716,7 +2761,7 @@
     var p = P(c.pos[0], c.pos[1], 2.32);
     ctx.save();
     ctx.globalAlpha = clamp(alpha, 0, 1);
-    var font = 10.5;
+    var font = 10.2;
     ctx.font = '800 ' + font + 'px ' + FONT;
     var tw = ctx.measureText(text).width;
     var w = Math.min(tw + 18, W - 16), h = 21;
@@ -2797,6 +2842,20 @@
       updateNoteFx(dt);
     }
 
+    /* 결재 후 — 무리뉴 감독 터치라인 지휘 (모션 + 대사 반복) */
+    if (S.mode === 'meeting' && S.exec && S.approved) {
+      var dc = CAST.dir;
+      if (dc && !dc.vacant) {
+        S.execT -= dt * Math.max(1, S.speed);
+        if (S.execT <= 0 && !dc.walking) {
+          var cl = TOUCH_LINES[S.choice || 'A'];
+          bubbleShow(dc, cl[S.execIdx % cl.length], dc.name + ' · 터치라인');
+          S.execIdx++;
+          S.execT = 6.6;
+        }
+      }
+    }
+
     /* 카메라 추적 */
     if (cam.follow) {
       var sp = CAST[S.speaker];
@@ -2866,6 +2925,7 @@
     drawZoneFloors();
     drawRug();
     drawFloorArt();
+    drawPitch();
 
     /* 깊이 정렬 */
     var items = [];
@@ -2881,6 +2941,12 @@
       }
       items.push({ z: 0.2 + i * 0.01, f: (function(z){ return function(){ drawZoneProps(z); }; })(zd) });
     }
+
+    /* 카페테리아 가구 (깊이 정렬) */
+    for (i = 0; i < CAFE.tables.length; i++) {
+      (function(t){ items.push({ z: t.x + t.y + 0.6, f: function(){ drawCafeTable(t); } }); })(CAFE.tables[i]);
+    }
+    (function(cf){ items.push({ z: cf.x + cf.w / 2 + cf.y + cf.d / 2, f: function(){ drawCafeCounter(cf); } }); })(CAFE.counter);
 
     /* 오픈 플랜 벽면 스크린 · 큐비클 파티션 */
     items.push({ z: 0.14, f: drawTacticalWall });
@@ -2917,7 +2983,13 @@
       if (m0) {
         var dur = collab.g.dur || 8;
         var a = Math.min(1, Math.min(collab.t * 2.2, (dur - collab.t) * 2.2));
-        miniBubble(m0.c, collab.g.text, clamp(a, 0, 1), m0.c.accent);
+        var speaker = m0.c, line = collab.g.text;
+        if (collab.g.lines && collab.g.lines.length) {
+          var li = Math.floor(collab.t / 2.9) % collab.g.lines.length;
+          var lw = byId(collab.g.lines[li][0]);
+          if (lw && !lw.vacant) { speaker = lw; line = lw.short + ' · ' + collab.g.lines[li][1]; }
+        }
+        miniBubble(speaker, line, clamp(a, 0, 1), speaker.accent);
       }
     } else if (S.mode === 'meeting' && MINI.on && MINI.c) {
       var ma = Math.min(1, Math.min((3.4 - MINI.t) * 2.4, MINI.t * 2.4));
@@ -3277,6 +3349,7 @@
   /* ---------- 유리 파티션 ---------- */
   function zonePanels(z){
     var out = [];
+    if (z.open) { return out; }
     function add(axis, at, a, b){
       var doors = z.doors || [];
       var cuts = [[a, b]];
@@ -3565,6 +3638,125 @@
     }
   }
 
+  /* ---------- 카페테리아 · 터치라인 ---------- */
+  var CAFE = {
+    counter: { x: 25.5, y: 14.0, w: 1.3, d: 4.4, h: 1.06 },
+    tables: [ { x: 19.9, y: 14.9, r: 0.78 }, { x: 22.9, y: 14.9, r: 0.78 }, { x: 21.4, y: 17.6, r: 0.78 } ],
+    stools: [ [24.85, 15.0], [24.85, 16.4], [24.85, 17.8] ]
+  };
+
+  function drawCafeTable(t){
+    var cx = t.x, cy = t.y;
+    /* 스툴 의자 (바깥쪽) */
+    drawChair(cx - 0.15, cy - 1.05, '#5a3a22', false, true);
+    /* 테이블 다리 · 상판 */
+    isoBox(cx - 0.12, cy - 0.12, 0.24, 0.24, 0.72, 0, '#2a1c12', '#1c120c', '#150d08');
+    var base = P(cx, cy, 0.74);
+    ctx.fillStyle = '#3a2617';
+    ell(ctx, base.x, base.y, cam.S * 0.05, cam.S * 0.03); ctx.fill();
+    var top = P(cx, cy, 0.78);
+    var R = t.r * 1.2247 * cam.S;
+    ctx.save(); ctx.translate(top.x, top.y); ctx.scale(1, 0.5773);
+    var rg = ctx.createRadialGradient(-R * 0.25, -R * 0.3, R * 0.1, 0, 0, R);
+    rg.addColorStop(0, '#8a5f38'); rg.addColorStop(0.6, '#6a4527'); rg.addColorStop(1, '#4a2f1a');
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fillStyle = rg; ctx.fill();
+    ctx.lineWidth = Math.max(1, R * 0.03); ctx.strokeStyle = 'rgba(255,220,170,.35)';
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.96, 0, TAU); ctx.stroke();
+    ctx.restore();
+    /* 컵 두 개 */
+    var c1 = P(cx - 0.22, cy + 0.12, 0.84), c2 = P(cx + 0.24, cy - 0.06, 0.84);
+    for (var i = 0; i < 2; i++) {
+      var cp = i ? c2 : c1;
+      ctx.fillStyle = '#f2efe8';
+      ell(ctx, cp.x, cp.y, cam.S * 0.055, cam.S * 0.055); ctx.fill();
+      ctx.fillStyle = '#4a2c17';
+      ell(ctx, cp.x, cp.y - cam.S * 0.004, cam.S * 0.036, cam.S * 0.036); ctx.fill();
+    }
+    /* 펜던트 조명 */
+    var lamp = P(cx, cy, 2.55);
+    ctx.strokeStyle = 'rgba(255,220,170,.35)';
+    ctx.lineWidth = Math.max(1, cam.S * 0.02);
+    ctx.beginPath(); ctx.moveTo(lamp.x, lamp.y - cam.S * 1.4); ctx.lineTo(lamp.x, lamp.y - cam.S * 0.12); ctx.stroke();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    var lg = ctx.createRadialGradient(lamp.x, lamp.y, 0, lamp.x, lamp.y, cam.S * 0.85);
+    lg.addColorStop(0, 'rgba(255,196,110,.42)'); lg.addColorStop(1, 'rgba(255,196,110,0)');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(lamp.x, lamp.y, cam.S * 0.85, 0, TAU); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = '#ffd48a';
+    ell(ctx, lamp.x, lamp.y, cam.S * 0.11, cam.S * 0.06); ctx.fill();
+  }
+
+  function drawCafeCounter(cf){
+    isoBox(cf.x, cf.y, cf.w, cf.d, cf.h, 0, '#7a5432', '#4a3120', '#332114');
+    /* 상판 하이라이트 */
+    var a = P(cf.x, cf.y, cf.h), b = P(cf.x + cf.w, cf.y, cf.h), c = P(cf.x + cf.w, cf.y + cf.d, cf.h), d = P(cf.x, cf.y + cf.d, cf.h);
+    poly([a, b, c, d], null, 'rgba(255,214,150,.45)', 1.2);
+    /* 에스프레소 머신 */
+    isoBox(cf.x + 0.18, cf.y + 0.5, 0.9, 0.7, 0.62, cf.h, '#c9ccd2', '#8f959c', '#6d737a');
+    var mp = P(cf.x + 0.63, cf.y + 0.85, cf.h + 0.68);
+    ctx.fillStyle = 'rgba(255,110,90,.85)';
+    ell(ctx, mp.x, mp.y, cam.S * 0.035, cam.S * 0.035); ctx.fill();
+    /* 컵 진열 */
+    for (var k = 0; k < 4; k++) {
+      var up = P(cf.x + 0.35 + k * 0.18, cf.y + 2.4, cf.h + 0.08);
+      ctx.fillStyle = 'rgba(245,240,230,.9)';
+      ell(ctx, up.x, up.y, cam.S * 0.045, cam.S * 0.03); ctx.fill();
+    }
+    /* 메뉴 보드 */
+    var m1 = P(cf.x + 0.25, cf.y + 3.1, cf.h + 0.1), m2 = P(cf.x + 0.95, cf.y + 3.1, cf.h + 0.1);
+    var m3 = P(cf.x + 0.95, cf.y + 3.1, cf.h + 0.62), m4 = P(cf.x + 0.25, cf.y + 3.1, cf.h + 0.62);
+    poly([m1, m2, m3, m4], 'rgba(20,14,10,.9)', 'rgba(255,200,130,.55)', 1);
+    /* 바 스툴 */
+    for (var i = 0; i < CAFE.stools.length; i++) {
+      var st = CAFE.stools[i], sp = P(st[0], st[1], 0.62);
+      ctx.strokeStyle = '#8a8f96';
+      ctx.lineWidth = Math.max(1, cam.S * 0.03);
+      ctx.beginPath(); ctx.moveTo(sp.x, sp.y + cam.S * 0.5); ctx.lineTo(sp.x, sp.y); ctx.stroke();
+      ctx.fillStyle = '#c07c46';
+      ell(ctx, sp.x, sp.y, cam.S * 0.11, cam.S * 0.07); ctx.fill();
+    }
+  }
+
+  function drawPitch(){
+    var x0 = 7.2, x1 = 17.8, y0 = 15.6, y1 = 19.2;
+    var a = P(x0, y0, 0.018), b = P(x1, y0, 0.018), c = P(x1, y1, 0.018), d = P(x0, y1, 0.018);
+    var g = ctx.createLinearGradient(a.x, a.y, c.x, c.y);
+    g.addColorStop(0, '#175533'); g.addColorStop(0.55, '#104327'); g.addColorStop(1, '#0a301c');
+    poly([a, b, c, d], g, 'rgba(180,255,210,.42)', 1.3);
+    withTop(0.03, function(){
+      var m = 0.32;
+      ctx.strokeStyle = 'rgba(232,255,240,.55)';
+      ctx.lineWidth = 1.6 / cam.S;
+      ctx.strokeRect(x0 + m, y0 + m, (x1 - x0) - m * 2, (y1 - y0) - m * 2);
+      ctx.beginPath(); ctx.moveTo((x0 + x1) / 2, y0 + m); ctx.lineTo((x0 + x1) / 2, y1 - m); ctx.stroke();
+      ctx.beginPath(); ctx.arc((x0 + x1) / 2, (y0 + y1) / 2, 0.85, 0, TAU); ctx.stroke();
+      /* 기술 구역 (터치라인) */
+      ctx.setLineDash([0.22, 0.16]);
+      ctx.strokeStyle = 'rgba(255,255,255,.7)';
+      ctx.strokeRect(x0 + 0.5, y0 + 0.45, 2.6, (y1 - y0) - 0.9);
+      ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(255,255,255,.35)';
+      ctx.strokeRect(x0 + 0.5, y1 - 0.35, (x1 - x0) - 1.0, 0.22);
+    });
+    /* 전술 마그넷 (선수 배치) */
+    var dots = [[9.9,16.9,'#FFE08A'],[11.2,17.2,'#FFE08A'],[12.5,16.7,'#FFE08A'],[14.2,17.3,'#FFE08A'],
+                [10.6,18.3,'#7FD8FF'],[12.2,18.4,'#7FD8FF'],[14.0,18.2,'#7FD8FF'],[15.4,17.6,'#FF8B93']];
+    for (var i = 0; i < dots.length; i++) {
+      var p = P(dots[i][0], dots[i][1], 0.06);
+      var pulse = 1 + Math.sin(S.clock * 2.2 + i) * 0.1;
+      ctx.fillStyle = dots[i][2];
+      ell(ctx, p.x, p.y, cam.S * 0.075 * pulse, cam.S * 0.045 * pulse); ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1; ctx.stroke();
+    }
+    /* 벤치 */
+    isoBox(12.8, 18.55, 3.0, 0.55, 0.5, 0, '#dfe9f5', '#a9b8cc', '#8595ab');
+    for (var k = 0; k < 3; k++) {
+      var bp = P(13.4 + k * 0.9, 18.8, 0.56);
+      ctx.fillStyle = 'rgba(20,40,60,.8)';
+      ell(ctx, bp.x, bp.y, cam.S * 0.09, cam.S * 0.05); ctx.fill();
+    }
+  }
+
   /* ---------- 골드 라운드 러그 ---------- */
   function drawRug(){
     var c = P(TABLE.x + TABLE.w / 2, TABLE.y + TABLE.d / 2, 0.012);
@@ -3750,16 +3942,18 @@
   }
 
   /* ---------- 책상 ---------- */
-  function drawChair(cx, cy, color, tall){
+  function drawChair(cx, cy, color, tall, flip){
     var base = tall ? 1.16 : 0.9;
+    var by = flip ? cy + 0.21 : cy - 0.32;
     isoBox(cx - 0.32, cy - 0.28, 0.64, 0.58, 0.11, 0.36, shade(color, 1.35), shade(color, 0.8), shade(color, 0.6));
-    isoBox(cx - 0.32, cy - 0.32, 0.64, 0.11, base - 0.4, 0.44, shade(color, 1.2), shade(color, 0.7), shade(color, 0.5));
+    isoBox(cx - 0.32, by, 0.64, 0.11, base - 0.4, 0.44, shade(color, 1.2), shade(color, 0.7), shade(color, 0.5));
     isoBox(cx - 0.05, cy - 0.24, 0.1, 0.1, 0.4, 0, '#0b1524', '#080f1a', '#060c14');
   }
 
   function drawDesk(d){
     var cx = d.x + d.w / 2;
-    if (d.side === 'left') { drawChair(d.x - 0.55, d.y + d.d / 2, d.color, false); }
+    if (d.chair === 'top') { drawChair(cx, d.y - 0.55, d.color, false, true); }
+    else if (d.side === 'left') { drawChair(d.x - 0.55, d.y + d.d / 2, d.color, false); }
     else { drawChair(cx, d.y + d.d + 0.5, d.color, d.kind === 'owner'); }
 
     isoBox(d.x, d.y, d.w, d.d, d.h, 0, shade(d.color, 1.32), shade(d.color, 0.78), shade(d.color, 0.56));
@@ -3854,7 +4048,7 @@
 
   function drawMonitor(d){
     var cx = d.x + d.w * 0.5;
-    var my = d.y + d.d * 0.24;
+    var my = d.y + d.d * (d.mon === 'far' ? 0.76 : 0.24);
     var w = Math.min(0.95, d.w * 0.52);
     var z0 = d.h + 0.12;
     var z1 = z0 + Math.min(0.66, d.h * 0.66);
@@ -3931,7 +4125,7 @@
     var u = cam.S;
     var fp = P(c.pos[0], c.pos[1], 0);
     var fx = fp.x, fy = fp.y;
-    var speaking = !!(S.beat && !S.beat.waiting && S.beat.b.who === c.id) || (S.decision && c.id === 'dir');
+    var speaking = !!(S.beat && !S.beat.waiting && S.beat.b.who === c.id) || (S.decision && c.id === 'dir') || (S.exec && c.id === 'dir');
     var cheering = S.clock < S.cheerUntil;
     var walkPhase = c.walking ? Math.sin(c.step * 2.2) : 0;
     var bob = c.walking
@@ -4049,6 +4243,7 @@
       armL = 0.2;
     }
     if (cheering) { armR = 2.35; armL = 2.35; }
+    else if (S.exec && c.id === 'dir') { armR = 2.25; armL = 0.55; }
 
     function arm(side, ang){
       ctx.save();
@@ -4483,6 +4678,8 @@
     S: S, cam: cam, CAST: CAST, BEATS: BEATS, PHASES: PHASES, ZONES: ZONES, SEATS: SEATS, ROOM: ROOM, TABLE: TABLE,
     ROLES: ROLES, PEOPLE: PEOPLE, PLAYERS: PLAYERS, roster: roster,
     CUBICLES: CUBICLES, COLLAB: COLLAB, HR_MGR: HR_MGR, collab: collab, PORTRAITS: PORTRAITS,
+    CAFE: CAFE, TOUCH_LINES: TOUCH_LINES, ISO_X: ISO_X, ISO_Y: ISO_Y,
+    P: function(x, y, z){ var q = P(x, y, z); return [q.x, q.y]; },
     update: update, render: render, layout: layout, boot: boot,
     goPhase: goPhase, startBeat: startBeat, approve: approve, decide: decide, resetMeeting: resetMeeting,
     setPaused: setPaused, toggleView: toggleView, openNotes: openNotes, setMode: setMode,
