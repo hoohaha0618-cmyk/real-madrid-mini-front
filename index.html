@@ -775,13 +775,13 @@
     { id: 'hr', name: '👔 인사팀실', dot: MINT,
       x: 0, y: 12.2, w: 6.0, d: 4.6, accent: MINT, floor: 'rgba(37,208,165,.17)', rail: '#6FC9AF',
       doors: [ { axis: 'v', at: 6.0, a: 13.6, b: 14.6 } ] },
-    { id: 'cafe', name: '☕ 카페테리아', dot: AMBER, exterior: ['n'],
+    { id: 'cafe', name: '☕ 카페테리아', dot: AMBER,
       x: 20.9, y: 0.6, w: 10.7, d: 6.4, accent: AMBER, floor: 'rgba(255,176,58,.22)', rail: '#E0B063',
       doors: [ { axis: 'v', at: 20.9, a: 4.2, b: 5.6 } ] },
-    { id: 'meet', name: '🗣️ 전략회의실', dot: SKY, big: true, exterior: ['e'],
+    { id: 'meet', name: '🗣️ 전략회의실', dot: SKY, big: true,
       x: 20.9, y: 12.6, w: 10.9, d: 8.6, accent: SKY, floor: 'rgba(90,167,255,.15)', rail: '#86B7E6',
       doors: [ { axis: 'v', at: 20.9, a: 14.4, b: 16.0 } ] },
-    { id: 'well', name: '🛋️ 웰니스룸', dot: VIOLET, exterior: ['e'],
+    { id: 'well', name: '🛋️ 웰니스룸', dot: VIOLET,
       x: 20.9, y: 8.2, w: 10.7, d: 3.4, accent: VIOLET, floor: 'rgba(139,123,255,.14)', rail: '#AFA2E6',
       doors: [ { axis: 'v', at: 20.9, a: 9.2, b: 10.6 } ] },
     { id: 'pitch', name: '⚽ 터치라인 · 지휘 구역', dot: MINT, open: true,
@@ -3621,7 +3621,8 @@
       ell(ctx, p.x + cam.S * 0.16 * s[2], p.y + cam.S * 0.06 * s[2], cam.S * 0.22 * s[2], cam.S * 0.12 * s[2]); ctx.fill();
     }
     /* 가로수 */
-    var trees = [[-3.9, 3.2], [-3.9, 10.5], [-3.9, 17.6], [8.0, -3.6], [15.2, -3.6], [24.0, -3.6], [31.0, -3.4]];
+    var trees = [[-5.2, -5.0], [ROOM.w + 5.0, -5.0], [-5.2, ROOM.d + 5.0], [ROOM.w + 5.0, ROOM.d + 5.0],
+                 [-5.4, 11.0], [ROOM.w + 5.2, 11.0]];
     for (var k = 0; k < trees.length; k++) {
       var tr = trees[k], tp = P(tr[0], tr[1], 0);
       ctx.fillStyle = 'rgba(122,94,60,.9)';
@@ -4035,6 +4036,7 @@
     g.addColorStop(0.82, 'rgba(198,230,244,.09)');
     g.addColorStop(1, 'rgba(160,208,234,.24)');
     poly([p1, p2, p3, p4], g);
+    poly([p1, p2, p3, p4], rgba(z.accent, 0.045));
     poly([p1, p2, p3, p4], null, 'rgba(255,255,255,.5)', 1);
 
     /* 반사 하이라이트 */
