@@ -3286,6 +3286,7 @@
     items.push({ z: 44.0, f: drawWellBed });
     items.push({ z: 40.2, f: drawWellPoufs });
     items.push({ z: 42.4, f: drawWellLounge });
+    items.push({ z: 39.0, f: drawWellExtra });
 
     /* 카페테리아 가구 (깊이 정렬) */
     for (i = 0; i < CAFE.tables.length; i++) {
@@ -4142,7 +4143,19 @@
   }
 
   function drawZoneProps(z){
-    if (z.id === 'owner') { drawTrophyShelf(); drawWallArt(0.07, 0.22, 1.24, GOLD, 1.30, 2.50); }
+    if (z.id === 'owner') {
+      drawTrophyShelf(); drawWallArt(0.07, 0.22, 1.24, GOLD, 1.30, 2.50);
+      /* 집무실 소파 코너 */
+      drawSofa(5.45, 2.35, 2.15, 0.90, '#E3D2B4', 's');
+      var ot = P(6.55, 1.80, 0.40);
+      isoBox(6.48, 1.73, 0.14, 0.14, 0.36, 0, '#D8BE95', '#C4A87D', '#AE9167');
+      var OR = 0.45 * 1.2247 * cam.S;
+      ctx.save(); ctx.translate(ot.x, ot.y); ctx.scale(1, 0.5773);
+      var org = ctx.createRadialGradient(0, 0, OR * 0.2, 0, 0, OR);
+      org.addColorStop(0, '#FFFFFF'); org.addColorStop(1, '#EDE2CE');
+      ctx.beginPath(); ctx.arc(0, 0, OR, 0, TAU); ctx.fillStyle = org; ctx.fill();
+      ctx.restore();
+    }
     else if (z.id === 'dir') { drawDirProps(); }
     else if (z.id === 'meet') { drawMeetProps(); }
   }
@@ -4371,13 +4384,15 @@
       ctx.fillStyle = ['#D9C7A6', '#BFD8C6', '#E4C9A8', '#CBD8E6', '#DCC6D8'][k % 5];
       ctx.fillRect(jp.x - cam.S * 0.04, jp.y - cam.S * 0.14, cam.S * 0.08, cam.S * 0.14);
     }
-    /* 메뉴 보드 (북쪽 벽면 유리 앞) */
-    var m = wallPanelN(27.10, 29.90, 1.55, 2.25, 'rgba(60,48,34,.88)', 'rgba(214,178,118,.75)', 1.2);
-    ctx.strokeStyle = 'rgba(255,236,200,.55)';
-    ctx.lineWidth = 1;
-    for (var r = 1; r <= 3; r++) {
-      var la = m.Q(0.08, 0.2 * r), lb = m.Q(0.74, 0.2 * r);
-      ctx.beginPath(); ctx.moveTo(la.x, la.y); ctx.lineTo(lb.x, lb.y); ctx.stroke();
+    /* 카페 화분 */
+    drawPlant(21.95, 11.75, 0.85, '#E7DAC6');
+    drawPlant(31.10, 6.60, 0.8, '#DCE8DC');
+    /* 케이크·잼 진열 (카운터 위) */
+    for (var dk = 0; dk < 3; dk++) {
+      var jp = P(30.35 + dk * 0.28, 9.40, 1.16);
+      ctx.fillStyle = ['#F2C6D2', '#E8D3A8', '#C9DDBF'][dk % 3];
+      ell(ctx, jp.x, jp.y, cam.S * 0.05, cam.S * 0.035); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 0.8; ctx.stroke();
     }
   }
 
@@ -4391,6 +4406,22 @@
   }
 
   /* 웰니스룸 릴랙스 체어 (남쪽 두 자리) */
+  function drawWellExtra(){
+    /* 타월 선반 */
+    isoBox(21.75, 17.10, 0.55, 1.30, 1.55, 0, '#F6FAF2', '#DFE7DA', '#C7D3C3');
+    for (var i = 0; i < 3; i++){
+      var tp = P(21.95, 17.35 + i * 0.38, 0.55 + i * 0.32);
+      ctx.fillStyle = ['#BFE3D4', '#F3E6C8', '#CFE0EE'][i % 3];
+      ell(ctx, tp.x, tp.y, cam.S * 0.13, cam.S * 0.07); ctx.fill();
+    }
+    /* 정수기 */
+    isoBox(30.95, 13.05, 0.6, 0.6, 1.15, 0, '#F4F8FC', '#DCE5EE', '#C4CFDA');
+    ctx.fillStyle = 'rgba(120,180,230,.55)';
+    var wp = P(31.25, 13.35, 1.05);
+    ell(ctx, wp.x, wp.y, cam.S * 0.12, cam.S * 0.1); ctx.fill();
+    drawPlant(22.95, 20.90, 0.85, '#DCE8DC');
+  }
+
   function drawWellLounge(){
     for (var i = 0; i < 2; i++){
       var m = [22.9 + i * 2.85, 19.55];
@@ -4447,12 +4478,12 @@
     ctx.beginPath(); ctx.moveTo(top.x, top.y); ctx.lineTo(p.x, p.y); ctx.stroke();
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, cam.S * 0.6);
-    g.addColorStop(0, 'rgba(255,228,170,' + (hot ? '.9' : '.6') + ')');
-    g.addColorStop(0.55, 'rgba(255,214,140,.28)');
+    var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, cam.S * 0.42);
+    g.addColorStop(0, 'rgba(255,228,170,' + (hot ? '.55' : '.38') + ')');
+    g.addColorStop(0.55, 'rgba(255,214,140,.16)');
     g.addColorStop(1, 'rgba(255,206,120,0)');
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(p.x, p.y, cam.S * 0.6, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x, p.y, cam.S * 0.42, 0, TAU); ctx.fill();
     ctx.restore();
     ctx.fillStyle = '#C89A55';
     ell(ctx, p.x, p.y - cam.S * 0.05, cam.S * 0.1, cam.S * 0.075); ctx.fill();
@@ -4530,12 +4561,12 @@
     ell(ctx, b.x, b.y, cam.S * 0.14, cam.S * 0.08); ctx.fill();
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    var g = ctx.createRadialGradient(t.x, t.y, 0, t.x, t.y, cam.S * 0.95);
-    g.addColorStop(0, 'rgba(255,226,164,.85)');
-    g.addColorStop(0.5, 'rgba(255,212,140,.28)');
+    var g = ctx.createRadialGradient(t.x, t.y, 0, t.x, t.y, cam.S * 0.7);
+    g.addColorStop(0, 'rgba(255,226,164,.7)');
+    g.addColorStop(0.5, 'rgba(255,212,140,.2)');
     g.addColorStop(1, 'rgba(255,200,120,0)');
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(t.x, t.y, cam.S * 0.95, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(t.x, t.y, cam.S * 0.7, 0, TAU); ctx.fill();
     ctx.restore();
     ctx.fillStyle = '#F7E3B8';
     ctx.beginPath();
