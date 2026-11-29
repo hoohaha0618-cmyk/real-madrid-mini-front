@@ -3340,7 +3340,7 @@
 
     drawSpeakerRing();
     /* 아트리움 펜던트 */
-    drawPendant(16.1, 15.9, 3.05, true);
+    drawPendant(16.1, 15.9, 3.55, false);
     drawPendant(14.2, 14.7, 3.15, false);
     drawPendant(12.6, 9.1, 3.30, true);
     drawPendant(18.9, 6.9, 3.45, false);
@@ -4735,7 +4735,11 @@
         var a = (q - 1) * 0.5 + rnd;
         var ep = P(x + Math.cos(a) * off * 0.55, y, z + Math.sin(a) * off);
         ctx.fillStyle = greens[(i + q) % greens.length];
-        ell(ctx, ep.x, ep.y, cam.S * (0.11 + rnd * 0.07), cam.S * (0.075 + rnd * 0.05));
+        ell(ctx, ep.x, ep.y, cam.S * (0.15 + rnd * 0.09), cam.S * (0.1 + rnd * 0.06));
+        ctx.fill();
+        var ep2 = P(x + Math.cos(a + 1.1) * off * 0.5, y, z + Math.sin(a + 1.1) * off * 0.9);
+        ctx.fillStyle = greens[(i + q + 2) % greens.length];
+        ell(ctx, ep2.x, ep2.y, cam.S * (0.11 + rnd * 0.06), cam.S * (0.08 + rnd * 0.04));
         ctx.fill();
       }
     }
@@ -4836,9 +4840,9 @@
     isoBox(x, y, w, d, 0.34, LOUNGE.h + 0.03, '#C9A679', '#A8834F', '#8C6B3E');
     var by = (backAt === 's') ? (y + d - 0.22) : y;
     isoBox(x, by, w, 0.22, 0.74, LOUNGE.h + 0.03, '#D2B083', '#B08A55', '#946F42');
-    /* 팔걸이 */
-    isoBox(x - 0.02, by, 0.2, d - 0.08, 0.5, LOUNGE.h + 0.03, '#C4A171', '#A37E4C', '#886639');
-    isoBox(x + w - 0.18, by, 0.2, d - 0.08, 0.5, LOUNGE.h + 0.03, '#C4A171', '#A37E4C', '#886639');
+    /* 팔걸이 (낮게, 좌판 안쪽) */
+    isoBox(x + 0.02, by, 0.16, Math.max(0.3, d - 0.3), 0.34, LOUNGE.h + 0.36, '#C9A879', '#A8834F', '#8C6B3E');
+    isoBox(x + w - 0.18, by, 0.16, Math.max(0.3, d - 0.3), 0.34, LOUNGE.h + 0.36, '#C9A879', '#A8834F', '#8C6B3E');
     /* 등받이 라탄 결 */
     ctx.strokeStyle = 'rgba(110,78,40,.42)';
     ctx.lineWidth = 0.9;
@@ -4852,13 +4856,11 @@
     var n = Math.max(1, Math.round(w / 0.95));
     for (var i = 0; i < n; i++){
       var px = x + (w / n) * (i + 0.5);
-      var p = P(px, y + d * 0.5, LOUNGE.h + 0.4);
-      ctx.fillStyle = cus[i % cus.length];
-      ell(ctx, p.x, p.y, cam.S * 0.26, cam.S * 0.13); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1; ctx.stroke();
-      var p2 = P(px, by + 0.1, LOUNGE.h + 0.62);
-      ctx.fillStyle = (i % 2) ? '#EBC9A0' : c;
-      ell(ctx, p2.x, p2.y, cam.S * 0.2, cam.S * 0.12); ctx.fill();
+      var cw2 = Math.min(0.52, (w / n) * 0.72);
+      stepCushion(px - cw2 / 2, y + d * 0.34, cw2, 0.46, LOUNGE.h + 0.37, cus[i % cus.length]);
+      /* 등쿠션 */
+      var bpx = by + (backAt === 's' ? 0.02 : 0.16);
+      isoBox(px - cw2 / 2, bpx, cw2, 0.16, 0.42, LOUNGE.h + 0.46, shade(cus[(i + 1) % cus.length], 1.05), shade(cus[(i + 1) % cus.length], 0.9), shade(cus[(i + 1) % cus.length], 0.8));
     }
     /* 다리 */
     var lp = [[x + 0.12, y + 0.12], [x + w - 0.2, y + 0.12], [x + 0.12, y + d - 0.2], [x + w - 0.2, y + d - 0.2]];
