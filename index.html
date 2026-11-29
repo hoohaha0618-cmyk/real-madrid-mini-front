@@ -2259,7 +2259,7 @@
     cam.fw = { x: FOCUS_W.x, y: FOCUS_W.y, z: FOCUS_W.z };
 
     /* 기본 줌: 좁은 화면에서는 회의 테이블로 당겨서 본다 */
-    var z0 = (W < 620) ? 1.7 : 1;
+    var z0 = (W < 620) ? 1.45 : 1;
     cam.zoom = cam.targetZoom = z0;
     cam.follow = (z0 > 1.02);
     var vb0 = $('viewBtn');
@@ -2273,7 +2273,7 @@
     var fx = cam.ax, fy = cam.ay;
     if (cam.follow) {
       /* 앵커를 무대 중앙으로 옮기고 초점을 따라간다 */
-      fx = W / 2; fy = board.h + (H - board.h) * 0.60;
+      fx = W / 2; fy = board.h + (H - board.h) * 0.56;
     }
     cam.ox = fx - (cam.fw.x - cam.fw.y) * ISO_X * s + cam.px;
     cam.oy = fy - ((cam.fw.x + cam.fw.y) * ISO_Y - cam.fw.z) * s + cam.py;
