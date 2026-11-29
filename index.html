@@ -2403,7 +2403,7 @@
     var low = P(c.pos[0], c.pos[1], 0).y > board.h + (H - board.h) * 0.5;
     var by;
     if (low) {
-      by = clamp(P(c.pos[0], c.pos[1], 0).y + 14, bh + board.h + 20, H - 10);
+      by = clamp(P(c.pos[0], c.pos[1], 0).y + 14, bh + board.h + 20, H - bh - 10);
       if (bubbleEl.classList) { bubbleEl.classList.add('low'); }
       bubbleEl.style.transform = 'translate(' + Math.round(bx - bw / 2) + 'px,' + Math.round(by) + 'px)';
     } else {
