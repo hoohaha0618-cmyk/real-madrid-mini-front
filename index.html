@@ -4420,6 +4420,31 @@
     var wp = P(31.25, 13.35, 1.05);
     ell(ctx, wp.x, wp.y, cam.S * 0.12, cam.S * 0.1); ctx.fill();
     drawPlant(22.95, 20.90, 0.85, '#DCE8DC');
+    drawWellCurtain(24.20, 13.05, 16.35, '#CFE3D8');
+    drawWellCurtain(27.35, 13.05, 16.35, '#E3D6C6');
+  }
+
+  /* 웰니스룸 프라이버시 커튼 (베드 사이) */
+  function drawWellCurtain(x, y0, y1, tone){
+    var top = 2.55;
+    var p1 = P(x, y0, top), p2 = P(x, y1, top);
+    ctx.strokeStyle = 'rgba(150,132,104,.7)';
+    ctx.lineWidth = Math.max(1, cam.S * 0.022);
+    ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+    var n = 6;
+    for (var i = 0; i < n; i++){
+      var u0 = i / n, u1 = (i + 0.96) / n;
+      var a = P(x, lerp(y0, y1, u0), top), b = P(x, lerp(y0, y1, u1), top);
+      var c = P(x, lerp(y0, y1, u1), 0.28), d = P(x, lerp(y0, y1, u0), 0.28);
+      var g = ctx.createLinearGradient(a.x, a.y, d.x, d.y);
+      g.addColorStop(0, shade(tone, 1.08));
+      g.addColorStop(0.55, shade(tone, 0.98));
+      g.addColorStop(1, shade(tone, 0.88));
+      poly([a, b, c, d], g);
+      ctx.strokeStyle = 'rgba(255,255,255,.35)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+    }
   }
 
   function drawWellLounge(){
