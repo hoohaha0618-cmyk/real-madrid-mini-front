@@ -761,27 +761,30 @@
      ========================================================= */
   var ISO_X = 0.8660254, ISO_Y = 0.5;
   var ROOM = { w: 32, d: 22, wall: 4.5 };
-  var TABLE = { x: 2.00, y: 8.6, w: 4.9, d: 8.2, h: 1.42 };
+  var TABLE = { x: 2.00, y: 9.3, w: 4.9, d: 6.4, h: 1.42 };
   var FOCUS_W = { x: 4.45, y: 12.7, z: 1.15 };
 
   /* 팀 워크 포드 (마주 보는 2열 · 5+5 데스크) — 감독실 축소분만큼 동쪽으로 와이드 확장 */
   var POD = { x0: 9.90, dx: 3.04, w: 2.20, d: 1.25, yn: 1.70, ys: 3.90, ay: 1.10, by: 5.50 };
 
-  /* 왼쪽(서쪽) 라인: 구단주실 + 세로로 꽉 찬 전략회의실
-     동쪽(오른쪽) 라인: ☕🛋️ 통합 라운지 (카페 바 + 웰니스 휴게)
-     가운데·북동: ⚽ 무리뉴 감독석 + 팀 스튜디오 (벽 없이 하나로 트인 오픈 오피스) */
+  /* 왼쪽(서쪽) 라인: 구단주실 + 무리뉴 감독실 + 전략회의실 (감독실은 구단주실과 같은 크기)
+     동쪽(오른쪽) 라인: ☕🛋️ 통합 라운지 (카페 바 + 웰니스 휴게) · 북동: 👔 인사팀장실
+     가운데·북동: ⚽ 감독석 + 팀 스튜디오 (벽 없이 하나로 트인 오픈 오피스) */
   var ZONES = [
     { id: 'owner', name: '👑 이투니 구단주실', dot: GOLD, big: true,
       x: 0, y: 0, w: 8.6, d: 3.7, accent: GOLD, floor: 'rgba(255,214,120,.26)', rail: '#DDB268',
       doors: [ { axis: 'v', at: 8.6, a: 1.6, b: 2.9 } ] },
+    { id: 'dir', name: '⚽ 무리뉴 감독실', dot: GOLD, big: true,
+      x: 0, y: 3.7, w: 8.6, d: 3.7, accent: GOLD, floor: 'rgba(255,214,120,.24)', rail: '#DDB268',
+      doors: [ { axis: 'h', at: 7.4, a: 2.50, b: 4.00 }, { axis: 'v', at: 8.6, a: 5.30, b: 6.60 } ] },
     { id: 'meet', name: '🗣️ 전략회의실', dot: SKY, big: true,
-      x: 0, y: 3.7, w: 8.6, d: 18.0, accent: SKY, floor: 'rgba(90,167,255,.15)', rail: '#86B7E6',
-      doors: [ { axis: 'v', at: 8.6, a: 4.5, b: 6.1 }, { axis: 'v', at: 8.6, a: 18.7, b: 20.3 } ] },
+      x: 0, y: 7.4, w: 8.6, d: 14.3, accent: SKY, floor: 'rgba(90,167,255,.15)', rail: '#86B7E6',
+      doors: [ { axis: 'h', at: 7.4, a: 2.50, b: 4.00 }, { axis: 'v', at: 8.6, a: 18.7, b: 20.3 } ] },
     { id: 'studio', name: '⚽ 감독석 · 팀 스튜디오', dot: GOLD, big: true, open: true,
       x: 8.6, y: 0, w: 23.1, d: 5.8, accent: GOLD, floor: null, rail: '#DDB268',
       labelAt: [17.20, 0.62] },
-    { id: 'dir', name: '⚽ 무리뉴 감독실', dot: GOLD, big: true,
-      x: 26.30, y: 0, w: 5.30, d: 6.40, accent: GOLD, floor: 'rgba(255,214,120,.24)', rail: '#DDB268',
+    { id: 'hroff', name: '👔 인사팀장실', dot: MINT, big: true,
+      x: 26.30, y: 0, w: 5.30, d: 6.40, accent: MINT, floor: 'rgba(37,208,165,.13)', rail: '#8FD9C0',
       doors: [ { axis: 'v', at: 26.30, a: 4.05, b: 5.95 } ] },
     { id: 'lounge', name: '☕🛋️ 라운지', dot: AMBER, big: true,
       x: 23.20, y: 6.40, w: 8.50, d: 14.50, accent: AMBER, floor: 'rgba(255,196,120,.18)', rail: '#E0B063',
@@ -789,33 +792,41 @@
       doors: [ { axis: 'v', at: 23.20, a: 8.60, b: 10.00 }, { axis: 'v', at: 23.20, a: 15.80, b: 17.20 } ] }
   ];
 
-  /* 오픈 플랜 — 마주 보는 데스크 포드의 낮은 스파인 파티션 (벽 아님) */
-  var CUBICLES = [
-    { x1: 9.85, y1: 3.45, x2: 24.31, y2: 3.45, tone: '#8FD9C0' }
-  ];
+  /* 오픈 플랜 — 마주 보는 데스크 포드의 낮은 스파인 파티션 (벽 아님)
+     좌석 한 칸(데스크 5열)마다 따로 세운다. 각 세그먼트는 자기 열의 x 중심을 기준으로
+     깊이 정렬(item z = 중심 x + y)되므로 앞열 책상·의자·캐릭터보다 항상 먼저 그려지고,
+     높이는 얼굴을 가리지 않는 데스크 파티션 높이(0.42m)로 낮춘다. */
+  var CUBICLES = [];
+  (function(){
+    for (var ci = 0; ci < 5; ci++) {
+      var bx = POD.x0 + POD.dx * ci;
+      CUBICLES.push({ x1: bx + 0.07, y1: 3.42, x2: bx + POD.w - 0.07, y2: 3.42, h: 0.42, tone: '#8FD9C0' });
+    }
+  })();
 
   var SEATS = {
-    owner: [4.45, 17.75], dir: [4.45, 7.65],
-    tact: [1.35, 9.60], data: [1.35, 11.20], press: [1.35, 12.80], trans: [1.35, 14.40], ops: [1.35, 16.00],
-    scout: [7.55, 9.60], med: [7.55, 11.20], red: [7.55, 12.80], mkt: [7.55, 14.40], biz: [7.55, 16.00]
+    owner: [4.45, 16.50], dir: [4.45, 8.50],
+    tact: [1.35, 10.00], data: [1.35, 11.25], press: [1.35, 12.50], trans: [1.35, 13.75], ops: [1.35, 15.00],
+    scout: [7.55, 10.00], med: [7.55, 11.25], red: [7.55, 12.50], mkt: [7.55, 13.75], biz: [7.55, 15.00]
   };
 
-  /* ⚽ 무리뉴 감독 전용 동선 — 감독 데스크 ↔ 전술 스크린 ↔ 전략회의실 ↔ 중앙 스탠드 앞 */
+  /* ⚽ 무리뉴 감독 전용 동선 — 감독실 데스크 ↔ 전술 스크린 ↔ 전략회의실 ↔ 중앙 스탠드 앞 */
   var DIR_LANE = {
-    desk: [30.20, 2.45],
-    screen: [27.40, 3.60],
-    door: [25.80, 4.85],
-    south: [20.70, 6.85],
-    gate: [9.55, 6.90],
+    desk: [2.25, 6.05],
+    screen: [6.30, 4.60],
+    door: [8.75, 6.20],
+    south: [20.70, 6.90],
+    gate: [9.60, 6.90],
     hall: [20.70, 14.35],
     stand: [13.60, 14.35]
   };
   var DIR_LANE_BANDS = [
-    { x: 22.90, y: 0.20, w: 9.00, d: 6.10 },   /* 감독실 + 감독 앞 오픈 구역 */
-    { x: 26.20, y: 0.10, w: 5.60, d: 6.10 },   /* 유리 감독실 내부 */
+    { x: 0.00, y: 3.60, w: 8.75, d: 3.95 },    /* 감독실 내부 */
+    { x: 8.40, y: 5.30, w: 2.00, d: 2.40 },    /* 감독실 문 앞 */
     { x: 9.20, y: 5.85, w: 16.80, d: 2.70 },   /* 스튜디오 남측 전용 레인 */
     { x: 19.85, y: 5.90, w: 1.90, d: 9.10 },   /* 중앙 홀 수직 레인 */
-    { x: 9.20, y: 13.30, w: 11.50, d: 1.90 }   /* 스탠드 앞 작전 구역 */
+    { x: 9.20, y: 13.30, w: 11.50, d: 1.90 },  /* 스탠드 앞 작전 구역 */
+    { x: 8.55, y: 13.20, w: 2.90, d: 8.50 }    /* 회의실 남문 ~ 서측 오픈 통로 */
   ];
 
   /* =========================================================
@@ -839,9 +850,9 @@
       id: 'dir', name: '조제 무리뉴', short: '무리뉴', role: '감독 · 프런트 총괄 헤드', accent: GOLD,
       suit: '#242B3D', suit2: '#3A4560', skin: '#E7B48C', hair: '#9aa3ac', hairStyle: 'short', facial: 'stubble',
       crown: false, glasses: false, headset: false, spiky: false, coat: false, medal: false,
-      home: [30.20, 2.45], seat: SEATS.dir, route: [],
-      pos: [30.20, 2.45], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.14,
-        desk: { x: 29.05, y: 0.62, w: 2.30, d: 1.15, h: 1.20, color: '#A8895F', accent: GOLD, kind: 'dir' }
+      home: [2.25, 6.05], seat: SEATS.dir, route: [],
+      pos: [2.25, 6.05], path: [], walking: false, face: -1, step: 0, speed: 3.3, phase: 2.14,
+        desk: { x: 0.80, y: 4.30, w: 2.90, d: 1.25, h: 1.20, color: '#A8895F', accent: GOLD, kind: 'dir' }
     },
     tact: {
       id: 'tact', name: '최한글', short: '한글', role: '전술 분석', accent: VIOLET,
@@ -927,14 +938,14 @@
 
   var ORDER = ['owner', 'dir', 'tact', 'data', 'scout', 'med', 'press', 'trans', 'red', 'ops', 'mkt', 'biz'];
 
-  /* 가운데 오픈 공간 인사·면접 창구 — 인사팀장 송가람 (회의 발언은 하지 않고 인사·면접 역할) */
+  /* 👔 인사팀장실 — 손가람 인사팀장 전용 오피스 (인사 창구는 오픈 공간에 그대로) */
   var HR_MGR = {
-    id: 'hr', name: '송가람', short: '가람', role: '인사팀장 · 구단주 최측근', accent: MINT,
+    id: 'hr', name: '손가람', short: '가람', role: '인사팀장 · 구단주 최측근', accent: MINT,
     suit: '#12303f', suit2: '#1d4a5e', skin: '#F4D3B6', hair: '#241a16', hairStyle: 'bun',
     crown: false, glasses: false, headset: false, spiky: false, coat: true, medal: false, facial: 'none',
     accent2: '#0f4f45',
-    home: [18.65, 11.05], pos: [18.65, 11.05], path: [], walking: false, face: -1, step: 0, speed: 3.1, phase: 2.4,
-    desk: { x: 17.40, y: 9.30, w: 2.50, d: 1.10, h: 1.12, color: '#A8895F', accent: MINT, kind: 'hr' }
+    home: [28.80, 2.55], pos: [28.80, 2.55], path: [], walking: false, face: -1, step: 0, speed: 3.1, phase: 2.4,
+    desk: { x: 27.55, y: 0.95, w: 2.45, d: 1.10, h: 1.12, color: '#A8895F', accent: MINT, kind: 'hr' }
   };
 
   /* =========================================================
@@ -1146,7 +1157,7 @@
         '감독님이 영입을 원하면, 삭감할 연봉과 팔 선수를 같이 올려 주십시오. 그게 제 일입니다.',
         '티켓은 매진, 굿즈는 유니폼이 1위입니다. 이번 패배로 환불이 늘어도 연간 매출은 흔들리지 않습니다.'
       ] },
-    { id: 's_hr_garam', role: 'hr', cur: true, name: '송가람', short: '가람',
+    { id: 's_hr_garam', role: 'hr', cur: true, name: '손가람', short: '가람',
       age: 38, nat: '한국', tag: '구단주 직속 · 인사 총괄 수석', phil: '사람을 뽑는 일이 곧 전술이다. 구단의 그릇은 인선에서 결정된다.',
       career: '대기업 인사총괄과 스포츠구단 HR을 거쳐 구단주가 직접 영입한 인사 수석. 감독 인선·코칭스태프 계약·프런트 조직 개편을 총괄하며, 무리뉴 감독과 함께 구단주 최측근 핵심 임원으로 결재선에 나란히 선다. 연봉·대우는 감독급 임원 대우(전결 권한·법인카드·전용 오피스).',
       grade: '감독급 핵심 임원 대우 · 구단주 직속 전결권 · 연봉 상위 3인 이내(감독·단장과 동급)',
@@ -2155,10 +2166,12 @@
       if (p) { openHR(true, 'dossier', null, p.id); } else { openHR(true, 'roster'); }
       return;
     }
+    if (z.id === 'hroff') { openHR(true, 'roster'); return; }
     if (z.id === 'owner') { toast('👑 이투니 구단주실 — 구단주 이투니의 집무실'); return; }
     if (z.id === 'cafe') { toast('☕ 카페테리아 — 커피 한 잔, 수다 한 판 (자유 협업 모드에서 직원들이 내려옵니다)'); return; }
     if (z.id === 'well') { toast('🛋️ 웰니스룸 — 안마의자·리클라이너·수면 베드 (자유 협업 모드에서 힐링 타임)'); return; }
-    if (z.id === 'meet') { toast('🗣️ 전략회의실 — 12석 대형 테이블 · 전술 보드 · 통창 뷰'); }
+    if (z.id === 'meet') { toast('🗣️ 전략회의실 — 12석 대형 테이블 · 전술 보드 · 통창 뷰'); return; }
+    if (z.id === 'dir') { toast('⚽ 무리뉴 감독실 — 전술 스크린 · 트로피 캐비닛 · 구단주실 바로 아래'); }
   }
 
   function bindHRUI() {
@@ -3586,8 +3599,11 @@
       items.push({ z: 0.2 + i * 0.01, f: (function(z){ return function(){ drawZoneProps(z); }; })(zd) });
     }
 
-    /* ⚽ 감독석 · 팀 스튜디오 벽면 (트로피 캐비닛 · 전술 스크린) */
-    items.push({ z: 0.08, f: drawDirProps });
+    /* ⚽ 무리뉴 감독실 (왼쪽 라인) — 유리벽 전술 스크린 · 트로피 캐비닛 · 소파
+       y=3.7 유리 파티션(z≈8.0) 뒤가 아니라 그 앞면에 걸리므로 파티션 다음에 그린다 */
+    items.push({ z: 8.02, f: drawDirProps });
+    /* 👔 인사팀장실 응접 세트 (책상·의자보다 남쪽) */
+    items.push({ z: 31.90, f: drawHRRoomProps });
     /* 라운지 — 바닥 러그 · 카페 · 웰니스 */
     items.push({ z: 0.05, f: drawWellRoom });
     items.push({ z: 39.50, f: drawWellMassage });
@@ -4079,7 +4095,8 @@
     [25.10, 7.05, 0.85, '#DCE8DC'], [31.10, 7.00, 0.80, '#E7DAC6'],
     [21.25, 21.20, 0.80, '#DCE8DC'], [31.20, 20.45, 0.85, '#DCE8DC'],
     [29.30, 20.40, 0.78, '#DCE8DC'], [24.90, 20.35, 0.75, '#E7DAC6'],
-    [17.10, 21.20, 0.80, '#DCE8DC'], [9.00, 8.20, 0.78, '#DCE8DC']
+    [17.10, 21.20, 0.80, '#DCE8DC'], [9.00, 8.20, 0.78, '#DCE8DC'],
+    [31.05, 2.25, 0.72, '#DCE8DC']
   ];
 
   /* ---------- 벽 ---------- */
@@ -4179,7 +4196,7 @@
 
   /* ---------- 통창 (파노라마 유리) · 바깥 정원 뷰 ---------- */
   var WINDOWS_N = [[9.6, 14.6, 0.78, 4.05], [15.2, 20.8, 0.78, 4.05], [22.3, 30.9, 0.86, 3.95]];
-  var WINDOWS_W = [[0.70, 3.20, 1.10, 3.95], [4.50, 8.35, 1.10, 3.95], [15.30, 21.20, 1.10, 3.95]];
+  var WINDOWS_W = [[0.70, 3.20, 1.10, 3.95], [4.20, 7.10, 1.10, 3.95], [15.30, 21.20, 1.10, 3.95]];
 
 
   function outdoorFill(p1, p2, p3, p4, seed){
@@ -4466,8 +4483,18 @@
       ctx.beginPath(); ctx.arc(0, 0, OR, 0, TAU); ctx.fillStyle = org; ctx.fill();
       ctx.restore();
     }
-    else if (z.id === 'dir') { drawDirProps(); }
     else if (z.id === 'meet') { drawMeetProps(); }
+  }
+
+  /* 임의의 y 벽면 패널 (남쪽을 바라보는 면) */
+  function wallPanelY(x0, x1, y, z0, z1, fill, stroke, lw){
+    var a = P(x0, y, z0), b = P(x1, y, z0), c = P(x1, y, z1), d = P(x0, y, z1);
+    poly([a, b, c, d], fill, stroke, lw);
+    return { a: a, b: b, c: c, d: d,
+      Q: function(u, v){
+        return { x: lerp(lerp(this.a.x, this.b.x, u), lerp(this.d.x, this.c.x, u), v),
+                 y: lerp(lerp(this.a.y, this.b.y, u), lerp(this.d.y, this.c.y, u), v) };
+      } };
   }
 
   /* y=0 벽면 패널 (북쪽 벽) */
@@ -4522,23 +4549,10 @@
     ell(ctx, ep.x, ep.y, cam.S * 0.09, cam.S * 0.09); ctx.fill();
   }
 
-  /* ⚽ 무리뉴 감독실 — y=0 벽 전술 스크린 + 트로피·메달 캐비닛 */
+  /* ⚽ 무리뉴 감독실 (왼쪽 라인 · 구단주실 바로 아래) — 유리벽 전술 스크린 + 트로피·메달 캐비닛 + 소파 */
   function drawDirProps(){
-    /* 왼쪽: 트로피·메달 캐비닛 */
-    wallPanelN(26.50, 28.25, 1.05, 2.30, 'rgba(255,255,255,.55)', 'rgba(214,178,118,.7)', 1.2);
-    var p1 = P(26.50, 0.11, 1.62), p2 = P(28.25, 0.11, 1.62);
-    ctx.strokeStyle = 'rgba(190,160,116,.85)';
-    ctx.lineWidth = Math.max(1.2, cam.S * 0.032);
-    ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-    for (var k = 0; k < 3; k++){
-      drawCup(P(26.72 + k * 0.52, 0.16, 1.68), 0.72);
-      var md = P(26.72 + k * 0.52, 0.16, 1.18);
-      ctx.fillStyle = k % 2 ? 'rgba(90,140,210,.85)' : 'rgba(214,158,32,.85)';
-      ell(ctx, md.x, md.y, cam.S * 0.045, cam.S * 0.06); ctx.fill();
-    }
-
-    /* 오른쪽: 대형 전술 스크린 (밝은 대시보드) */
-    var pn = wallPanelN(28.45, 31.40, 0.95, 2.72, '#20283A', 'rgba(139,123,255,.85)', 1.6);
+    /* 유리 파티션(y=3.7)에 걸린 전술 스크린 */
+    var pn = wallPanelY(4.55, 7.95, 3.77, 1.02, 2.50, '#20283A', 'rgba(139,123,255,.85)', 1.6);
     var q1 = pn.Q(0.03, 0.06), q2 = pn.Q(0.97, 0.06), q3 = pn.Q(0.97, 0.94), q4 = pn.Q(0.03, 0.94);
     poly([q1, q2, q3, q4], '#EFF7EF');
     ctx.strokeStyle = 'rgba(70,140,90,.55)';
@@ -4558,19 +4572,56 @@
     var hb1 = pn.Q(0.03, 0.02), hb2 = pn.Q(0.97, 0.02), hb3 = pn.Q(0.97, 0.09), hb4 = pn.Q(0.03, 0.09);
     poly([hb1, hb2, hb3, hb4], 'rgba(139,123,255,.20)');
 
-    /* 감독 전용 소파 한 자리 + 사이드 테이블 (문 반대편 구석) */
-    drawSofa(30.10, 4.35, 1.25, 0.95, '#D7CBE8', 's');
-    var dt = P(28.70, 5.15, 0.42);
-    isoBox(28.63, 5.08, 0.14, 0.14, 0.38, 0, '#D8BE95', '#C4A87D', '#AE9167');
+    /* 스크린 아래 트로피·메달 캐비닛 */
+    isoBox(4.72, 3.82, 3.06, 0.32, 0.84, 0, '#F3E9D8', '#D9CBB2', '#BFB094');
+    var cb1 = P(4.72, 4.14, 0.86), cb2 = P(7.78, 4.14, 0.86);
+    ctx.strokeStyle = 'rgba(198,168,120,.95)';
+    ctx.lineWidth = Math.max(1.2, cam.S * 0.035);
+    ctx.beginPath(); ctx.moveTo(cb1.x, cb1.y); ctx.lineTo(cb2.x, cb2.y); ctx.stroke();
+    for (var k = 0; k < 3; k++){
+      drawCup(P(5.02 + k * 0.58, 3.99, 0.90), 0.64);
+      var md = P(6.60 + k * 0.28, 3.99, 0.58);
+      ctx.fillStyle = k % 2 ? 'rgba(90,140,210,.85)' : 'rgba(214,158,32,.85)';
+      ell(ctx, md.x, md.y, cam.S * 0.04, cam.S * 0.055); ctx.fill();
+    }
+
+    /* 감독 전용 소파 한 자리 + 사이드 테이블 (남쪽 벽) */
+    drawSofa(5.60, 6.45, 2.00, 0.80, '#D7CBE8', 's');
+    var dt = P(5.05, 6.72, 0.42);
+    isoBox(4.98, 6.65, 0.14, 0.14, 0.38, 0, '#D8BE95', '#C4A87D', '#AE9167');
+    var DTR = 0.48 * 1.2247 * cam.S;
+    ctx.save(); ctx.translate(dt.x, dt.y); ctx.scale(1, 0.5773);
+    var drg = ctx.createRadialGradient(0, 0, DTR * 0.2, 0, 0, DTR);
+    drg.addColorStop(0, '#FFFFFF'); drg.addColorStop(1, '#EDE2CE');
+    ctx.beginPath(); ctx.arc(0, 0, DTR, 0, TAU); ctx.fillStyle = drg; ctx.fill();
+    ctx.restore();
+    drawFloorLamp(4.55, 6.90, 2.05);
+  }
+
+  /* 👔 인사팀장실 — 손가람 인사팀장 전용 오피스 (응접 암체어 · 사이드 테이블) */
+  function drawHRRoomProps(){
+    drawSofa(27.30, 3.30, 1.30, 0.92, '#D7CBE8', 's');
+    drawSofa(29.05, 3.30, 1.30, 0.92, '#CFE3DA', 's');
+    var dt = P(28.85, 4.55, 0.42);
+    isoBox(28.78, 4.48, 0.14, 0.14, 0.38, 0, '#D8BE95', '#C4A87D', '#AE9167');
     var DTR = 0.5 * 1.2247 * cam.S;
     ctx.save(); ctx.translate(dt.x, dt.y); ctx.scale(1, 0.5773);
     var drg = ctx.createRadialGradient(0, 0, DTR * 0.2, 0, 0, DTR);
     drg.addColorStop(0, '#FFFFFF'); drg.addColorStop(1, '#EDE2CE');
     ctx.beginPath(); ctx.arc(0, 0, DTR, 0, TAU); ctx.fillStyle = drg; ctx.fill();
     ctx.restore();
-    drawFloorLamp(27.00, 5.30, 2.10);
+    drawFloorLamp(30.80, 5.60, 2.05);
+    /* 인사팀장 명패 */
+    var np = P(28.80, 2.20, 1.30);
+    var nw = cam.S * 1.15;
+    ctx.fillStyle = 'rgba(255,255,255,.94)';
+    rr(ctx, np.x - nw / 2, np.y - cam.S * 0.10, nw, cam.S * 0.20, cam.S * 0.05); ctx.fill();
+    ctx.strokeStyle = 'rgba(37,208,165,.85)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#0F3B33';
+    ctx.font = '900 ' + Math.max(4.6, cam.S * 0.12) + 'px ' + FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('인사팀장 · 손가람', np.x, np.y + cam.S * 0.005);
   }
-
 
   function drawTacticalWall(){
     /* 가운데 오픈 공간 y=0 벽 대형 스크린 (팀 현황 대시보드) */
@@ -4606,7 +4657,7 @@
   /* 🗣️ 전략회의실 — 서쪽 벽 대형 전술 보드 · 남쪽 휴게 코너 · 커피 스테이션 */
   function drawMeetProps(){
     /* 전술 보드: 통창 사이 서쪽 벽 (테이블에서 정면) */
-    var x = 0.07, y0 = 8.95, y1 = 14.65, z0 = 1.02, z1 = 2.62;
+    var x = 0.07, y0 = 8.80, y1 = 13.40, z0 = 1.02, z1 = 2.62;
     var a = P(x, y0, z0), b = P(x, y1, z0), c = P(x, y1, z1), d = P(x, y0, z1);
     poly([a, b, c, d], '#FFFFFF', 'rgba(198,166,110,.95)', Math.max(1.6, cam.S * 0.05));
     function WB(u, v){
@@ -4643,18 +4694,6 @@
     var tr1 = WB(0.05, 0.08), tr2 = WB(0.95, 0.08);
     ctx.strokeStyle = 'rgba(190,160,116,.9)'; ctx.lineWidth = Math.max(1.4, cam.S * 0.035);
     ctx.beginPath(); ctx.moveTo(tr1.x, tr1.y); ctx.lineTo(tr2.x, tr2.y); ctx.stroke();
-
-    /* 감독실 휴게 코너 — 스크린을 마주 보는 암체어 2 + 사이드 테이블 */
-    drawSofa(27.05, 2.05, 1.15, 0.95, '#D7CBE8', 's');
-    drawSofa(29.15, 2.05, 1.15, 0.95, '#C9DDEA', 's');
-    var dt = P(28.75, 3.25, 0.42);
-    isoBox(28.68, 3.18, 0.14, 0.14, 0.38, 0, '#D8BE95', '#C4A87D', '#AE9167');
-    var DTR = 0.55 * 1.2247 * cam.S;
-    ctx.save(); ctx.translate(dt.x, dt.y); ctx.scale(1, 0.5773);
-    var drg = ctx.createRadialGradient(0, 0, DTR * 0.2, 0, 0, DTR);
-    drg.addColorStop(0, '#FFFFFF'); drg.addColorStop(1, '#EDE2CE');
-    ctx.beginPath(); ctx.arc(0, 0, DTR, 0, TAU); ctx.fillStyle = drg; ctx.fill();
-    ctx.restore();
 
     /* 입구 콘솔 — 커피·다과 (서쪽 창가) */
     isoBox(0.30, 4.55, 0.52, 2.90, 0.95, 0, '#E9D9BE', '#CDB68F', '#B49C74');
@@ -4899,15 +4938,15 @@
     ctx.font = '900 ' + Math.max(5, cam.S * 0.15) + 'px ' + FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('HR', (sp.x + sp3.x) / 2, (sp.y + sp3.y) / 2);
-    /* 인사팀장 명패 */
+    /* 창구 안내 — 팀장 명패는 👔 인사팀장실 안에 있다 */
     var np = P(18.65, 11.10, 1.42);
-    var nw = Math.min(1.30, 1.30) * cam.S;
+    var nw = cam.S * 1.05;
     ctx.fillStyle = 'rgba(255,255,255,.92)';
     rr(ctx, np.x - nw / 2, np.y - cam.S * 0.10, nw, cam.S * 0.20, cam.S * 0.05); ctx.fill();
     ctx.strokeStyle = 'rgba(37,208,165,.8)'; ctx.lineWidth = 1; ctx.stroke();
     ctx.fillStyle = '#0F3B33';
     ctx.font = '900 ' + Math.max(4.6, cam.S * 0.12) + 'px ' + FONT;
-    ctx.fillText('인사팀장 · 송가람', np.x, np.y + cam.S * 0.005);
+    ctx.fillText('인사 창구', np.x, np.y + cam.S * 0.005);
   }
 
   /* =========================================================
@@ -5352,6 +5391,7 @@
     [5.30, 0.62, 2.20, 0.86],
     [17.55, 11.95, 2.35, 0.88],
     [5.35, 18.60, 2.40, 0.95],
+    [5.90, 6.45, 2.10, 0.80],
     [30.10, 4.35, 1.25, 0.95],
     [26.50, 20.00, 2.30, 0.80]
   ];
@@ -5583,15 +5623,17 @@
       ctx.strokeStyle = 'rgba(200,158,52,.42)';
       ctx.lineWidth = Math.max(1.2, 2.1 / cam.S);
       ctx.setLineDash && ctx.setLineDash([0.5, 0.34]);
-      ctx.beginPath(); ctx.moveTo(26.20, 5.00); ctx.lineTo(20.70, 6.85); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(20.70, 6.85); ctx.lineTo(9.70, 6.90); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(8.72, 6.20); ctx.lineTo(9.90, 6.90); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(9.90, 6.90); ctx.lineTo(20.70, 6.90); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(20.70, 6.90); ctx.lineTo(20.70, 14.35); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(20.70, 14.35); ctx.lineTo(13.60, 14.35); ctx.stroke();
       ctx.setLineDash && ctx.setLineDash([]);
     });
     ctx.restore();
-    /* 감독 데스크 라운드 러그 */
-    var rc = P(29.90, 3.40, 0.016);
+    /* 감독 데스크 라운드 러그 (왼쪽 라인 감독실) */
+    var rc = P(2.30, 5.15, 0.016);
     ctx.save(); ctx.translate(rc.x, rc.y); ctx.scale(1, 0.5773);
-    var RR = 1.95 * 1.2247 * cam.S;
+    var RR = 1.62 * 1.2247 * cam.S;
     var rg = ctx.createRadialGradient(0, 0, RR * 0.15, 0, 0, RR);
     rg.addColorStop(0, 'rgba(255,244,222,.85)');
     rg.addColorStop(0.7, 'rgba(240,222,192,.6)');
@@ -5629,11 +5671,11 @@
 
   /* ---------- 중앙 작전 테이블 ---------- */
   var TOKENS = [
-    { x: 2.45, y: 9.75 }, { x: 2.45, y: 12.15 }, { x: 2.45, y: 14.55 },
-    { x: 3.70, y: 9.70 }, { x: 3.70, y: 12.10 }, { x: 3.70, y: 14.50 },
-    { x: 4.95, y: 9.75 }, { x: 4.95, y: 12.15 }, { x: 4.95, y: 14.55 },
-    { x: 6.20, y: 9.70 }, { x: 6.20, y: 12.10 }, { x: 6.20, y: 14.50 },
-    { x: 5.55, y: 10.90 }, { x: 3.75, y: 15.85 }
+    { x: 2.45, y: 10.35 }, { x: 2.45, y: 12.10 }, { x: 2.45, y: 13.85 },
+    { x: 3.70, y: 10.30 }, { x: 3.70, y: 12.05 }, { x: 3.70, y: 13.80 },
+    { x: 4.95, y: 10.35 }, { x: 4.95, y: 12.10 }, { x: 4.95, y: 13.85 },
+    { x: 6.20, y: 10.30 }, { x: 6.20, y: 12.05 }, { x: 6.20, y: 13.80 },
+    { x: 5.55, y: 11.15 }, { x: 3.75, y: 14.85 }
   ];
 
 
@@ -5722,9 +5764,9 @@
     ell(ctx, bp.x, bp.y, 0.065 * cam.S, 0.065 * cam.S);
     ctx.fill();
 
-    arrowAt([2.45, 14.55], [6.20, 9.70], 0.5, 'rgba(214,158,32,.85)');
-    arrowAt([2.45, 9.75], [5.55, 12.10], 0.3, 'rgba(214,158,32,.7)');
-    arrowAt([6.20, 12.10], [3.75, 15.85], 0.34, 'rgba(70,150,220,.6)');
+    arrowAt([2.45, 13.85], [6.20, 10.30], 0.45, 'rgba(214,158,32,.85)');
+    arrowAt([2.45, 10.35], [5.55, 12.10], 0.28, 'rgba(214,158,32,.7)');
+    arrowAt([6.20, 12.05], [3.75, 14.85], 0.3, 'rgba(70,150,220,.6)');
 
     /* 좌석 표시 */
     for (i = 0; i < ORDER.length; i++) {
