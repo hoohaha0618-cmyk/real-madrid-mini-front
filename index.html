@@ -3299,6 +3299,7 @@
     items.push({ z: 49.6, f: drawMedProps });
     items.push({ z: 30.7, f: drawCafeExtra });
     items.push({ z: 21.6, f: drawStepStand });
+    items.push({ z: 28.6, f: drawHRCorner });
     items.push({ z: 32.1, f: drawFlowerLounge });
     for (i = 0; i < PLANTS.length; i++) {
       (function(pl){
@@ -4334,6 +4335,19 @@
     ctx.beginPath(); ctx.arc(0, 0, DTR, 0, TAU); ctx.fillStyle = drg; ctx.fill();
     ctx.restore();
 
+    /* 입구 콘솔 — 커피·다과 (서쪽 창가) */
+    isoBox(0.30, 4.55, 0.52, 2.90, 0.95, 0, '#E9D9BE', '#CDB68F', '#B49C74');
+    isoBox(0.40, 5.05, 0.34, 0.5, 0.42, 0.95, '#E7EAEE', '#C8CDD4', '#AEB5BE');
+    var cm = P(0.57, 5.30, 1.42);
+    ctx.fillStyle = 'rgba(226,86,72,.9)';
+    ell(ctx, cm.x, cm.y, cam.S * 0.03, cam.S * 0.03); ctx.fill();
+    for (var cu = 0; cu < 4; cu++) {
+      var cpos = P(0.5, 6.05 + cu * 0.34, 1.02);
+      ctx.fillStyle = '#FFFFFF';
+      ell(ctx, cpos.x, cpos.y, cam.S * 0.038, cam.S * 0.026); ctx.fill();
+    }
+    drawPlant(7.95, 4.05, 0.85, '#DCE8DC');
+
     /* 남쪽 휴게 코너 — 소파 + 라운드 테이블 + 플로어 램프 */
     drawSofa(5.35, 18.60, 2.40, 0.95, '#C7D8EA', 'n');
     var lt = P(6.55, 20.05, 0.44);
@@ -4535,6 +4549,23 @@
     for (var k = 0; k < lp.length; k++){
       isoBox(lp[k][0], lp[k][1], 0.08, 0.08, 0.07, 0, '#D8C29E', '#C2A883', '#AC916D');
     }
+  }
+
+  /* 가운데 오픈 공간 — 인사·면접 창구 대기 코너 */
+  function drawHRCorner(){
+    drawSofa(17.75, 9.85, 2.35, 0.88, '#CFE3DA', 's');
+    drawPlant(20.55, 9.35, 0.8, '#DCE8DC');
+    /* 인사 창구 표지 */
+    var a = P(19.55, 8.30, 0.02), b = P(20.10, 8.30, 0.02);
+    ctx.strokeStyle = 'rgba(120,150,140,.85)';
+    ctx.lineWidth = Math.max(1.2, cam.S * 0.03);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x, a.y - cam.S * 0.85); ctx.stroke();
+    var sp = P(19.55, 8.30, 0.86), sp2 = P(20.28, 8.30, 0.86), sp3 = P(20.28, 8.30, 1.16), sp4 = P(19.55, 8.30, 1.16);
+    poly([sp, sp2, sp3, sp4], 'rgba(37,208,165,.85)', 'rgba(255,255,255,.9)', 1);
+    ctx.fillStyle = '#0F3B33';
+    ctx.font = '900 ' + Math.max(5, cam.S * 0.16) + 'px ' + FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('HR', (sp.x + sp3.x) / 2, (sp.y + sp3.y) / 2);
   }
 
   /* =========================================================
