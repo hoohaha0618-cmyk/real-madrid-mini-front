@@ -4224,14 +4224,14 @@
 
     var a = P(t.x, t.y, z), b = P(t.x + t.w, t.y, z), c = P(t.x + t.w, t.y + t.d, z), d = P(t.x, t.y + t.d, z);
     var pg = ctx.createLinearGradient(a.x, a.y, c.x, c.y);
-    pg.addColorStop(0, '#0f4530');
-    pg.addColorStop(0.5, '#0a2c1f');
-    pg.addColorStop(1, '#061e16');
-    poly([a, b, c, d], pg, 'rgba(80,255,200,.35)', 1.6);
+    pg.addColorStop(0, '#1a2c46');
+    pg.addColorStop(0.5, '#101d30');
+    pg.addColorStop(1, '#0a1422');
+    poly([a, b, c, d], pg, 'rgba(140,190,255,.38)', 1.6);
 
     withTop(z, function(){
       var pad = 0.3;
-      ctx.strokeStyle = 'rgba(225,255,238,.4)';
+      ctx.strokeStyle = 'rgba(214,232,255,.4)';
       ctx.lineWidth = 1.4 / cam.S;
       ctx.strokeRect(t.x + pad, t.y + pad, t.w - pad * 2, t.d - pad * 2);
       ctx.beginPath();
@@ -4241,7 +4241,7 @@
       ctx.beginPath();
       ctx.arc(t.x + t.w / 2, t.y + t.d / 2, 0.66, 0, TAU);
       ctx.stroke();
-      ctx.fillStyle = 'rgba(225,255,238,.6)';
+      ctx.fillStyle = 'rgba(214,232,255,.6)';
       ctx.beginPath();
       ctx.arc(t.x + t.w / 2, t.y + t.d / 2, 0.07, 0, TAU);
       ctx.fill();
